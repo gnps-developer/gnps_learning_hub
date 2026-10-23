@@ -65,19 +65,6 @@
           },
           {
             "number": 5,
-            "answer": "ਰਬਰ",
-            "syllables": [
-              "ਰ",
-              "ਬ",
-              "ਰ"
-            ],
-            "row": 3,
-            "col": 1,
-            "isHorizontal": true,
-            "hint": "Rubber"
-          },
-          {
-            "number": 6,
             "answer": "ਬਦਲ",
             "syllables": [
               "ਬ",
@@ -90,7 +77,7 @@
             "hint": "Cloud"
           },
           {
-            "number": 7,
+            "number": 6,
             "answer": "ਦਰ",
             "syllables": [
               "ਦ",
@@ -102,7 +89,7 @@
             "hint": "Door"
           },
           {
-            "number": 8,
+            "number": 7,
             "answer": "ਬਲਦ",
             "syllables": [
               "ਬ",
@@ -115,7 +102,7 @@
             "hint": "Ox"
           },
           {
-            "number": 8,
+            "number": 7,
             "answer": "ਬਲ",
             "syllables": [
               "ਬ",
@@ -261,7 +248,7 @@
             "row": 5,
             "col": 1,
             "isHorizontal": true,
-            "hint": "Pond"
+            "hint": "Holy Pond"
           },
           {
             "number": 8,
@@ -273,7 +260,7 @@
             "row": 5,
             "col": 1,
             "isHorizontal": false,
-            "hint": "Lake"
+            "hint": "Spiritual Pool"
           }
         ],
         "dialLetters": [
@@ -315,23 +302,10 @@
             "row": 2,
             "col": 4,
             "isHorizontal": true,
-            "hint": "Breath"
+            "hint": "Strength"
           },
           {
             "number": 3,
-            "answer": "ਚਰਮ",
-            "syllables": [
-              "ਚ",
-              "ਰ",
-              "ਮ"
-            ],
-            "row": 3,
-            "col": 5,
-            "isHorizontal": true,
-            "hint": "Skin/leather"
-          },
-          {
-            "number": 4,
             "answer": "ਰਸਦ",
             "syllables": [
               "ਰ",
@@ -341,10 +315,10 @@
             "row": 3,
             "col": 6,
             "isHorizontal": false,
-            "hint": "Supplies"
+            "hint": "Rations/Food Supplies"
           },
           {
-            "number": 5,
+            "number": 4,
             "answer": "ਸਰਦ",
             "syllables": [
               "ਸ",
@@ -357,7 +331,7 @@
             "hint": "Cold"
           },
           {
-            "number": 6,
+            "number": 5,
             "answer": "ਮਦਦ",
             "syllables": [
               "ਮ",
@@ -370,7 +344,7 @@
             "hint": "Help"
           },
           {
-            "number": 6,
+            "number": 5,
             "answer": "ਮਰਦ",
             "syllables": [
               "ਮ",
@@ -383,7 +357,7 @@
             "hint": "Man"
           },
           {
-            "number": 7,
+            "number": 6,
             "answer": "ਮਰ",
             "syllables": [
               "ਮ",
@@ -395,7 +369,7 @@
             "hint": "Die"
           },
           {
-            "number": 8,
+            "number": 7,
             "answer": "ਦਰਦ",
             "syllables": [
               "ਦ",
@@ -804,7 +778,7 @@
             "row": 1,
             "col": 7,
             "isHorizontal": true,
-            "hint": "Lake"
+            "hint": "Spiritual Pool"
           },
           {
             "number": 1,
@@ -934,7 +908,7 @@
             "row": 6,
             "col": 3,
             "isHorizontal": true,
-            "hint": "All"
+            "hint": "Everything"
           },
           {
             "number": 9,
@@ -964,18 +938,6 @@
           },
           {
             "number": 11,
-            "answer": "ਰਦ",
-            "syllables": [
-              "ਰ",
-              "ਦ"
-            ],
-            "row": 7,
-            "col": 7,
-            "isHorizontal": true,
-            "hint": "Reject"
-          },
-          {
-            "number": 12,
             "answer": "ਰਸਦ",
             "syllables": [
               "ਰ",
@@ -985,7 +947,7 @@
             "row": 8,
             "col": 5,
             "isHorizontal": true,
-            "hint": "Supplies"
+            "hint": "Rations/Food Supplies"
           }
         ],
         "dialLetters": [
@@ -1396,15 +1358,11 @@
       },
       "ਰਸਦ": {
         "audio": "audio/lessons/words/supplies.mp3",
-        "hint": "Supplies"
+        "hint": "Rations/Food Supplies"
       },
       "ਤਦ": {
         "audio": "audio/lessons/words/then.mp3",
         "hint": "Then"
-      },
-      "ਰਦ": {
-        "audio": "audio/lessons/words/reject.mp3",
-        "hint": "Reject"
       },
       "ਮਦਦ": {
         "audio": "audio/lessons/words/help.mp3",
@@ -1449,10 +1407,6 @@
       "ਦਮਨ": {
         "audio": "audio/lessons/words/suppression.mp3",
         "hint": "Suppression"
-      },
-      "ਚਰਮ": {
-        "audio": "audio/lessons/words/skin.mp3",
-        "hint": "Skin/leather"
       },
       "ਨਦਰ": {
         "audio": "audio/lessons/words/grace.mp3",
