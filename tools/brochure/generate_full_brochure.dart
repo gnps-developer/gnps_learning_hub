@@ -324,7 +324,7 @@ void _addMatchingImagesPages(
 
   _paginate(
     uniqueItems.entries.toList(),
-    28,
+    24,
     getPageNum,
     addPage,
     (chunk) {
