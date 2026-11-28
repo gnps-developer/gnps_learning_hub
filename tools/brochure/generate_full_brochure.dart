@@ -300,22 +300,40 @@ void _addMatchingImagesPages(
       .expand((s) => s['tasks'] as List)
       .toList();
 
-  final uniqueItems = <String, String>{};
+  final uniqueItems = <String, Map<String, String>>{};
   for (final t in tasks) {
     final c = t['content'] as Map<String, dynamic>;
     final word = c['word'] as String;
-    // Source emoji dynamically from master reference file, with fallback if missing
-    uniqueItems[word] = (emojiReference[word] ?? c['correctEmoji']) as String;
+
+    String emoji = c['correctEmoji'] as String? ?? '';
+    String english = '';
+
+    final refEntry = emojiReference[word];
+    if (refEntry is Map) {
+      emoji = refEntry['emoji'] as String? ?? emoji;
+      english = refEntry['english'] as String? ?? '';
+    } else if (refEntry is String) {
+      emoji = refEntry;
+    }
+
+    uniqueItems[word] = {
+      'emoji': emoji,
+      'english': english,
+    };
   }
 
   _paginate(
     uniqueItems.entries.toList(),
-    32,
+    28,
     getPageNum,
     addPage,
     (chunk) {
       return chunk.map((e) {
-        return '<div class="content-tile"><span class="tile-emoji">${e.value}</span><span class="tile-text">${e.key}</span></div>';
+        final word = e.key;
+        final emoji = e.value['emoji'];
+        final english = e.value['english'];
+        final englishHtml = english!.isNotEmpty ? '<span class="tile-sub">$english</span>' : '';
+        return '<div class="content-tile"><span class="tile-emoji">$emoji</span><span class="tile-text">$word</span>$englishHtml</div>';
       }).join();
     },
     'Visual Vocabulary',

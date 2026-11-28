@@ -956,23 +956,6 @@
           }
         },
         {
-          "id": "school_06",
-          "type": "spelling",
-          "pointsAwarded": 15,
-          "content": {
-            "emoji": "🏫",
-            "targetWord": "ਜਮਾਤ",
-            "letterBank": [
-              "ਜ",
-              "ਮਾਤ",
-              "ਵਿ",
-              "ਦਿ",
-              "ਆਰ"
-            ],
-            "audioFile": "audio/lessons/words/class.mp3"
-          }
-        },
-        {
           "id": "school_09",
           "type": "spelling",
           "pointsAwarded": 15,
@@ -987,23 +970,6 @@
               "ਜ"
             ],
             "audioFile": "audio/lessons/words/school.mp3"
-          }
-        },
-        {
-          "id": "school_10",
-          "type": "spelling",
-          "pointsAwarded": 15,
-          "content": {
-            "emoji": "┳━┳",
-            "targetWord": "ਮੇਜ਼",
-            "letterBank": [
-              "ਮੇ",
-              "ਜ਼",
-              "ਰ",
-              "ਬੜ",
-              "ਸ"
-            ],
-            "audioFile": "audio/lessons/words/table.mp3"
           }
         }
       ]
@@ -1068,7 +1034,7 @@
           "type": "spelling",
           "pointsAwarded": 15,
           "content": {
-            "emoji": "❄️",
+            "emoji": "🧊",
             "targetWord": "ਬਰਫ਼",
             "letterBank": [
               "ਬ",
@@ -1170,7 +1136,7 @@
           "type": "spelling",
           "pointsAwarded": 15,
           "content": {
-            "emoji": "🌪️",
+            "emoji": "⛈️",
             "targetWord": "ਤੂਫ਼ਾਨ",
             "letterBank": [
               "ਤੂ",
@@ -1467,23 +1433,6 @@
           }
         },
         {
-          "id": "kitchen_07",
-          "type": "spelling",
-          "pointsAwarded": 15,
-          "content": {
-            "emoji": "🧊",
-            "targetWord": "ਫਰਿੱਜ",
-            "letterBank": [
-              "ਫ",
-              "ਰਿੱ",
-              "ਜ",
-              "ਚੁੱ",
-              "ਲ੍ਹਾ"
-            ],
-            "audioFile": "audio/lessons/words/fridge.mp3"
-          }
-        },
-        {
           "id": "kitchen_09",
           "type": "spelling",
           "pointsAwarded": 15,
@@ -1613,7 +1562,7 @@
           "type": "spelling",
           "pointsAwarded": 15,
           "content": {
-            "emoji": "🌲",
+            "emoji": "🏕️",
             "targetWord": "ਜੰਗਲ",
             "letterBank": [
               "ਜੰ",
@@ -1630,7 +1579,7 @@
           "type": "spelling",
           "pointsAwarded": 15,
           "content": {
-            "emoji": "🍃",
+            "emoji": "🍁",
             "targetWord": "ਪੱਤਾ",
             "letterBank": [
               "ਪੱ",
@@ -1640,23 +1589,6 @@
               "ਅ"
             ],
             "audioFile": "audio/lessons/words/leaf.mp3"
-          }
-        },
-        {
-          "id": "nature_08",
-          "type": "spelling",
-          "pointsAwarded": 15,
-          "content": {
-            "emoji": "🌿",
-            "targetWord": "ਘਾਹ",
-            "letterBank": [
-              "ਘਾ",
-              "ਹ",
-              "ਅ",
-              "ਸ",
-              "ਮਾਨ"
-            ],
-            "audioFile": "audio/lessons/words/grass.mp3"
           }
         },
         {
@@ -2285,28 +2217,11 @@
           }
         },
         {
-          "id": "shopping_04",
-          "type": "spelling",
-          "pointsAwarded": 15,
-          "content": {
-            "emoji": "🏷️",
-            "targetWord": "ਕੀਮਤ",
-            "letterBank": [
-              "ਕੀ",
-              "ਮਤ",
-              "ਥੈ",
-              "ਲਾ",
-              "ਗਾ"
-            ],
-            "audioFile": "audio/lessons/words/price.mp3"
-          }
-        },
-        {
           "id": "shopping_05",
           "type": "spelling",
           "pointsAwarded": 15,
           "content": {
-            "emoji": "👜",
+            "emoji": "🛍️",
             "targetWord": "ਥੈਲਾ",
             "letterBank": [
               "ਥੈ",
@@ -2316,40 +2231,6 @@
               "ਦੁਕਾਨ"
             ],
             "audioFile": "audio/lessons/words/bag_shop.mp3"
-          }
-        },
-        {
-          "id": "shopping_06",
-          "type": "spelling",
-          "pointsAwarded": 15,
-          "content": {
-            "emoji": "🙋",
-            "targetWord": "ਗਾਹਕ",
-            "letterBank": [
-              "ਗਾ",
-              "ਹਕ",
-              "ਦੁਕਾਨ",
-              "ਦਾਰ",
-              "ਨੋ"
-            ],
-            "audioFile": "audio/lessons/words/customer.mp3"
-          }
-        },
-        {
-          "id": "shopping_07",
-          "type": "spelling",
-          "pointsAwarded": 15,
-          "content": {
-            "emoji": "🧑‍💼",
-            "targetWord": "ਦੁਕਾਨਦਾਰ",
-            "letterBank": [
-              "ਦੁਕਾਨ",
-              "ਦਾਰ",
-              "ਨੋ",
-              "ਟ",
-              "ਸਿੱ"
-            ],
-            "audioFile": "audio/lessons/words/shopkeeper.mp3"
           }
         },
         {
@@ -2499,7 +2380,7 @@
           "type": "spelling",
           "pointsAwarded": 15,
           "content": {
-            "emoji": "💧",
+            "emoji": "🚰",
             "targetWord": "ਪਾਣੀ",
             "letterBank": [
               "ਪਾ",
@@ -2560,23 +2441,6 @@
               "ਖਾ"
             ],
             "audioFile": "audio/lessons/words/sweet.mp3"
-          }
-        },
-        {
-          "id": "eating_10",
-          "type": "spelling",
-          "pointsAwarded": 15,
-          "content": {
-            "emoji": "🥣",
-            "targetWord": "ਨਾਸ਼ਤਾ",
-            "letterBank": [
-              "ਨਾਸ਼",
-              "ਤਾ",
-              "ਖਾ",
-              "ਣਾ",
-              "ਰੋ"
-            ],
-            "audioFile": "audio/lessons/words/breakfast.mp3"
           }
         }
       ]

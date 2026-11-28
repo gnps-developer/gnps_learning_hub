@@ -139,25 +139,18 @@ void main() {
 
 void _collectAudioPaths(dynamic data, Set<String> paths) {
   if (data is Map) {
-    for (final key in data.keys) {
-      final value = data[key];
-      if ((key == 'audioFile' || key == 'audio') && value is String) {
-        paths.add(value);
-      } else if (key == 'itemPool' && value is Map) {
-        for (final val in value.values) {
-          if (val is String) {
-            paths.add(val);
-          } else if (val is Map && val['audio'] is String) {
-            paths.add(val['audio'] as String);
-          }
-        }
-      } else {
-        _collectAudioPaths(value, paths);
-      }
+    for (final value in data.values) {
+      _collectAudioPaths(value, paths);
     }
   } else if (data is List) {
     for (final item in data) {
       _collectAudioPaths(item, paths);
+    }
+  } else if (data is String) {
+    if (data.endsWith('.mp3') || data.startsWith('audio/')) {
+      var clean = data.replaceAll('assets/', '');
+      if (clean.startsWith('/')) clean = clean.substring(1);
+      paths.add(clean);
     }
   }
 }

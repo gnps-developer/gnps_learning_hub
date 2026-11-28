@@ -841,25 +841,10 @@
             "correctEmoji": "📝",
             "distractorEmojis": [
               "🏫",
-              "┳━┳",
-              "✏️"
+              "✏️",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/slate.mp3"
-          }
-        },
-        {
-          "id": "school_06",
-          "type": "matchingPictures",
-          "pointsAwarded": 15,
-          "content": {
-            "word": "ਜਮਾਤ",
-            "correctEmoji": "🏫",
-            "distractorEmojis": [
-              "⭐",
-              "🏢",
-              "🖊️"
-            ],
-            "audioFile": "audio/lessons/words/class.mp3"
           }
         },
         {
@@ -875,21 +860,6 @@
               "📝"
             ],
             "audioFile": "audio/lessons/words/school.mp3"
-          }
-        },
-        {
-          "id": "school_10",
-          "type": "matchingPictures",
-          "pointsAwarded": 15,
-          "content": {
-            "word": "ਮੇਜ਼",
-            "correctEmoji": "┳━┳",
-            "distractorEmojis": [
-              "✏️",
-              "🎒",
-              "🏫"
-            ],
-            "audioFile": "audio/lessons/words/table.mp3"
           }
         }
       ]
@@ -907,8 +877,8 @@
             "correctEmoji": "🌧️",
             "distractorEmojis": [
               "☁️",
-              "❄️",
-              "🥵"
+              "🥵",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/rain.mp3"
           }
@@ -936,9 +906,9 @@
             "word": "ਹਵਾ",
             "correctEmoji": "💨",
             "distractorEmojis": [
-              "❄️",
               "☀️",
-              "⚡"
+              "⚡",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/wind.mp3"
           }
@@ -949,11 +919,11 @@
           "pointsAwarded": 15,
           "content": {
             "word": "ਬਰਫ਼",
-            "correctEmoji": "❄️",
+            "correctEmoji": "🧊",
             "distractorEmojis": [
               "🌫️",
               "🥵",
-              "🌪️"
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/ice.mp3"
           }
@@ -997,8 +967,8 @@
             "correctEmoji": "🥵",
             "distractorEmojis": [
               "🥶",
-              "🌪️",
-              "💨"
+              "💨",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/summer.mp3"
           }
@@ -1013,7 +983,7 @@
             "distractorEmojis": [
               "⚡",
               "🌧️",
-              "❄️"
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/winter.mp3"
           }
@@ -1026,9 +996,9 @@
             "word": "ਬਿਜਲੀ",
             "correctEmoji": "⚡",
             "distractorEmojis": [
-              "🌪️",
               "☁️",
-              "🌫️"
+              "🌫️",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/electricity.mp3"
           }
@@ -1039,7 +1009,7 @@
           "pointsAwarded": 15,
           "content": {
             "word": "ਤੂਫ਼ਾਨ",
-            "correctEmoji": "🌪️",
+            "correctEmoji": "⛈️",
             "distractorEmojis": [
               "🌧️",
               "💨",
@@ -1301,21 +1271,6 @@
           }
         },
         {
-          "id": "kitchen_07",
-          "type": "matchingPictures",
-          "pointsAwarded": 15,
-          "content": {
-            "word": "ਫਰਿੱਜ",
-            "correctEmoji": "🧊",
-            "distractorEmojis": [
-              "🥣",
-              "🍶",
-              "🔪"
-            ],
-            "audioFile": "audio/lessons/words/fridge.mp3"
-          }
-        },
-        {
           "id": "kitchen_09",
           "type": "matchingPictures",
           "pointsAwarded": 15,
@@ -1361,7 +1316,7 @@
             "distractorEmojis": [
               "🌸",
               "🏞️",
-              "🍃"
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/tree.mp3"
           }
@@ -1376,7 +1331,7 @@
             "distractorEmojis": [
               "⛰️",
               "🌊",
-              "🌿"
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/flower.mp3"
           }
@@ -1390,8 +1345,8 @@
             "correctEmoji": "⛰️",
             "distractorEmojis": [
               "🏞️",
-              "🌲",
-              "🌌"
+              "🌌",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/mountain.mp3"
           }
@@ -1405,8 +1360,8 @@
             "correctEmoji": "🏞️",
             "distractorEmojis": [
               "🌊",
-              "🍃",
-              "🏖️"
+              "🏖️",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/river.mp3"
           }
@@ -1419,9 +1374,9 @@
             "word": "ਸਮੁੰਦਰ",
             "correctEmoji": "🌊",
             "distractorEmojis": [
-              "🌲",
-              "🌿",
-              "🌳"
+              "🌳",
+              "🐱",
+              "🦮"
             ],
             "audioFile": "audio/lessons/words/sea.mp3"
           }
@@ -1432,11 +1387,11 @@
           "pointsAwarded": 15,
           "content": {
             "word": "ਜੰਗਲ",
-            "correctEmoji": "🌲",
+            "correctEmoji": "🏕️",
             "distractorEmojis": [
-              "🍃",
               "🌌",
-              "🌸"
+              "🌸",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/forest.mp3"
           }
@@ -1447,28 +1402,13 @@
           "pointsAwarded": 15,
           "content": {
             "word": "ਪੱਤਾ",
-            "correctEmoji": "🍃",
+            "correctEmoji": "🍁",
             "distractorEmojis": [
-              "🌿",
               "🏖️",
-              "⛰️"
+              "⛰️",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/leaf.mp3"
-          }
-        },
-        {
-          "id": "nature_08",
-          "type": "matchingPictures",
-          "pointsAwarded": 15,
-          "content": {
-            "word": "ਘਾਹ",
-            "correctEmoji": "🌿",
-            "distractorEmojis": [
-              "🌌",
-              "🌳",
-              "🏞️"
-            ],
-            "audioFile": "audio/lessons/words/grass.mp3"
           }
         },
         {
@@ -1496,7 +1436,7 @@
             "distractorEmojis": [
               "🌳",
               "⛰️",
-              "🌲"
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/sand.mp3"
           }
@@ -1879,8 +1819,8 @@
             "correctEmoji": "💰",
             "distractorEmojis": [
               "🏪",
-              "🏷️",
-              "🧑‍💼"
+              "🐱",
+              "🦮"
             ],
             "audioFile": "audio/lessons/words/money.mp3"
           }
@@ -1894,8 +1834,8 @@
             "correctEmoji": "🏪",
             "distractorEmojis": [
               "🏬",
-              "👜",
-              "💵"
+              "💵",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/shop.mp3"
           }
@@ -1908,26 +1848,11 @@
             "word": "ਬਾਜ਼ਾਰ",
             "correctEmoji": "🏬",
             "distractorEmojis": [
-              "🏷️",
-              "🙋",
-              "🪙"
+              "🪙",
+              "🐱",
+              "🦮"
             ],
             "audioFile": "audio/lessons/words/market.mp3"
-          }
-        },
-        {
-          "id": "shopping_04",
-          "type": "matchingPictures",
-          "pointsAwarded": 15,
-          "content": {
-            "word": "ਕੀਮਤ",
-            "correctEmoji": "🏷️",
-            "distractorEmojis": [
-              "👜",
-              "🧑‍💼",
-              "🧾"
-            ],
-            "audioFile": "audio/lessons/words/price.mp3"
           }
         },
         {
@@ -1936,43 +1861,13 @@
           "pointsAwarded": 15,
           "content": {
             "word": "ਥੈਲਾ",
-            "correctEmoji": "👜",
+            "correctEmoji": "🛍️",
             "distractorEmojis": [
-              "🙋",
               "💵",
-              "💰"
+              "💰",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/bag_shop.mp3"
-          }
-        },
-        {
-          "id": "shopping_06",
-          "type": "matchingPictures",
-          "pointsAwarded": 15,
-          "content": {
-            "word": "ਗਾਹਕ",
-            "correctEmoji": "🙋",
-            "distractorEmojis": [
-              "🧑‍💼",
-              "🪙",
-              "🏪"
-            ],
-            "audioFile": "audio/lessons/words/customer.mp3"
-          }
-        },
-        {
-          "id": "shopping_07",
-          "type": "matchingPictures",
-          "pointsAwarded": 15,
-          "content": {
-            "word": "ਦੁਕਾਨਦਾਰ",
-            "correctEmoji": "🧑‍💼",
-            "distractorEmojis": [
-              "💵",
-              "🧾",
-              "🏬"
-            ],
-            "audioFile": "audio/lessons/words/shopkeeper.mp3"
           }
         },
         {
@@ -1985,7 +1880,7 @@
             "distractorEmojis": [
               "🪙",
               "💰",
-              "🏷️"
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/note.mp3"
           }
@@ -2000,7 +1895,7 @@
             "distractorEmojis": [
               "🧾",
               "🏪",
-              "👜"
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/coin.mp3"
           }
@@ -2015,7 +1910,7 @@
             "distractorEmojis": [
               "💰",
               "🏬",
-              "🙋"
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/receipt.mp3"
           }
@@ -2065,8 +1960,8 @@
             "correctEmoji": "🍲",
             "distractorEmojis": [
               "🍚",
-              "💧",
-              "🏍️"
+              "🏍️",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/lentils.mp3"
           }
@@ -2094,9 +1989,9 @@
             "word": "ਦੁੱਧ",
             "correctEmoji": "🥛",
             "distractorEmojis": [
-              "💧",
               "🥦",
-              "🍽️"
+              "🍽️",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/milk.mp3"
           }
@@ -2107,7 +2002,7 @@
           "pointsAwarded": 15,
           "content": {
             "word": "ਪਾਣੀ",
-            "correctEmoji": "💧",
+            "correctEmoji": "🚰",
             "distractorEmojis": [
               "☕",
               "✈️",
@@ -2159,21 +2054,6 @@
               "🥛"
             ],
             "audioFile": "audio/lessons/words/sweet.mp3"
-          }
-        },
-        {
-          "id": "eating_10",
-          "type": "matchingPictures",
-          "pointsAwarded": 15,
-          "content": {
-            "word": "ਨਾਸ਼ਤਾ",
-            "correctEmoji": "🥣",
-            "distractorEmojis": [
-              "🍽️",
-              "🍶",
-              "💧"
-            ],
-            "audioFile": "audio/lessons/words/breakfast.mp3"
           }
         }
       ]

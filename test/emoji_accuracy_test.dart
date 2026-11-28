@@ -16,7 +16,12 @@ void main() {
   }
   
   final Map<String, dynamic> rawJson = jsonDecode(referenceFile.readAsStringSync());
-  final Map<String, String> referenceEmojiMap = rawJson.map((key, value) => MapEntry(key, value as String));
+  final Map<String, String> referenceEmojiMap = rawJson.map((key, value) {
+    if (value is Map && value['emoji'] != null) {
+      return MapEntry(key, value['emoji'] as String);
+    }
+    return MapEntry(key, value as String);
+  });
   final Set<String> allowedEmojis = referenceEmojiMap.values.toSet();
 
   group('Emoji Accuracy Audit', () {
