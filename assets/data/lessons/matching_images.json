@@ -1455,9 +1455,9 @@
             "word": "ਤੋਤਾ",
             "correctEmoji": "🦜",
             "distractorEmojis": [
-              "🐦‍⬛",
               "🦚",
-              "🐦"
+              "🐦",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/parrot.mp3"
           }
@@ -1468,7 +1468,7 @@
           "pointsAwarded": 15,
           "content": {
             "word": "ਕਾਂ",
-            "correctEmoji": "🐦‍⬛",
+            "correctEmoji": "🐦",
             "distractorEmojis": [
               "🕊️",
               "🦅",
@@ -1532,7 +1532,7 @@
             "distractorEmojis": [
               "🐦",
               "🦢",
-              "🐦‍⬛"
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/owl.mp3"
           }
@@ -1543,7 +1543,7 @@
           "pointsAwarded": 15,
           "content": {
             "word": "ਚਿੜੀ",
-            "correctEmoji": "🐦",
+            "correctEmoji": "🐤",
             "distractorEmojis": [
               "🐔",
               "🦇",
@@ -1576,8 +1576,8 @@
             "correctEmoji": "🦢",
             "distractorEmojis": [
               "🦇",
-              "🐦‍⬛",
-              "🦅"
+              "🦅",
+              "🐱"
             ],
             "audioFile": "audio/lessons/words/swan.mp3"
           }
