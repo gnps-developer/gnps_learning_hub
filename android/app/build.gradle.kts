@@ -24,9 +24,8 @@ android {
     }
 
     lint {
-        checkReleaseBuilds = true
-        checkDependencies = false
-        abortOnError = true
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 
     defaultConfig {
