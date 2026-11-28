@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../config/reward_config.dart';
 import '../../models/shop/shop_item.dart';
 

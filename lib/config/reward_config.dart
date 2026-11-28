@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Single source of truth for the app's reward currency (currently stars).
 /// CurrentLessonBanner's points chip and the reward burst animation both

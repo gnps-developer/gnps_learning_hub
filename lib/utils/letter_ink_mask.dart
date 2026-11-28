@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shared helper for rendering a letter glyph to an offscreen alpha mask and
 /// computing derived data from it (ink coverage samples, tight bounding box).

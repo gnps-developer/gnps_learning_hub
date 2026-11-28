@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'task_build_area.dart';
 
 /// A specialized [TaskBuildArea] that integrates a [DragTarget].

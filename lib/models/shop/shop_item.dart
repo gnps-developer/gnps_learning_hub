@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../avatar/avatar_slot.dart';
 import '../avatar/avatar_transform.dart';
 import 'shop_item_category.dart';

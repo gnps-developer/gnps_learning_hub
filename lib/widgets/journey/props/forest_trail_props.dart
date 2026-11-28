@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'forest_stone.dart';
 import 'forest_trail_segment.dart';
 import 'forest_trail_rut.dart';

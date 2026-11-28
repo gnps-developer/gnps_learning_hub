@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A small butterfly drawn directly with CustomPainter, built the same way
 /// as the reference FlyingBird: a single wing shape is defined once and

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gnps_learning_hub/models/avatar/avatar_slot.dart';
 import 'package:gnps_learning_hub/models/shop/shop_item.dart';

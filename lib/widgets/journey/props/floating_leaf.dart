@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A small leaf that sways side to side and rotates gently, as if caught
 /// in a light breeze. Purely decorative, positioned absolutely by the

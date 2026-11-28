@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A small bird drawn directly with CustomPainter (not an emoji, which
 /// faces the wrong way in most fonts and can't have its wing genuinely

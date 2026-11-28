@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Spawns a burst of reward icons that scatter outward from [origin] and
 /// then arc into [targetKey]'s on-screen position — used to make a lesson
