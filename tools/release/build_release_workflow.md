@@ -32,7 +32,8 @@ graph TD
     subgraph Targets ["Publishing Targets"]
         Web(GitHub Pages)
         PDF(PDF Exports)
-        Stores(Play Store / App Store)
+        GooglePlay(Google Play Store)
+        AppleAppStore(Apple App Store)
     end
 
     BuildWeb -->|Auto-Push| WebRepo(gurmukhi-sikho-webapp repo)
@@ -40,8 +41,8 @@ graph TD
     
     GenBrochure -->|Downloadable| PDF
     
-    BuildAndroid -->|Manual Upload| Stores
-    BuildIOS -->|Manual Upload| Stores
+    BuildAndroid -->|Auto-Push| GooglePlay
+    BuildIOS -->|Auto-Push| AppleAppStore
 
     %% Finalize
     Develop -->|finish_release.sh| Main(main branch)

@@ -14,7 +14,7 @@ This guide defines the streamlined workflow for publishing new versions to the G
 Run the preparation script with your desired version tag (e.g., `v1.0.20`).
 
 ```bash
-./tools/prepare_release.sh v1.0.20
+./tools/release/prepare_release.sh v1.0.20
 ```
 
 **What this script does:**

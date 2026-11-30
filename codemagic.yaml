@@ -14,6 +14,7 @@ workflows:
       groups:
         - web_deploy # reference to GITHUB_TOKEN
         - apple_appstore_upload # Apple IPA upload credentials
+        - google_playstore_upload # Google Play upload credentials
       android_signing:
         - GNPS Upload
       ios_signing:
@@ -130,3 +131,8 @@ workflows:
         notify:
           success: true
           failure: true
+
+      google_playstore:
+        credentials: $GOOGLE_PLAYSTORE_UPLOAD
+        track: internal
+        artifact_path: build/app/outputs/bundle/release/app-release.aab
