@@ -135,4 +135,3 @@ workflows:
       google_play:
         credentials: $GOOGLE_PLAYSTORE_UPLOAD
         track: internal
-        artifact_path: build/app/outputs/bundle/release/app-release.aab
