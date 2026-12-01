@@ -160,8 +160,11 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
   }
 
   void _spawnBubble() {
-    final x =
-        _random.nextDouble() * (MediaQuery.of(context).size.width - 80) + 40;
+    final screenWidth = MediaQuery.of(context).size.width;
+    final bubbleSize = _baseBubbleSize * (0.8 + _random.nextDouble() * 0.4);
+    final minX = bubbleSize / 2 + 10;
+    final maxX = max(minX + 10, screenWidth - (bubbleSize / 2 + 10));
+    final x = minX + _random.nextDouble() * (maxX - minX);
     final letter = _random.nextDouble() < _targetProbability
         ? _targetLetter
         : _letterPool[_random.nextInt(_letterPool.length)];
@@ -174,7 +177,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
           y: MediaQuery.of(context).size.height,
           letter: letter,
           speed: _minSpeed + _random.nextDouble() * (_maxSpeed - _minSpeed),
-          size: _baseBubbleSize * (0.8 + _random.nextDouble() * 0.4),
+          size: bubbleSize,
           color: Colors.primaries[_random.nextInt(Colors.primaries.length)]
               .withValues(alpha: 0.6),
         ),
