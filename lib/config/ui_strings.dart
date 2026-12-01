@@ -100,6 +100,7 @@ class UIStrings {
   static const selectDifficulty = 'Select difficulty:';
   static const listenToLetter = 'Listen to the letter:';
   static const listenToWord = 'Listen to the word:';
+  static const hints = 'Hints';
   static const victoryTitle = 'VICTORY!';
   static const gameOverTitle = 'GAME OVER';
   static String finalScore(int n) => 'Final Score: $n';

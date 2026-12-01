@@ -145,7 +145,7 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
             shrinkWrap: true,
             children: [
               Text(
-                'Hints', // TODO: move to UIStrings if you keep a strings file
+                UIStrings.hints,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: AppSpacing.sm),
