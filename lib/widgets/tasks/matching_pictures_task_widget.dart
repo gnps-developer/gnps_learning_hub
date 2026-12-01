@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/task.dart';
 import '../../providers/audio_providers.dart';
 import '../../config/task_config.dart';
+import '../../config/ui_config.dart';
 import '../common/task_speaker_button.dart';
 import '../common/task_header.dart';
+import '../common/task_grid_tile.dart';
 
 class MatchingPicturesTaskWidget extends ConsumerStatefulWidget {
   final Task task;
@@ -78,9 +80,21 @@ class _MatchingPicturesTaskWidgetState
     }
   }
 
+  Widget _buildTile(String emoji) {
+    return TaskGridTile(
+      text: emoji,
+      isSelected: _selected == emoji,
+      isCorrect: _isCorrect,
+      onTap: () => _select(emoji),
+      borderRadius: AppRadius.sm,
+      textStyle: const TextStyle(fontSize: AppFontSizes.gridTileEmoji),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final word = widget.task.content['word'] as String;
+    const spacing = AppSpacing.ms;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
@@ -108,40 +122,26 @@ class _MatchingPicturesTaskWidgetState
                   child: child,
                 );
               },
-              child: GridView.count(
-                crossAxisCount: 2,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                children: _options.map((emoji) {
-                  final isSelected = _selected == emoji;
-                  Color? borderColor;
-                  if (isSelected) {
-                    borderColor = (_isCorrect ?? false)
-                        ? Colors.green
-                        : Colors.red;
-                  }
-                  return GestureDetector(
-                    onTap: () => _select(emoji),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.surfaceContainerHighest,
-                        border: Border.all(
-                          color: borderColor ?? Colors.grey.shade300,
-                          width: 3,
-                        ),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Center(
-                        child: Text(
-                          emoji,
-                          style: const TextStyle(fontSize: 64),
-                        ),
+              child: Column(
+                children: List.generate((_options.length / 2).ceil(), (rowIndex) {
+                  final start = rowIndex * 2;
+                  final end = min(start + 2, _options.length);
+                  final rowItems = _options.sublist(start, end);
+
+                  return Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(top: rowIndex > 0 ? spacing : 0.0),
+                      child: Row(
+                        children: [
+                          for (int i = 0; i < rowItems.length; i++) ...[
+                            if (i > 0) const SizedBox(width: spacing),
+                            Expanded(child: _buildTile(rowItems[i])),
+                          ],
+                        ],
                       ),
                     ),
                   );
-                }).toList(),
+                }),
               ),
             ),
           ),

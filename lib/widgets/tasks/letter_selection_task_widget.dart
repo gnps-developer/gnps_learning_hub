@@ -6,8 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/task.dart';
 import '../../providers/audio_providers.dart';
 import '../../config/task_config.dart';
+import '../../config/ui_config.dart';
 import '../common/task_speaker_button.dart';
 import '../common/task_header.dart';
+import '../common/task_grid_tile.dart';
 
 class LetterSelectionTaskWidget extends ConsumerStatefulWidget {
   final Task task;
@@ -82,8 +84,23 @@ class _LetterSelectionTaskWidgetState
     }
   }
 
+  Widget _buildTile(String letter) {
+    return TaskGridTile(
+      text: letter,
+      isSelected: _selected == letter,
+      isCorrect: _isCorrect,
+      onTap: () => _select(letter),
+      borderRadius: AppRadius.md,
+      textStyle: const TextStyle(
+        fontSize: AppFontSizes.gridTileLetter,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    const spacing = AppSpacing.md;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
@@ -106,44 +123,26 @@ class _LetterSelectionTaskWidgetState
                   child: child,
                 );
               },
-              child: GridView.count(
-                crossAxisCount: 2,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 16,
-                childAspectRatio: 1.2,
-                children: _options.map((letter) {
-                  final isSelected = _selected == letter;
-                  Color? borderColor;
-                  if (isSelected) {
-                    borderColor = (_isCorrect ?? false)
-                        ? Colors.green
-                        : Colors.red;
-                  }
-                  return GestureDetector(
-                    onTap: () => _select(letter),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.surfaceContainerHighest,
-                        border: Border.all(
-                          color: borderColor ?? Colors.grey.shade300,
-                          width: 3,
-                        ),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Center(
-                        child: Text(
-                          letter,
-                          style: const TextStyle(
-                            fontSize: 48,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+              child: Column(
+                children: List.generate((_options.length / 2).ceil(), (rowIndex) {
+                  final start = rowIndex * 2;
+                  final end = min(start + 2, _options.length);
+                  final rowItems = _options.sublist(start, end);
+
+                  return Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(top: rowIndex > 0 ? spacing : 0.0),
+                      child: Row(
+                        children: [
+                          for (int i = 0; i < rowItems.length; i++) ...[
+                            if (i > 0) const SizedBox(width: spacing),
+                            Expanded(child: _buildTile(rowItems[i])),
+                          ],
+                        ],
                       ),
                     ),
                   );
-                }).toList(),
+                }),
               ),
             ),
           ),

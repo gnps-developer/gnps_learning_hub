@@ -15,7 +15,7 @@ void main() {
     expect(find.text('Test Child'), findsOneWidget);
   });
 
-  testWidgets('WebPortraitWrapper applies 9:16 ratio on landscape screen sizes', (tester) async {
+  testWidgets('WebPortraitWrapper applies 3:4 ratio on landscape screen sizes by default', (tester) async {
     // Set screen to landscape dimensions (1920x1080)
     tester.view.physicalSize = const Size(1920, 1080);
     tester.view.devicePixelRatio = 1.0;
@@ -36,8 +36,8 @@ void main() {
       ),
     );
 
-    // Expected width = height (1080) * 9 / 16 = 607.5
-    const expectedWidth = 1080.0 * (9.0 / 16.0);
+    // Expected width = height (1080) * 3 / 4 = 810.0
+    const expectedWidth = 1080.0 * (3.0 / 4.0);
     expect(capturedSize.width, closeTo(expectedWidth, 0.1));
     expect(capturedSize.height, equals(1080.0));
   });

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Centralized design system constants for colors, spacing, and durations.
+/// Centralized design system constants for colors, spacing, radius, font sizes, and durations.
 class AppColors {
   AppColors._();
 
@@ -38,6 +38,21 @@ class AppSpacing {
   static const lg = 24.0;
   static const xl = 32.0;
   static const xxl = 48.0;
+}
+
+class AppRadius {
+  AppRadius._();
+
+  static const sm = 12.0;
+  static const md = 16.0;
+  static const lg = 24.0;
+}
+
+class AppFontSizes {
+  AppFontSizes._();
+
+  static const gridTileLetter = 48.0;
+  static const gridTileEmoji = 64.0;
 }
 
 class AppDurations {
