@@ -1,4 +1,4 @@
-# Build and Release Workflow
+# Release Lifecycle & Workflow
 
 This document visualizes the end-to-end development, verification, and deployment pipeline for **Gurmukhi Sikho**.
 
