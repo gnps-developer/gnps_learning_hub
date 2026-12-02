@@ -35,7 +35,7 @@ Project layout (do not invent new top-level dirs):
 - `lib/screens/`, `lib/services/` Audio/Haptics/Navigation, `lib/tools/` admin, `lib/utils/`, `lib/widgets/`
 - `assets/data/lessons/*.json`, `assets/data/games/*.json`, `assets/audio/lessons/{alphabets,words,sentences}/`, `assets/sounds/`, `assets/avatars/`, `assets/shop/`
 - `tools/appcontent/generate_curriculum.dart`, `tools/appaudio/generate_audio.dart`, `tools/brochure/`, `tools/release/`
-- `guides/FEATURES.md`, `guides/CURRICULUM.md`, `guides/SHOP_ITEMS.md`, `guides/RELEASE_PROCESS.md`
+- `guides/FEATURES.md`, `guides/CURRICULUM.md`, `guides/SHOP_ITEMS.md`, `tools/release/RELEASE_LIFECYCLE.md`
 
 Rules:
 1. State via Riverpod providers in `lib/providers/`, persist via Hive. After changing any `lib/models/*.dart`, run `dart run build_runner build --delete-conflicting-outputs`.

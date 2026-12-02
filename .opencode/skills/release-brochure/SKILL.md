@@ -7,7 +7,7 @@ description: Use for version tags, Codemagic builds, release notes, brochure PDF
 `./tools/release/*.sh`, `codemagic.yaml`, `exports/`, `tools/brochure/*.dart`, store metadata.
 
 ## Release flow
-Per `tools/release/prepare_release.sh:1-52` + `guides/RELEASE_PROCESS.md`:
+Per `tools/release/prepare_release.sh:1-52` + `tools/release/RELEASE_LIFECYCLE.md`:
 1. Be on `develop` or script exits 1.
 2. `flutter test test/curriculum_integrity_test.dart` must pass.
 3. `./tools/release/prepare_release.sh v1.0.X` creates annotated tag, pushes, writes `exports/release_notes_draft.txt` from `git log`.
