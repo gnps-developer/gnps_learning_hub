@@ -9,11 +9,13 @@ graph TD
     %% Roles
     Dev[Developer]
 
-    %% Git
-    Dev -->|Code Changes| Develop(develop branch)
+    %% Feature Branches & Git
+    Dev -->|New Feature| Feature[Feature Branch]
+    Feature -->|Pull Request / Merge| Develop(develop branch)
+    Dev -->|Bug Fixes| Develop
     
     %% CI/CD
-    subgraph CI ["Codemagic CI/CD"]
+    subgraph CI ["Codemagic CI/CD (Auto-Triggered on Push to Develop)"]
         Verify[Analyze & Test]
         GenBrochure[Generate Brochures]
         BuildAndroid[Build Android AAB]
@@ -21,7 +23,7 @@ graph TD
         BuildWeb[Build Web Bundle]
     end
 
-    Develop -.->|Auto-Trigger| Verify
+    Develop -->|Auto-Trigger on Push| Verify
     
     Verify --> GenBrochure
     Verify --> BuildAndroid
@@ -29,11 +31,11 @@ graph TD
     Verify --> BuildWeb
 
     %% Deployment & Artifacts
-    subgraph Targets ["Publishing Targets"]
-        Web(GitHub Pages)
+    subgraph Targets ["Publishing Targets (Internal Testing Track)"]
+        Web(GitHub Pages / Web App)
         PDF(PDF Exports)
-        GooglePlay(Google Play Store)
-        AppleAppStore(Apple App Store)
+        GooglePlay(Google Play Store Internal)
+        AppleAppStore(Apple App Store TestFlight)
     end
 
     BuildWeb -->|Auto-Push| WebRepo(gurmukhi-sikho-webapp repo)
@@ -41,33 +43,43 @@ graph TD
     
     GenBrochure -->|Downloadable| PDF
     
-    BuildAndroid -->|Auto-Push| GooglePlay
-    BuildIOS -->|Auto-Push| AppleAppStore
+    BuildAndroid -->|Auto-Publish| GooglePlay
+    BuildIOS -->|Auto-Publish| AppleAppStore
 
-    %% Finalize
-    Develop -->|finish_release.sh| Main(main branch)
+    %% Signoff & Condition Loop
+    GooglePlay --> Signoff{Internal Testing Review}
+    AppleAppStore --> Signoff
+    
+    Signoff -->|Bugs Found: Push Fixes| Dev
+    Signoff -->|Passed: Cut Release| PrepRelease[Run ./tools/release/prepare_release.sh v1.0.X]
+
+    %% Release & Finalization
+    PrepRelease -->|Tag & Release Verification| FinishRelease[Run ./tools/release/finish_release.sh]
+    FinishRelease -->|Fast-Forward Merge| Main(main branch)
 ```
 
 ## Component Breakdown
 
-### 1. Verification Phase
-Before any build is finalized, the system runs an automated suite to ensure stability:
-- **Analyze & Test**: Logic validation and code quality checks.
+### 1. Feature Branches & Integration
+- **Action:** Developers create dedicated feature branches for new changes and merge them via Pull Requests into the `develop` branch.
+- **Bug Fixes:** Direct bug fixes can also be pushed to `develop`.
+
+### 2. Verification & Internal Deployment Phase (CI/CD)
+When code is pushed or merged into the `develop` branch, Codemagic automatically triggers:
+- **Analyze & Test**: Logic validation and code quality checks (`flutter analyze`, `flutter test`).
 - **Curriculum Integrity**: Scans all JSON data to ensure puzzles are solvable and audio exists.
-- **Emoji Audit**: Verifies every word matches the `emoji_reference.json` source of truth.
+- **Auto-Publish to Internal Tracks**: Signed binaries are automatically published to Google Play Internal Testing and Apple App Store TestFlight, while the web app updates live.
 
-### 2. Output & Artifacts
-The CI pipeline produces three types of output:
-- **Web App**: Automatically built and force-pushed to the dedicated [gurmukhi-sikho-webapp](https://github.com/gnps-developer/gurmukhi-sikho-webapp) repository for instant live hosting.
-- **Brochures**: High-fidelity PDF exports generated automatically for curriculum reference.
-- **Mobile Bundles**: Signed Android AABs and native iOS bundles ready for distribution.
+### 3. Internal Testing & Feedback Loop
+- Dogfood and validate the build internally.
+- **If bugs are found:** The loop routes back to the developer to implement fixes and push them directly to the `develop` branch.
+- **If internal testing passes:** Proceed to Step 4.
 
-### 3. Manual Release & Finalization
-- **Manual Upload**: Android and iOS binaries are downloaded from Codemagic and manually uploaded to the Google Play and Apple App consoles.
-- **`prepare_release.sh`**: Used by the developer to run a deep integrity check and create version tags before a store update.
-- **`finish_release.sh`**: Merges the verified code from `develop` into `main` to establish the new production baseline.
+### 4. Release Preparation (`prepare_release.sh`)
+- Once internal testing is signed off, run `./tools/release/prepare_release.sh v1.0.X` while on the `develop` branch.
+- This executes local static analysis, curriculum integrity checks, and the full test suite, then generates release notes and pushes the version tag.
+
+### 5. Release Finalization (`finish_release.sh`)
+- Run `./tools/release/finish_release.sh` to merge the verified code from `develop` into `main` to establish the new production baseline once stores are live.
 
 ---
-
-> [!NOTE]
-> The **Web App** updates automatically on every push, while **Mobile Stores** are updated manually using the Codemagic artifacts.
