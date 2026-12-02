@@ -1,14 +1,15 @@
 #!/bin/bash
 
 # Finish Release Script
-# Merges develop into main and pushes.
+# Merges develop into main and pushes using the merge_branches utility.
 
 echo "🚢 Finalizing release: Merging develop into main..."
 
-git checkout main
-git pull origin main
-git merge --ff-only develop
-git push origin main
-git checkout develop
+./tools/release/merge_branches.sh develop main
 
-echo "✅ Release finalized. 'main' is now up to date with the latest release."
+if [ $? -eq 0 ]; then
+    echo "✅ Release finalized. 'main' is now up to date with the latest release."
+else
+    echo "❌ Release finalization failed."
+    exit 1
+fi
