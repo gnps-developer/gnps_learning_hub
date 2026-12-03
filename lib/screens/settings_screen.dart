@@ -5,8 +5,11 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../config/app_routes.dart';
 
 import '../config/debug_config.dart';
 import '../config/ui_config.dart';
@@ -15,11 +18,7 @@ import '../models/achievements/achievement_reward.dart';
 import '../models/games/game_difficulty.dart';
 import '../providers/content_providers.dart';
 import '../providers/progress_providers.dart';
-import '../tools/content_debug_screen.dart';
-import '../tools/tracing_checkpoint_recorder_screen.dart';
 import '../widgets/celebration/achievement_celebration_overlay.dart';
-import 'attributions_screen.dart';
-import 'intro_screen.dart';
 
 const List<Color> _themeColorOptions = [
   Colors.blue,
@@ -51,11 +50,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         content: const Text(UIStrings.factoryResetWarning),
         actions: [
           TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
+            onPressed: () => context.pop(false),
             child: const Text(UIStrings.cancel),
           ),
           FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
+            onPressed: () => context.pop(true),
             style: FilledButton.styleFrom(backgroundColor: AppColors.error),
             child: const Text(UIStrings.resetEverything),
           ),
@@ -80,10 +79,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         .ensureFirstLessonUnlocked(journey);
 
     if (context.mounted) {
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => const IntroScreen()),
-            (route) => false,
-      );
+      context.go(AppRoutes.intro);
     }
   }
 
@@ -240,11 +236,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       trailing: Text(totalGames),
                     ),
                     ListTile(
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => const AttributionsScreen(),
-                        ),
-                      ),
+                      onTap: () => context.push(AppRoutes.attributions),
                       contentPadding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.md,
                       ),
@@ -277,19 +269,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               const Divider(height: AppSpacing.xl),
               const _SectionHeader(UIStrings.debugToolsLabel),
               _SettingsActionButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const ContentDebugScreen()),
-                ),
+                onPressed: () => context.push(AppRoutes.debugContent),
                 icon: Icons.bug_report_outlined,
                 label: UIStrings.contentDebugLabel,
               ),
               const SizedBox(height: AppSpacing.ms),
               _SettingsActionButton(
-                onPressed: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => const CheckpointRecorderScreen(),
-                  ),
-                ),
+                onPressed: () => context.push(AppRoutes.debugCheckpoint),
                 icon: Icons.edit_road,
                 label: UIStrings.tracingRecorderLabel,
               ),
@@ -356,7 +342,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             final expected = DebugConfig.developerModeUnlockHash.toLowerCase();
 
             if (hex == expected) {
-              Navigator.of(context).pop(true);
+              context.pop(true);
             } else {
               setDialogState(() {
                 errorMessage = UIStrings.incorrectCode;
@@ -398,7 +384,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             actions: [
               TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
+                onPressed: () => context.pop(false),
                 child: const Text(UIStrings.cancel),
               ),
               TextButton(
@@ -429,21 +415,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         children: [
           SimpleDialogOption(
             onPressed: () {
-              Navigator.pop(context);
+              context.pop();
               _showCelebration(1);
             },
             child: const Text('Bronze (Easy)'),
           ),
           SimpleDialogOption(
             onPressed: () {
-              Navigator.pop(context);
+              context.pop();
               _showCelebration(2);
             },
             child: const Text('Silver (Medium)'),
           ),
           SimpleDialogOption(
             onPressed: () {
-              Navigator.pop(context);
+              context.pop();
               _showCelebration(3);
             },
             child: const Text('Gold (Hard)'),
@@ -451,7 +437,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const Divider(),
           SimpleDialogOption(
             onPressed: () {
-              Navigator.pop(context);
+              context.pop();
               _showMasterCelebration();
             },
             child: const Text('Crossword Master'),
@@ -494,7 +480,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               )
             ],
           ),
-          onDismiss: () => Navigator.of(context).pop(),
+          onDismiss: () => context.pop(),
         );
       },
     );

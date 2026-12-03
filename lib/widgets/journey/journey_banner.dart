@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
+import '../../config/app_routes.dart';
 import '../../config/reward_config.dart';
 import '../../config/ui_config.dart';
 import '../../config/ui_strings.dart';
 
 import '../../models/progress.dart';
 import '../../models/shop/shop_item.dart';
-import '../../screens/streak_screen.dart';
 import '../../widgets/avatar/avatar_preview.dart';
 
 /// A compact strip on the Journey screen: a profile avatar + friendly
@@ -29,9 +30,7 @@ class JourneyBanner extends StatelessWidget {
   });
 
   void _openStreakScreen(BuildContext context) {
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => const StreakScreen()));
+    context.push(AppRoutes.streak);
   }
 
   @override
@@ -58,13 +57,13 @@ class JourneyBanner extends StatelessWidget {
                       child: SizedBox(
                         width: 36,
                         height: 36,
-                        child: AvatarPreview(
-                          equippedItemIds: progress.equippedItemIds,
-                          catalog: catalog,
-                        ),
+                      child: AvatarPreview(
+                        equippedItemIds: progress.equippedItemIds,
+                        catalog: catalog,
                       ),
                     ),
                   ),
+                ),
                 ),
                 const SizedBox(width: 10),
                 Flexible(
@@ -73,8 +72,8 @@ class JourneyBanner extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                              fontWeight: FontWeight.bold,
+                            ),
                   ),
                 ),
               ],
@@ -94,7 +93,7 @@ class JourneyBanner extends StatelessWidget {
                 onTap: () => _openStreakScreen(context),
                 child: _StatPill(
                   icon: Icons.local_fire_department,
-                  color: AppColors.streak,
+                          color: AppColors.streak,
                   value: '${progress.currentStreak}',
                 ),
               ),

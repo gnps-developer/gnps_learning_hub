@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../config/app_routes.dart';
 import '../providers/progress_providers.dart';
-import 'avatar_selection_screen.dart';
 
 class GoalSetupScreen extends ConsumerStatefulWidget {
   const GoalSetupScreen({super.key});
@@ -63,12 +64,12 @@ class _GoalSetupScreenState extends ConsumerState<GoalSetupScreen> {
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  opt.label,
+                        children: [
+                          Text(
+                            opt.label,
                                   style: Theme.of(context).textTheme.titleMedium
                                       ?.copyWith(fontWeight: FontWeight.w600),
-                                ),
+                          ),
                                 Text(opt.sub),
                               ],
                             ),
@@ -77,7 +78,7 @@ class _GoalSetupScreenState extends ConsumerState<GoalSetupScreen> {
                             Icon(
                               Icons.check_circle,
                               color: Theme.of(context).colorScheme.primary,
-                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -91,11 +92,7 @@ class _GoalSetupScreenState extends ConsumerState<GoalSetupScreen> {
                       .read(progressProvider.notifier)
                       .updateDailyGoal(_selectedMinutes);
                   if (context.mounted) {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const AvatarSelectionScreen(),
-                      ),
-                    );
+                    context.push(AppRoutes.avatarSelection);
                   }
                 },
                 child: const Padding(

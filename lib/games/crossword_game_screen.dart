@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../models/game_config.dart';
 import '../models/games/crossword_data.dart';
@@ -197,7 +198,7 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
                       children: [
                         IconButton(
                           icon: const Icon(Icons.close, size: 28),
-                          onPressed: () => Navigator.of(context).pop(),
+                          onPressed: () => context.pop(),
                           style: IconButton.styleFrom(
                             backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh.withValues(alpha: 0.3),
                           ),
@@ -279,7 +280,7 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
                       ),
                       const SizedBox(height: AppSpacing.xl),
                       ElevatedButton(
-                        onPressed: () => Navigator.of(context).pop(_newAchievement),
+                        onPressed: () => context.pop(_newAchievement),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.xxl,

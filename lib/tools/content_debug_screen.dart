@@ -1,9 +1,10 @@
+import 'package:gnps_learning_hub/config/app_routes.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../config/ui_strings.dart';
 import '../providers/content_providers.dart';
 import '../providers/progress_providers.dart';
-import 'crossword_debug_screen.dart';
 
 class ContentDebugScreen extends ConsumerWidget {
   const ContentDebugScreen({super.key});
@@ -73,10 +74,7 @@ class ContentDebugScreen extends ConsumerWidget {
                     icon: Icons.grid_on,
                     color: Colors.purple.shade700,
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => const CrosswordDebugScreen()),
-                      );
+                      context.push(AppRoutes.crosswordDebug);
                     },
                   ),
                 ],

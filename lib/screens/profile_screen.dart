@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../config/app_routes.dart';
 import '../config/reward_config.dart';
 import '../config/ui_config.dart';
 import '../config/ui_strings.dart';
@@ -9,19 +11,13 @@ import '../providers/content_providers.dart';
 import '../providers/progress_providers.dart';
 import '../providers/shop_providers.dart';
 import '../providers/navigation_providers.dart';
-import 'avatar_customization_screen.dart';
-import 'achievements_screen.dart';
-import 'settings_screen.dart';
-import 'streak_screen.dart';
 import '../widgets/avatar/avatar_preview.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
   void _openStreakScreen(BuildContext context) {
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => const StreakScreen()));
+    context.push(AppRoutes.streak);
   }
 
   void _openShopScreen(WidgetRef ref) {
@@ -29,9 +25,7 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   void _openSettingsScreen(BuildContext context) {
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
+    context.push(AppRoutes.settings);
   }
 
   @override
@@ -66,11 +60,7 @@ class ProfileScreen extends ConsumerWidget {
                 child: _AvatarWithEditBadge(
                   equippedItemIds: progress.equippedItemIds,
                   catalog: catalog,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const AvatarCustomizationScreen(),
-                    ),
-                  ),
+                  onTap: () => context.push(AppRoutes.avatarCustomization),
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
@@ -118,11 +108,7 @@ class ProfileScreen extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: GestureDetector(
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => const AchievementsScreen(),
-                              ),
-                            ),
+                            onTap: () => context.push(AppRoutes.achievements),
                             child: _StatCard(
                               icon: Icons.emoji_events,
                               color: AppColors.gold,

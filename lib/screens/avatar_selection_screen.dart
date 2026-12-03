@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
+import '../config/app_routes.dart';
 import '../models/avatar/avatar_slot.dart';
 import '../providers/progress_providers.dart';
 import '../providers/shop_providers.dart';
-import 'journey_screen.dart';
 
 class AvatarSelectionScreen extends ConsumerStatefulWidget {
   const AvatarSelectionScreen({super.key});
@@ -115,12 +116,7 @@ class _AvatarSelectionScreenState extends ConsumerState<AvatarSelectionScreen> {
                             await notifier.equipItem(avatar);
                             await notifier.completeOnboarding();
                             if (context.mounted) {
-                              Navigator.of(context).pushAndRemoveUntil(
-                                MaterialPageRoute(
-                                  builder: (_) => const JourneyScreen(),
-                                ),
-                                (route) => false,
-                              );
+                              context.go(AppRoutes.journey);
                             }
                           },
                     child: _saving

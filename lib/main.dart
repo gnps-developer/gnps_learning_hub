@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gnps_learning_hub/providers/progress_providers.dart';
+import 'package:gnps_learning_hub/config/router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'screens/splash_screen.dart';
 import 'widgets/common/web_portrait_wrapper.dart';
 
 void main() async {
@@ -35,20 +35,21 @@ class LearningHubApp extends ConsumerWidget {
       data: (progress) => Color(progress.themeSeedColor),
       orElse: () => Colors.deepOrange,
     );
+    final router = ref.watch(routerProvider);
 
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Gurmukhi Sikho',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: seedColor),
         useMaterial3: true,
       ),
+      routerConfig: router,
       builder: (context, child) {
         if (child == null) return const SizedBox.shrink();
         if (!kIsWeb) return child;
         return WebPortraitWrapper(child: child);
       },
-      home: const SplashScreen(),
     );
   }
 }

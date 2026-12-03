@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -179,14 +180,14 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         actions: [
           TextButton(
             onPressed: () {
-              Navigator.of(context).pop(); // close dialog
-              Navigator.of(context).pop(); // back to journey
+              context.pop(); // close dialog
+              context.pop(); // back to journey
             },
             child: const Text(UIStrings.backToJourney),
           ),
           FilledButton(
             onPressed: () {
-              Navigator.of(context).pop(); // close dialog
+              context.pop(); // close dialog
               setState(
                 () => _taskIndex++,
               ); // move to next task (start of next section)
@@ -208,8 +209,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         actions: [
           TextButton(
             onPressed: () {
-              Navigator.of(context).pop();
-              Navigator.of(context).pop();
+              context.pop();
+              context.pop();
             },
             child: const Text(UIStrings.continueLabel),
           ),
@@ -290,7 +291,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                 totalTasks: _sessionTasks.length,
                 streak: progress.currentStreak,
                 points: progress.totalPoints,
-                onBack: () => Navigator.of(context).pop(),
+                onBack: () => context.pop(),
                 iconKey: _starIconKey,
               ),
               loading: () => const SizedBox.shrink(),

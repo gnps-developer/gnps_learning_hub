@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../config/app_routes.dart';
 import '../config/ui_config.dart';
 import '../config/ui_strings.dart';
 import '../models/journey.dart';
@@ -12,17 +14,13 @@ import '../providers/shop_providers.dart';
 import '../models/shop/shop_item.dart';
 import '../widgets/journey/lesson_path.dart';
 import '../widgets/journey/journey_banner.dart';
-import 'lesson_screen.dart';
 import 'profile_screen.dart';
 import 'shop_screen.dart';
-import 'achievements_screen.dart';
 
 import '../models/game_config.dart';
 import '../models/achievements/achievement_reward.dart';
 import '../models/shop/default_item_ids.dart';
 import '../providers/navigation_providers.dart';
-import '../games/bubble_game_screen.dart';
-import '../games/crossword_game_screen.dart';
 import '../widgets/celebration/achievement_celebration_overlay.dart';
 
 class JourneyScreen extends ConsumerStatefulWidget {
@@ -34,11 +32,7 @@ class JourneyScreen extends ConsumerStatefulWidget {
 
 class _JourneyScreenState extends ConsumerState<JourneyScreen> {
   Future<void> _openLesson(Lesson lesson, Journey journey) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => LessonScreen(lesson: lesson, journey: journey),
-      ),
-    );
+    await context.push(AppRoutes.lessonPath(lesson.id));
   }
 
   void _openGame(GameConfig game, Journey journey) async {
@@ -54,12 +48,12 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
               content: const Text(UIStrings.noHeartsContent),
               actions: [
                 TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
+                  onPressed: () => context.pop(),
                   child: const Text(UIStrings.cancel),
                 ),
                 FilledButton(
                   onPressed: () {
-                    Navigator.of(context).pop();
+                    context.pop();
                     ref.read(mainNavigationProvider.notifier).state =
                         1; // Switch to Shop tab
                   },
@@ -71,13 +65,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
       return;
     }
 
-    final result = await Navigator.of(context).push<AchievementReward>(
-      MaterialPageRoute(
-        builder: (_) => game.type == 'crossword'
-            ? CrosswordGameScreen(game: game)
-            : BubbleGameScreen(game: game),
-      ),
-    );
+    final result = await context.push<AchievementReward>(AppRoutes.gamePath(game.id));
 
     if (result != null && mounted) {
       _showAchievementCelebration(result);
@@ -107,7 +95,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
             )
           ],
         ),
-        onDismiss: () => Navigator.of(context).pop(),
+        onDismiss: () => context.pop(),
       ),
     );
   }
@@ -203,9 +191,7 @@ class _JourneyContent extends ConsumerWidget {
           achievementCount: achievementCount,
           onTapGems: () =>
               ref.read(mainNavigationProvider.notifier).state = 1,
-          onTapAchievements: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const AchievementsScreen()),
-          ),
+          onTapAchievements: () => context.push(AppRoutes.achievements),
           onTapProfile: () =>
               ref.read(mainNavigationProvider.notifier).state = 2,
         ),

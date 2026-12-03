@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../models/game_config.dart';
 import '../models/achievements/achievement_reward.dart';
@@ -358,8 +359,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                       children: [
                         IconButton(
                           icon: const Icon(Icons.close, size: 32),
-                          onPressed: () =>
-                              Navigator.of(context).pop(_newAchievement),
+                          onPressed: () => context.pop(_newAchievement),
                         ),
                         Row(
                           children: [
@@ -480,8 +480,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                       ),
                       const SizedBox(height: AppSpacing.xl),
                       ElevatedButton(
-                        onPressed: () =>
-                            Navigator.of(context).pop(_newAchievement),
+                        onPressed: () => context.pop(_newAchievement),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.xxl,
@@ -506,7 +505,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                         ?.unlockedGameDifficulties[widget.game.id] ??
                     0,
                 onSelected: _startGame,
-                onClose: () => Navigator.of(context).pop(),
+                onClose: () => context.pop(),
               ),
           ],
         ),

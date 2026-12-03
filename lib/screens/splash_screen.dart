@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../config/app_routes.dart';
 import '../config/ui_strings.dart';
 import '../models/journey.dart';
 import '../providers/content_providers.dart';
 import '../providers/progress_providers.dart';
 import '../providers/shop_providers.dart';
-import 'intro_screen.dart';
-import 'journey_screen.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -41,13 +41,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
     if (mounted) {
       final progress = ref.read(progressProvider).value;
-      final nextScreen = (progress?.hasCompletedOnboarding ?? false)
-          ? const JourneyScreen()
-          : const IntroScreen();
-
-      Navigator.of(
-        context,
-      ).pushReplacement(MaterialPageRoute(builder: (_) => nextScreen));
+      if (progress?.hasCompletedOnboarding ?? false) {
+        context.go(AppRoutes.journey);
+      } else {
+        context.go(AppRoutes.intro);
+      }
     }
   }
 

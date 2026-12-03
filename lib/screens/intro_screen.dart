@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
+import '../config/app_routes.dart';
 import '../config/ui_strings.dart';
-import 'goal_setup_screen.dart';
 
 class IntroScreen extends StatelessWidget {
   const IntroScreen({super.key});
@@ -31,11 +32,7 @@ class IntroScreen extends StatelessWidget {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const GoalSetupScreen(),
-                      ),
-                    );
+                    context.push(AppRoutes.goalSetup);
                   },
                   child: const Padding(
                     padding: EdgeInsets.symmetric(vertical: 14),
