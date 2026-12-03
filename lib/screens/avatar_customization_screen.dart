@@ -128,16 +128,17 @@ class _AvatarCustomizationScreenState
 
                 return Column(
                   children: [
-                    const SizedBox(height: 16),
-                    SizedBox(
-                      width: 300,
-                      height: 375,
-                      child: AvatarPreview(
-                        equippedItemIds: _preview!,
-                        catalog: catalog,
+                    const SizedBox(height: 12),
+                    Flexible(
+                      child: Container(
+                        constraints: const BoxConstraints(maxHeight: 375, maxWidth: 300),
+                        child: AvatarPreview(
+                          equippedItemIds: _preview!,
+                          catalog: catalog,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 12),
                     SizedBox(
                       height: 44,
                       child: ListView(

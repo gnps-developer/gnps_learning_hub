@@ -91,69 +91,73 @@ class _ShopContentState extends ConsumerState<_ShopContent> {
           return i.avatarSlot?.displayName == _selectedFilter;
         }).toList();
 
-        return Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Shop',
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  GemBalance(points: widget.progress.totalPoints),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              height: 44,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                itemCount: filters.length,
-                itemBuilder: (context, index) {
-                  final filter = filters[index];
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      label: Text(filter),
-                      selected: _selectedFilter == filter,
-                      onSelected: (selected) {
-                        if (selected) setState(() => _selectedFilter = filter);
-                      },
-                    ),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: 8),
-            Expanded(
-              child: filteredItems.isEmpty
-                  ? const Center(child: Text('No items found.'))
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        mainAxisSpacing: 12,
-                        crossAxisSpacing: 12,
-                        childAspectRatio: 0.68,
+        return Scaffold(
+          body: SafeArea(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Shop',
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
-                      itemCount: filteredItems.length,
-                      itemBuilder: (context, index) {
-                        final item = filteredItems[index];
-                        return ShopItemCard(
-                          item: item,
-                          owned: service.isItemOwned(widget.progress, item.id),
-                          quantity: service.itemQuantity(widget.progress, item.id),
-                          canAfford: widget.progress.totalPoints >= item.price,
-                          onBuy: () => _buy(context, item),
-                        );
-                      },
-                    ),
+                      GemBalance(points: widget.progress.totalPoints),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  height: 44,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    itemCount: filters.length,
+                    itemBuilder: (context, index) {
+                      final filter = filters[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(filter),
+                          selected: _selectedFilter == filter,
+                          onSelected: (selected) {
+                            if (selected) setState(() => _selectedFilter = filter);
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: filteredItems.isEmpty
+                      ? const Center(child: Text('No items found.'))
+                      : GridView.builder(
+                          padding: const EdgeInsets.all(16),
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 12,
+                            childAspectRatio: 0.68,
+                          ),
+                          itemCount: filteredItems.length,
+                          itemBuilder: (context, index) {
+                            final item = filteredItems[index];
+                            return ShopItemCard(
+                              item: item,
+                              owned: service.isItemOwned(widget.progress, item.id),
+                              quantity: service.itemQuantity(widget.progress, item.id),
+                              canAfford: widget.progress.totalPoints >= item.price,
+                              onBuy: () => _buy(context, item),
+                            );
+                          },
+                        ),
+                ),
+              ],
             ),
-          ],
+          ),
         );
       },
       loading: () => const Center(child: CircularProgressIndicator()),
