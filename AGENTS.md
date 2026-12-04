@@ -2,6 +2,12 @@
 
 Flutter (stable) + Riverpod 2.x + Hive. Entry `lib/main.dart`: `ProviderScope`, portrait-only, `Hive.initFlutter()`, web wrapper max 800px.
 
+## Context & Token Efficiency (Local 64K Model Rules)
+- **Never read, create, or hand-edit generated files** (`*.g.dart`, `*.freezed.dart`, `build/`, `.dart_tool/`). Only edit source annotations/models and regenerate via `build_runner`.
+- **Keep file edits and responses surgical:** When replying or proposing changes, show only the modified widgets, providers, or functions with brief surrounding context—never dump entire multi-hundred-line files unless explicitly asked.
+- **Read targeted slices:** Inspect specific line ranges or relevant files (`lib/models/`, `lib/providers/`, `assets/data/`) rather than scanning large asset directories or generated code.
+- **Keep tool outputs lean:** Run targeted tests first (e.g., `flutter test test/curriculum_integrity_test.dart`) before running the full test suite so long logs don't flood context.
+
 ## Commands (order matters)
 - `flutter pub get`
 - After any `lib/models/*.dart` change: `dart run build_runner build --delete-conflicting-outputs`
