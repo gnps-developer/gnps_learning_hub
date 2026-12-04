@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../config/app_routes.dart';
+import '../config/ui_config.dart';
 import '../config/ui_strings.dart';
 import '../models/journey.dart';
 import '../providers/content_providers.dart';
@@ -37,7 +38,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         .ensureFirstLessonUnlocked(journey);
 
     // After "Ready!" is shown (via JourneyReady state), wait a brief moment before transitioning.
-    await Future.delayed(const Duration(milliseconds: 400));
+    await Future.delayed(AppDurations.medium);
 
     if (mounted) {
       final progress = ref.read(progressProvider).value;
@@ -51,10 +52,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   String _statusText(JourneySyncState syncState) {
     return switch (syncState) {
-      JourneyChecking() => 'Checking for updates…',
+      JourneyChecking() => UIStrings.checkingForUpdates,
       JourneyInstallingUpdate(:final toVersion) =>
-        'Installing new content (v$toVersion)…',
-      JourneyReady() => 'Ready!',
+        UIStrings.installingContent(toVersion),
+      JourneyReady() => UIStrings.readyLabel,
     };
   }
 
@@ -79,17 +80,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                         fontWeight: FontWeight.w800,
                       ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.lg),
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(40),
+                  borderRadius: BorderRadius.circular(AppRadius.pill),
                   child: Image.asset(
                     'assets/logo/logo.jpg',
-                    width: 240,
-                    height: 240,
+                    width: AppSizes.splashLogo,
+                    height: AppSizes.splashLogo,
                     fit: BoxFit.cover,
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.lg),
                 Text(
                   UIStrings.appNameGurmukhi,
                   style: Theme.of(context)
@@ -97,20 +98,20 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                       .headlineMedium
                       ?.copyWith(color: onPrimary, fontWeight: FontWeight.w500),
                 ),
-                const SizedBox(height: 48),
+                const SizedBox(height: AppSpacing.xxl),
                 SizedBox(
-                  width: 24,
-                  height: 24,
+                  width: AppSpacing.lg,
+                  height: AppSpacing.lg,
                   child: CircularProgressIndicator(
                     color: onPrimary,
                     strokeWidth: 3,
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.md),
                 Text(
                   _statusText(syncState),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: onPrimary.withValues(alpha: 0.7),
+                        color: onPrimary.withValues(alpha: AppOpacity.emphasized),
                       ),
                 ),
               ],
@@ -125,7 +126,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                 Text(
                   UIStrings.byGNPS,
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: onPrimary.withValues(alpha: 0.7),
+                        color: onPrimary.withValues(alpha: AppOpacity.emphasized),
                         letterSpacing: 5,
                         fontWeight: FontWeight.bold,
                       ),

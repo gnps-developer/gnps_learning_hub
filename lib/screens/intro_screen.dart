@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import '../config/app_routes.dart';
+import '../config/ui_config.dart';
 import '../config/ui_strings.dart';
 
 class IntroScreen extends StatelessWidget {
@@ -11,7 +12,7 @@ class IntroScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: AppInsets.screen,
           child: Column(
             children: [
               const Spacer(),
@@ -19,11 +20,9 @@ class IntroScreen extends StatelessWidget {
                 UIStrings.appNameGurmukhi,
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.ms),
               Text(
-                'Learn Punjabi through short lessons — '
-                'earn gems, build streaks, unlock and play word games and customize your own avatar '
-                'along the way.',
+                UIStrings.introTagline,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
@@ -35,12 +34,12 @@ class IntroScreen extends StatelessWidget {
                     context.push(AppRoutes.goalSetup);
                   },
                   child: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 14),
-                    child: Text('Get started'),
+                    padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+                    child: Text(UIStrings.getStarted),
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.sm),
             ],
           ),
         ),

@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../config/ui_config.dart';
+import '../config/ui_strings.dart';
+
 class AttributionsScreen extends StatelessWidget {
   const AttributionsScreen({super.key});
 
@@ -8,53 +11,53 @@ class AttributionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Artwork Attributions'),
+        title: const Text(UIStrings.artworkAttributionsLabel),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: AppInsets.card,
         children: const [
           _AttributionSection(
-            title: 'Character Avatars',
+            title: UIStrings.attrCharacterAvatars,
             items: [
               _AttributionItem(
-                name: 'Boy and Girl Avatars',
-                attribution: 'Indian Vectors by Vecteezy',
-                url: 'https://www.vecteezy.com/free-vector/indian',
+                name: UIStrings.attrBoyGirlAvatars,
+                attribution: UIStrings.attrIndianVectors,
+                url: UIStrings.attrVecteezyUrl,
               ),
             ],
           ),
-          Divider(height: 32),
+          Divider(height: AppSpacing.xl),
           _AttributionSection(
-            title: 'Shop Items',
+            title: UIStrings.attrShopItems,
             items: [
               _AttributionItem(
-                name: 'Turbans and Traditional Clothing',
-                attribution: 'Indian Vectors by Vecteezy',
-                url: 'https://www.vecteezy.com/free-vector/indian',
+                name: UIStrings.attrTurbans,
+                attribution: UIStrings.attrIndianVectors,
+                url: UIStrings.attrVecteezyUrl,
               ),
               _AttributionItem(
-                name: 'Accessories',
-                attribution: 'Original artwork by GNPS Team.',
+                name: UIStrings.attrAccessories,
+                attribution: UIStrings.attrOriginalArtwork,
               ),
             ],
           ),
-          Divider(height: 32),
+          Divider(height: AppSpacing.xl),
           _AttributionSection(
-            title: 'Application Icons',
+            title: UIStrings.attrAppIcons,
             items: [
               _AttributionItem(
-                name: 'Material Icons',
-                attribution: 'Google Material Design (Apache License 2.0).',
+                name: UIStrings.attrMaterialIcons,
+                attribution: UIStrings.attrMaterialLicense,
               ),
             ],
           ),
-          SizedBox(height: 32),
+          SizedBox(height: AppSpacing.xl),
           Center(
             child: Text(
-              'Thank you to all the artists who contributed to this project.',
+              UIStrings.attrThanks,
               style: TextStyle(
                 fontStyle: FontStyle.italic,
-                color: Colors.grey,
+                color: AppColors.neutral,
               ),
               textAlign: TextAlign.center,
             ),
@@ -86,7 +89,7 @@ class _AttributionSection extends StatelessWidget {
                 color: Theme.of(context).colorScheme.primary,
               ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSpacing.ms),
         ...items,
       ],
     );
@@ -116,7 +119,7 @@ class _AttributionItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final isLink = url != null;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8.0),
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -129,7 +132,7 @@ class _AttributionItem extends StatelessWidget {
             child: Text(
               attribution,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: isLink ? Colors.blue : null,
+                    color: isLink ? AppColors.info : null,
                     decoration: isLink ? TextDecoration.underline : null,
                   ),
             ),

@@ -47,7 +47,7 @@ class _AchievementCelebrationOverlayState
 
     _rotationController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 10),
+      duration: AppDurations.overlayLong,
     )..repeat();
 
     _opacity = Tween<double>(begin: 0.0, end: 1.0).animate(
@@ -103,7 +103,7 @@ class _AchievementCelebrationOverlayState
                       angle: _rotationController.value * 2 * pi,
                       child: CustomPaint(
                         painter: _LightRaysPainter(
-                          color: widget.celebrationColor.withValues(alpha: 0.15),
+                          color: widget.celebrationColor.withValues(alpha: AppOpacity.faintPlus),
                           rayCount: 16,
                         ),
                         size: const Size(600, 600),
@@ -127,15 +127,15 @@ class _AchievementCelebrationOverlayState
                           return Transform.scale(
                             scale: _haloScale.value,
                             child: Container(
-                              width: 320,
-                              height: 320,
+                              width: AppSizes.celebrationCard,
+                              height: AppSizes.celebrationCard,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 gradient: RadialGradient(
                                   colors: [
-                                    widget.celebrationColor.withValues(alpha: 0.7),
-                                    widget.celebrationColor.withValues(alpha: 0.2),
-                                    widget.celebrationColor.withValues(alpha: 0.0),
+                                    widget.celebrationColor.withValues(alpha: AppOpacity.emphasized),
+                                    widget.celebrationColor.withValues(alpha: AppOpacity.subtle),
+                                    widget.celebrationColor.withValues(alpha: AppOpacity.zero),
                                   ],
                                   stops: const [0.0, 0.5, 1.0],
                                 ),
@@ -149,8 +149,8 @@ class _AchievementCelebrationOverlayState
                       FadeTransition(
                         opacity: _opacity,
                         child: SizedBox(
-                          width: 220,
-                          height: 350,
+                          width: AppSizes.celebrationAvatar,
+                          height: AppSizes.celebrationCardHeight,
                           child: AvatarPreview(
                             equippedItemIds: progress.equippedItemIds,
                             catalog: catalogItems,
@@ -163,7 +163,7 @@ class _AchievementCelebrationOverlayState
                         animation: _trophyScale,
                         builder: (context, child) {
                           return Positioned(
-                            bottom: 20, // Positioned near the bottom of the avatar container
+                            bottom: AppSpacing.sm, // Positioned near the bottom of the avatar container
                             child: Transform.scale(
                               scale: _trophyScale.value,
                               child: widget.rewardWidget,
@@ -183,14 +183,14 @@ class _AchievementCelebrationOverlayState
                           widget.achievementLabel,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 28,
+                            fontSize: AppFontSizes.display,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: AppSpacing.sm),
                         Text(
                           UIStrings.forGame(widget.gameTitle),
-                          style: const TextStyle(color: Colors.white70, fontSize: 18),
+                          style: const TextStyle(color: Colors.white70, fontSize: AppFontSizes.lg),
                         ),
                         const SizedBox(height: AppSpacing.xxl),
                         FilledButton(
@@ -203,14 +203,14 @@ class _AchievementCelebrationOverlayState
                             backgroundColor: widget.celebrationColor,
                             foregroundColor: Colors.black,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(AppSpacing.md),
+                              borderRadius: BorderRadius.circular(AppRadius.md),
                             ),
                           ),
                           child: const Text(
                             UIStrings.continueCapsLabel,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              fontSize: 16,
+                              fontSize: AppFontSizes.ml,
                               letterSpacing: 1.5,
                             ),
                           ),

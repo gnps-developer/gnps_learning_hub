@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../config/ui_config.dart';
 
 import '../models/journey.dart';
 import '../repositories/content_repository.dart';
@@ -47,7 +48,7 @@ class JourneySyncNotifier extends StateNotifier<JourneySyncState> {
 
   Future<void> _sync() async {
     // Add a small artificial delay so the "Checking for updates" status is actually visible.
-    final checkingDelay = Future.delayed(const Duration(milliseconds: 2400));
+    final checkingDelay = Future.delayed(AppDurations.startup);
 
     var local = await _repository.getLocalJourney();
     final bundled = await _repository.getBundledJourney();
@@ -62,7 +63,7 @@ class JourneySyncNotifier extends StateNotifier<JourneySyncState> {
       );
 
       final bundledInstallDelay = Future.delayed(
-        const Duration(milliseconds: 800),
+        AppDurations.slow,
       );
       await _repository.cacheJourney(bundled);
       await bundledInstallDelay;

@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/ui_config.dart';
 
 /// A small leaf that sways side to side and rotates gently, as if caught
 /// in a light breeze. Purely decorative, positioned absolutely by the
@@ -11,7 +12,7 @@ class FloatingLeaf extends StatefulWidget {
   const FloatingLeaf({
     super.key,
     this.size = 22,
-    this.period = const Duration(seconds: 3),
+    this.period = AppDurations.long,
   });
 
   @override

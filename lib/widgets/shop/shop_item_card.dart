@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../config/reward_config.dart';
+import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
 import '../../models/shop/shop_item.dart';
 
 import 'shop_item_display.dart';
@@ -26,8 +28,8 @@ class ShopItemCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.circular(AppRadius.ms),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -35,13 +37,13 @@ class ShopItemCard extends StatelessWidget {
           ShopItemDisplay(item: item),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.all(4.0),
+              padding: const EdgeInsets.all(AppSpacing.xs),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Column(
                     children: [
-                      const SizedBox(height: 1),
+                      const SizedBox(height: AppSpacing.xxs),
                       Text(
                         item.name,
                         textAlign: TextAlign.center,
@@ -51,7 +53,7 @@ class ShopItemCard extends StatelessWidget {
                           context,
                         ).textTheme.labelLarge?.copyWith(
                               fontWeight: FontWeight.bold,
-                              fontSize: 12,
+                              fontSize: AppFontSizes.smPlus,
                             ),
                       ),
                       Text(
@@ -62,8 +64,8 @@ class ShopItemCard extends StatelessWidget {
                         style: Theme.of(
                           context,
                         ).textTheme.bodySmall?.copyWith(
-                              color: Colors.grey.shade600,
-                              fontSize: 9,
+                              color: AppColors.neutralText,
+                              fontSize: AppFontSizes.xs,
                             ),
                       ),
                     ],
@@ -73,39 +75,42 @@ class ShopItemCard extends StatelessWidget {
                     children: [
                       if (item.stackable && quantity > 0)
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 1),
+                          padding: const EdgeInsets.only(bottom: AppSpacing.xxs),
                           child: Text(
-                            'Owned: $quantity',
+                            UIStrings.ownedCount(quantity),
                             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: Colors.green.shade700,
+                                  color: AppColors.successDark,
                                   fontWeight: FontWeight.w600,
-                                  fontSize: 9,
+                                  fontSize: AppFontSizes.xs,
                                 ),
                           ),
                         ),
                       SizedBox(
                         width: double.infinity,
-                        height: 30,
+                        height: AppSizes.buttonSmallHeight,
                         child: isSoldOut
                             ? const OutlinedButton(
                                 onPressed: null,
-                                child: Text('Owned', style: TextStyle(fontSize: 11)),
+                                child: Text(
+                                  UIStrings.ownedLabel,
+                                  style: TextStyle(fontSize: AppFontSizes.sm),
+                                ),
                               )
                             : ElevatedButton(
                                 onPressed: canAfford ? onBuy : null,
                                 style: ElevatedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
                                   visualDensity: VisualDensity.compact,
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(RewardConfig.icon, size: 11),
-                                    const SizedBox(width: 2),
+                                    Icon(RewardConfig.icon, size: AppIconSizes.xs),
+                                    const SizedBox(width: AppSpacing.xxs),
                                     Text(
                                       '${item.price}',
-                                      style: const TextStyle(fontSize: 11),
+                                      style: const TextStyle(fontSize: AppFontSizes.sm),
                                     ),
                                   ],
                                 ),

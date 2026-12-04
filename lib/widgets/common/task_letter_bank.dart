@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
+
 class TaskLetterBank extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
@@ -17,18 +19,18 @@ class TaskLetterBank extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chip = Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      elevation: AppElevations.low,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.ms)),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.ml, vertical: AppSpacing.ms),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(AppRadius.ms),
+          border: Border.all(color: AppColors.border),
         ),
         child: Text(
           text,
-          style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: AppFontSizes.xxlPlus, fontWeight: FontWeight.bold),
         ),
       ),
     );

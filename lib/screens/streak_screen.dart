@@ -1,25 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../config/ui_config.dart';
 import '../config/ui_strings.dart';
 import '../models/progress.dart';
 import '../providers/progress_providers.dart';
-
-const _monthNames = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
-const _weekdayLabels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 /// Derives which calendar days belong to the user's *current* streak.
 ///
@@ -99,7 +83,7 @@ class _StreakScreenState extends ConsumerState<StreakScreen> {
           ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, _) =>
-              const Center(child: Text('Could not load streak data.')),
+              const Center(child: Text(UIStrings.streakLoadError)),
         ),
       ),
     );
@@ -126,20 +110,20 @@ class _StreakContent extends StatelessWidget {
     final streakDays = _currentStreakDays(progress);
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.ml, vertical: AppSpacing.ms),
       child: Column(
         children: [
           _StreakCounter(streak: progress.currentStreak),
-          const SizedBox(height: 28),
+          const SizedBox(height: AppSpacing.xl),
           _MonthHeader(
             displayedMonth: displayedMonth,
             isCurrentMonth: isCurrentMonth,
             onPreviousMonth: onPreviousMonth,
             onNextMonth: onNextMonth,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.ms),
           _WeekdayHeaderRow(),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.xs),
           _CalendarGrid(
             displayedMonth: displayedMonth,
             streakDays: streakDays,
@@ -160,20 +144,20 @@ class _StreakCounter extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Icon(Icons.local_fire_department, color: Colors.orange, size: 72),
-        const SizedBox(height: 8),
+        const Icon(Icons.local_fire_department, color: AppColors.streak, size: AppIconSizes.giant),
+        const SizedBox(height: AppSpacing.sm),
         Text(
           '$streak',
           style: Theme.of(context).textTheme.displayMedium?.copyWith(
             fontWeight: FontWeight.bold,
-            color: Colors.orange.shade800,
+            color: AppColors.warningDarker,
           ),
         ),
         Text(
-          streak == 1 ? 'day streak' : 'day streak',
+          UIStrings.dayStreakLabel,
           style: Theme.of(
             context,
-          ).textTheme.titleMedium?.copyWith(color: Colors.grey.shade600),
+          ).textTheme.titleMedium?.copyWith(color: AppColors.neutralText),
         ),
       ],
     );
@@ -203,7 +187,7 @@ class _MonthHeader extends StatelessWidget {
           icon: const Icon(Icons.chevron_left),
         ),
         Text(
-          '${_monthNames[displayedMonth.month - 1]} ${displayedMonth.year}',
+          '${UIStrings.monthNames[displayedMonth.month - 1]} ${displayedMonth.year}',
           style: Theme.of(
             context,
           ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
@@ -222,12 +206,12 @@ class _WeekdayHeaderRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme.labelMedium?.copyWith(
-      color: Colors.grey.shade500,
+      color: AppColors.neutral,
       fontWeight: FontWeight.w600,
     );
     return Row(
       children: [
-        for (final label in _weekdayLabels)
+        for (final label in UIStrings.weekdayLabels)
           Expanded(
             child: Center(child: Text(label, style: style)),
           ),
@@ -302,10 +286,10 @@ class _DayCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final showIcon = isStreakDay || isFrozen;
     final icon = isFrozen ? Icons.ac_unit : Icons.local_fire_department;
-    final iconColor = isFrozen ? Colors.blue : Colors.orange;
+    final iconColor = isFrozen ? AppColors.info : AppColors.streak;
 
     return Padding(
-      padding: const EdgeInsets.all(3),
+      padding: const EdgeInsets.all(AppSpacing.xs),
       child: AspectRatio(
         aspectRatio: 1,
         child: Container(
@@ -315,17 +299,17 @@ class _DayCell extends StatelessWidget {
             border: isToday
                 ? Border.all(
                     color: Theme.of(context).colorScheme.primary,
-                    width: 2,
+                    width: AppSizes.borderMedium,
                   )
                 : null,
           ),
           child: Center(
             child: showIcon
-                ? Icon(icon, color: iconColor, size: 22)
+                ? Icon(icon, color: iconColor, size: AppIconSizes.mdPlus)
                 : Text(
                     '${date.day}',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Colors.grey.shade600,
+                      color: AppColors.neutralText,
                     ),
                   ),
           ),

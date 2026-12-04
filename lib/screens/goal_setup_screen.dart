@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../config/app_routes.dart';
+import '../config/ui_config.dart';
+import '../config/ui_strings.dart';
 import '../providers/progress_providers.dart';
 
 class GoalSetupScreen extends ConsumerStatefulWidget {
@@ -15,39 +17,55 @@ class GoalSetupScreen extends ConsumerStatefulWidget {
 class _GoalSetupScreenState extends ConsumerState<GoalSetupScreen> {
   int _selectedMinutes = 10;
 
-  static const _options = [
-    (minutes: 5, label: 'Casual', sub: '5 min/day'),
-    (minutes: 10, label: 'Regular', sub: '10 min/day'),
-    (minutes: 15, label: 'Serious', sub: '15 min/day'),
-    (minutes: 20, label: 'Intense', sub: '20 min/day'),
+  static final _options = [
+    (
+      minutes: 5,
+      label: UIStrings.goalCasual,
+      sub: UIStrings.goalMinutesPerDay(5),
+    ),
+    (
+      minutes: 10,
+      label: UIStrings.goalRegular,
+      sub: UIStrings.goalMinutesPerDay(10),
+    ),
+    (
+      minutes: 15,
+      label: UIStrings.goalSerious,
+      sub: UIStrings.goalMinutesPerDay(15),
+    ),
+    (
+      minutes: 20,
+      label: UIStrings.goalIntense,
+      sub: UIStrings.goalMinutesPerDay(20),
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Set your daily goal')),
+      appBar: AppBar(title: const Text(UIStrings.goalTitle)),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: AppInsets.screen,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'How much time do you want to spend learning each day?',
+                UIStrings.goalQuestion,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.lg),
               ..._options.map((opt) {
                 final selected = _selectedMinutes == opt.minutes;
                 return Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.ms),
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     onTap: () => setState(() => _selectedMinutes = opt.minutes),
                     child: Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: AppInsets.card,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                         border: Border.all(
                           color: selected
                               ? Theme.of(context).colorScheme.primary
@@ -56,7 +74,7 @@ class _GoalSetupScreenState extends ConsumerState<GoalSetupScreen> {
                         ),
                         color: selected
                             ? Theme.of(context).colorScheme.primaryContainer
-                                  .withValues(alpha: 0.4)
+                                  .withValues(alpha: AppOpacity.muted)
                             : null,
                       ),
                       child: Row(
@@ -96,8 +114,8 @@ class _GoalSetupScreenState extends ConsumerState<GoalSetupScreen> {
                   }
                 },
                 child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 14),
-                  child: Text('Continue'),
+                  padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+                  child: Text(UIStrings.continueLabel),
                 ),
               ),
             ],

@@ -1,5 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/forest_palette.dart';
+import '../../../config/ui_config.dart';
 import 'forest_utils.dart';
 import 'forest_moss_patch.dart';
 
@@ -18,11 +20,11 @@ class ForestLog {
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(logRect, Radius.circular(length * 0.16)),
-      Paint()..color = const Color(0xFF8B6A4A),
+      Paint()..color = ForestPalette.log,
     );
 
     final grainPaint = Paint()
-      ..color = const Color(0xFF6E5236).withValues(alpha: 0.6)
+      ..color = ForestPalette.trunk.withValues(alpha: AppOpacity.strong)
       ..strokeWidth = 1.2;
     for (int g = -1; g <= 1; g++) {
       canvas.drawLine(
@@ -39,7 +41,7 @@ class ForestLog {
         width: length * 0.12,
         height: length * 0.3,
       ),
-      Paint()..color = const Color(0xFFD8B992),
+      Paint()..color = ForestPalette.logEnd,
     );
     canvas.drawOval(
       Rect.fromCenter(
@@ -48,7 +50,7 @@ class ForestLog {
         height: length * 0.17,
       ),
       Paint()
-        ..color = const Color(0xFF9C7B52)
+        ..color = ForestPalette.logLight
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1,
     );

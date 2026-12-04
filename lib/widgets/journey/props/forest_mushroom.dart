@@ -1,12 +1,14 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/forest_palette.dart';
+import '../../../config/ui_config.dart';
 import 'forest_utils.dart';
 
 class ForestMushroom {
   static void paint(Canvas canvas, Offset base, double scale, Random random) {
     ForestUtils.paintShadow(canvas, base, scale * 1.4, scale * 0.5);
 
-    const capColors = [Color(0xFFC1453B), Color(0xFFB56A3C), Color(0xFFDDCBA6)];
+    const capColors = [ForestPalette.mushroomCapRed, ForestPalette.mushroomCapBrown, ForestPalette.mushroomCapTan];
     final capColor = capColors[random.nextInt(capColors.length)];
     final mushroomCount = 1 + random.nextInt(2);
 
@@ -24,7 +26,7 @@ class ForestMushroom {
           ),
           Radius.circular(scale * 0.12),
         ),
-        Paint()..color = const Color(0xFFEFE6D2),
+        Paint()..color = ForestPalette.mushroomStem,
       );
 
       final capRect = Rect.fromCenter(
@@ -34,8 +36,8 @@ class ForestMushroom {
       );
       canvas.drawArc(capRect, pi, pi, true, Paint()..color = capColor);
 
-      if (capColor == const Color(0xFFC1453B) && random.nextDouble() < 0.8) {
-        final dotPaint = Paint()..color = Colors.white.withValues(alpha: 0.85);
+      if (capColor == ForestPalette.mushroomCapRed && random.nextDouble() < 0.8) {
+        final dotPaint = Paint()..color = Colors.white.withValues(alpha: AppOpacity.overlay);
         canvas.drawCircle(
           Offset(origin.dx - scale * 0.18, origin.dy - h * 0.62),
           scale * 0.06,

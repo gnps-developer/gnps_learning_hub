@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../config/ui_config.dart';
 
 /// Spawns a burst of reward icons that scatter outward from [origin] and
 /// then arc into [targetKey]'s on-screen position — used to make a lesson
@@ -73,7 +74,7 @@ class _RewardBurstState extends State<_RewardBurst>
   late final AnimationController _controller;
   late final List<_Particle> _particles;
 
-  static const _totalDuration = Duration(milliseconds: 1700);
+  static const _totalDuration = AppDurations.burst;
   static const _staggerFraction = 0.45;
   static const _popInEnd = 0.18;
   static const _holdEnd = 0.82;
@@ -92,7 +93,7 @@ class _RewardBurstState extends State<_RewardBurst>
       return _Particle(
         control: control,
         startDelay: startDelay,
-        size: 26 + random.nextDouble() * 18,
+        size: AppIconSizes.mlPlus + random.nextDouble() * 18,
       );
     });
 

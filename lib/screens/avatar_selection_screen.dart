@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../config/app_routes.dart';
+import '../config/ui_config.dart';
+import '../config/ui_strings.dart';
 import '../models/avatar/avatar_slot.dart';
 import '../providers/progress_providers.dart';
 import '../providers/shop_providers.dart';
@@ -41,35 +43,35 @@ class _AvatarSelectionScreenState extends ConsumerState<AvatarSelectionScreen> {
         final typedName = _nameController.text.trim();
 
         return Scaffold(
-          appBar: AppBar(title: const Text('Choose your avatar')),
+          appBar: AppBar(title: const Text(UIStrings.chooseAvatarTitle)),
           body: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(24),
+              padding: AppInsets.screen,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    'What should we call you?',
+                    UIStrings.callYouPrompt,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.ms),
                   TextField(
                     controller: _nameController,
                     textCapitalization: TextCapitalization.words,
                     maxLength: 20,
                     decoration: const InputDecoration(
-                      hintText: 'Your name',
+                      hintText: UIStrings.yourNameLabel,
                       border: OutlineInputBorder(),
                       counterText: "",
                     ),
                     onChanged: (_) => setState(() {}),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.lg),
                   Text(
-                    'Pick who\'ll join you on this journey',
+                    UIStrings.pickAvatarPrompt,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.md),
                   Expanded(
                     child: GridView.count(
                       crossAxisCount: 2,
@@ -78,11 +80,11 @@ class _AvatarSelectionScreenState extends ConsumerState<AvatarSelectionScreen> {
                       children: baseAvatars.map((avatar) {
                         final selected = _selectedId == avatar.id;
                         return InkWell(
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
                           onTap: () => setState(() => _selectedId = avatar.id),
                           child: Container(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(AppRadius.lg),
                               border: Border.all(
                                 color: selected
                                     ? Theme.of(context).colorScheme.primary
@@ -90,19 +92,19 @@ class _AvatarSelectionScreenState extends ConsumerState<AvatarSelectionScreen> {
                                 width: selected ? 3 : 1,
                               ),
                             ),
-                            padding: const EdgeInsets.all(16),
+                            padding: AppInsets.card,
                             child: avatar.imageAssetPath != null
                                 ? SvgPicture.asset(
                                     avatar.imageAssetPath!,
                                     fit: BoxFit.contain,
                                   )
-                                : Icon(avatar.icon, size: 64, color: avatar.color),
+                                : Icon(avatar.icon, size: AppIconSizes.display, color: avatar.color),
                           ),
                         );
                       }).toList(),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.md),
                   FilledButton(
                     onPressed: !_canContinue
                         ? null
@@ -121,13 +123,13 @@ class _AvatarSelectionScreenState extends ConsumerState<AvatarSelectionScreen> {
                           },
                     child: _saving
                         ? const SizedBox(
-                            height: 20,
-                            width: 20,
+                            height: AppIconSizes.md,
+                            width: AppIconSizes.md,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Padding(
-                            padding: EdgeInsets.symmetric(vertical: 14),
-                            child: Text('Continue'),
+                            padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+                            child: Text(UIStrings.continueLabel),
                           ),
                   ),
                 ],
@@ -140,7 +142,7 @@ class _AvatarSelectionScreenState extends ConsumerState<AvatarSelectionScreen> {
         body: Center(child: CircularProgressIndicator()),
       ),
       error: (e, _) => Scaffold(
-        body: Center(child: Text('Error loading avatars: $e')),
+        body: Center(child: Text(UIStrings.errorLoadingAvatars(e))),
       ),
     );
   }

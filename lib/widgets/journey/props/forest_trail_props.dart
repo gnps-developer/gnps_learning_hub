@@ -1,5 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/forest_palette.dart';
+import '../../../config/ui_config.dart';
 import 'forest_stone.dart';
 import 'forest_trail_segment.dart';
 import 'forest_trail_rut.dart';
@@ -63,7 +65,7 @@ class ForestTrailProps {
         canvas.drawCircle(
           pebblePoint,
           2 + random.nextDouble() * 2,
-          Paint()..color = const Color(0xFFAFA089).withValues(alpha: 0.8),
+          Paint()..color = ForestPalette.trailShadow.withValues(alpha: AppOpacity.high),
         );
       }
     }

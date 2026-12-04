@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/task.dart';
 import '../../providers/audio_providers.dart';
 import '../../config/task_config.dart';
+import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
 import '../common/task_speaker_button.dart';
 import '../common/task_done_button.dart';
 import '../common/task_clear_button.dart';
@@ -147,13 +149,13 @@ class _TraceTaskWidgetState extends ConsumerState<TraceTaskWidget>
 
   late final AnimationController _shakeController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 400),
+    duration: AppDurations.medium,
   );
 
   // Drives the pulsing direction-hint arrow / "start here" indicator.
   late final AnimationController _hintPulseController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 900),
+    duration: AppDurations.slowPlus,
   )..repeat(reverse: true);
 
   double get _coverageRatio => _inkSamples.isEmpty
@@ -587,17 +589,17 @@ class _TraceTaskWidgetState extends ConsumerState<TraceTaskWidget>
     final audioFile = widget.task.content['audioFile'] as String? ?? '';
 
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: AppInsets.screen,
       child: Column(
         children: [
-          const TaskHeader(title: 'Trace the letter'),
-          const SizedBox(height: 8),
+          const TaskHeader(title: UIStrings.traceInstruction),
+          const SizedBox(height: AppSpacing.sm),
           Column(
             children: [
               TaskSpeakerButton(
                 audioId: audioFile,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.sm),
               Text(
                 transliteration,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -606,7 +608,7 @@ class _TraceTaskWidgetState extends ConsumerState<TraceTaskWidget>
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.md),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -638,9 +640,9 @@ class _TraceTaskWidgetState extends ConsumerState<TraceTaskWidget>
                     child: Container(
                       decoration: BoxDecoration(
                         border: Border.all(
-                          color: _failed ? Colors.red : Colors.grey.shade300,
+                          color: _failed ? AppColors.error : AppColors.border,
                         ),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppRadius.ms),
                       ),
                       child: CustomPaint(
                         painter: _TracePainter(
@@ -663,22 +665,24 @@ class _TraceTaskWidgetState extends ConsumerState<TraceTaskWidget>
               },
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.sm),
           Text(
             _failed
-                ? 'Off the letter — tap Clear and try again'
+                ? UIStrings.traceOffLetter
                 : _canComplete
-                ? 'Nicely traced! Tap Done.'
-                : 'Keep tracing the whole letter (${(_coverageRatio * 100).round()}%)',
+                ? UIStrings.traceNicelyDone
+                : UIStrings.traceKeepTracing(
+                    (_coverageRatio * 100).round(),
+                  ),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: _failed
-                  ? Colors.red
+                  ? AppColors.error
                   : _canComplete
-                  ? Colors.green.shade700
-                  : Colors.grey.shade600,
+                  ? AppColors.successDark
+                  : AppColors.neutralText,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
               TaskClearButton(onPressed: _clear),
@@ -723,7 +727,7 @@ class _TracePainter extends CustomPainter {
         text: letter,
         style: TextStyle(
           fontSize: size.height * 0.7,
-          color: Colors.grey.withValues(alpha: 0.25),
+          color: AppColors.neutral.withValues(alpha: AppOpacity.quarter),
           fontWeight: FontWeight.bold,
         ),
       ),
@@ -757,17 +761,17 @@ class _TracePainter extends CustomPainter {
       double scale;
 
       if (checkpoint.reached) {
-        color = Colors.green;
+        color = AppColors.success;
         scale = 1.0;
       } else if (isFirstInStroke && isNext) {
-        color = Colors.green;
+        color = AppColors.success;
         scale = 1.0 + hintPulse * 0.5; // bigger pulse than a regular "next"
         _drawStartHalo(canvas, checkpoint.position, hintPulse);
       } else if (isNext) {
-        color = Colors.orange;
+        color = AppColors.warning;
         scale = 1.0 + hintPulse * 0.3;
       } else {
-        color = Colors.grey.shade400;
+        color = AppColors.neutralMuted;
         scale = 1.0;
       }
 
@@ -795,7 +799,7 @@ class _TracePainter extends CustomPainter {
     // than straight segments between raw points, so jittery finger input
     // renders as a clean curve.
     final strokePaint = Paint()
-      ..color = failed ? Colors.red : Colors.blue
+      ..color = failed ? AppColors.error : AppColors.info
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
@@ -831,7 +835,7 @@ class _TracePainter extends CustomPainter {
   void _drawStartHalo(Canvas canvas, Offset center, double pulse) {
     final radius = checkpointArrowSize * (1.4 + pulse * 0.6);
     final paint = Paint()
-      ..color = Colors.green.withValues(alpha: 0.18 + pulse * 0.12)
+      ..color = AppColors.success.withValues(alpha: 0.18 + pulse * 0.12)
       ..style = PaintingStyle.fill;
     canvas.drawCircle(center, radius, paint);
   }
@@ -897,7 +901,7 @@ class _TracePainter extends CustomPainter {
 
     final opacity = 0.45 + (pulse * 0.4); // breathes between ~0.45 and ~0.85
     final linePaint = Paint()
-      ..color = Colors.orange.withValues(alpha: opacity)
+      ..color = AppColors.warning.withValues(alpha: opacity)
       ..strokeWidth = 3
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;

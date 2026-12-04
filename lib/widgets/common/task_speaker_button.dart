@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
 import '../../providers/audio_providers.dart';
 
 class TaskSpeakerButton extends ConsumerWidget {
@@ -22,14 +24,14 @@ class TaskSpeakerButton extends ConsumerWidget {
         color: colorScheme.primaryContainer,
         border: Border.all(
           color: colorScheme.primary,
-          width: 1.5,
+          width: AppSizes.borderSemi,
         ),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.ms),
       ),
       child: IconButton(
         icon: Icon(Icons.campaign, size: iconSize),
         onPressed: () => ref.read(audioServiceProvider).speak(audioId),
-        tooltip: 'Hear pronunciation',
+        tooltip: UIStrings.hearPronunciation,
         color: colorScheme.onPrimaryContainer,
       ),
     );

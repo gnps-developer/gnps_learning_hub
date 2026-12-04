@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../config/forest_palette.dart';
 import 'props/forest_trail_props.dart';
 import 'props/forest_tree.dart';
 import 'props/forest_bush.dart';
@@ -38,7 +39,7 @@ class ForestBackgroundPainter extends CustomPainter {
     final rect = Offset.zero & size;
     final gradientPaint = Paint()
       ..shader = const LinearGradient(
-        colors: [Color(0xFFEBF7E4), Color(0xFFD5EEC2)],
+        colors: [ForestPalette.skyTop, ForestPalette.skyBottom],
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
       ).createShader(rect);

@@ -26,7 +26,7 @@ class TaskGridTile extends StatelessWidget {
   Widget build(BuildContext context) {
     Color? borderColor;
     if (isSelected) {
-      borderColor = (isCorrect ?? false) ? Colors.green : Colors.red;
+      borderColor = (isCorrect ?? false) ? AppColors.success : AppColors.error;
     }
 
     return GestureDetector(
@@ -36,8 +36,8 @@ class TaskGridTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surfaceContainerHighest,
           border: Border.all(
-            color: borderColor ?? Colors.grey.shade300,
-            width: 3,
+            color: borderColor ?? AppColors.border,
+            width: AppSizes.borderThick,
           ),
           borderRadius: BorderRadius.circular(borderRadius),
         ),

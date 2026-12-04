@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/reward_config.dart';
+import '../../config/ui_config.dart';
 import '../../config/ui_strings.dart';
 
 class CurrentLessonBanner extends StatelessWidget {
@@ -32,12 +33,12 @@ class CurrentLessonBanner extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(12, 8, 20, 20),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.ms, AppSpacing.sm, AppSpacing.ml, AppSpacing.ml),
       decoration: BoxDecoration(
         color: scheme.primary,
         borderRadius: const BorderRadius.only(
-          bottomLeft: Radius.circular(28),
-          bottomRight: Radius.circular(28),
+          bottomLeft: Radius.circular(AppRadius.xxl),
+          bottomRight: Radius.circular(AppRadius.xxl),
         ),
       ),
       child: Column(
@@ -52,16 +53,16 @@ class CurrentLessonBanner extends StatelessWidget {
               const Spacer(),
               _StatChip(
                 icon: Icons.local_fire_department,
-                color: Colors.orangeAccent,
+                color: AppColors.streakAccent,
                 value: '$streak',
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSpacing.sm),
               _PointsChip(chipKey: iconKey, value: points),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.sm),
           Padding(
-            padding: const EdgeInsets.only(left: 8),
+            padding: const EdgeInsets.only(left: AppSpacing.sm),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -76,35 +77,35 @@ class CurrentLessonBanner extends StatelessWidget {
                   Text(
                     sectionTitle!,
                     style: TextStyle(
-                      color: scheme.onPrimary.withValues(alpha: 0.8),
-                      fontSize: 14,
+                      color: scheme.onPrimary.withValues(alpha: AppOpacity.high),
+                      fontSize: AppFontSizes.md,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.ms),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
                   child: LinearProgressIndicator(
                     value: progressFraction,
-                    minHeight: 8,
-                    backgroundColor: scheme.onPrimary.withValues(alpha: 0.25),
+                    minHeight: AppSizes.progressThin,
+                    backgroundColor: scheme.onPrimary.withValues(alpha: AppOpacity.quarter),
                     valueColor: AlwaysStoppedAnimation(scheme.onPrimary),
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
                   '${UIStrings.taskLabel} ${taskIndex + 1} ${UIStrings.ofLabel} $totalTasks',
                   style: TextStyle(
-                    color: scheme.onPrimary.withValues(alpha: 0.8),
-                    fontSize: 12,
+                    color: scheme.onPrimary.withValues(alpha: AppOpacity.high),
+                    fontSize: AppFontSizes.smPlus,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -131,16 +132,16 @@ class _StatChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.ms, vertical: AppSpacing.sm),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(20),
+        color: Colors.white.withValues(alpha: AppOpacity.faintPlus),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: color, size: 20),
-          const SizedBox(width: 6),
+          Icon(icon, color: color, size: AppIconSizes.md),
+          const SizedBox(width: AppSpacing.xs),
           Text(
             value,
             style: const TextStyle(
@@ -169,19 +170,19 @@ class _PointsChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       key: chipKey,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.ms, vertical: AppSpacing.sm),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(20),
+        color: Colors.white.withValues(alpha: AppOpacity.faintPlus),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(RewardConfig.icon, color: RewardConfig.color, size: 20),
-          const SizedBox(width: 6),
+          Icon(RewardConfig.icon, color: RewardConfig.color, size: AppIconSizes.md),
+          const SizedBox(width: AppSpacing.xs),
           TweenAnimationBuilder<double>(
             tween: Tween<double>(begin: 0, end: value.toDouble()),
-            duration: const Duration(milliseconds: 900),
+            duration: AppDurations.slowPlus,
             curve: Curves.easeOutCubic,
             builder: (context, animatedValue, child) => Text(
               '${animatedValue.round()}',

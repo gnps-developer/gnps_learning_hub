@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../config/ui_config.dart';
+import '../config/ui_strings.dart';
 import '../models/progress.dart';
 import '../models/avatar/avatar_slot.dart';
 import '../models/shop/shop_item.dart';
@@ -59,16 +61,16 @@ class _AvatarCustomizationScreenState
     final discard = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Discard changes?'),
-        content: const Text('You haven\'t saved your new look yet.'),
+        title: const Text(UIStrings.discardChangesTitle),
+        content: const Text(UIStrings.discardChangesContent),
         actions: [
           TextButton(
             onPressed: () => context.pop(false),
-            child: const Text('Keep editing'),
+            child: const Text(UIStrings.keepEditing),
           ),
           FilledButton(
             onPressed: () => context.pop(true),
-            child: const Text('Discard'),
+            child: const Text(UIStrings.discard),
           ),
         ],
       ),
@@ -90,7 +92,7 @@ class _AvatarCustomizationScreenState
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Customize Avatar')),
+        appBar: AppBar(title: const Text(UIStrings.customizeAvatarTitle)),
         body: SafeArea(
           child: progressAsync.when(
             data: (progress) => catalogAsync.when(
@@ -128,26 +130,26 @@ class _AvatarCustomizationScreenState
 
                 return Column(
                   children: [
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.ms),
                     Flexible(
                       child: Container(
-                        constraints: const BoxConstraints(maxHeight: 375, maxWidth: 300),
+                        constraints: const BoxConstraints(maxHeight: AppSizes.avatarPreviewMaxHeight, maxWidth: AppSizes.avatarPreviewMaxWidth),
                         child: AvatarPreview(
                           equippedItemIds: _preview!,
                           catalog: catalog,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.ms),
                     SizedBox(
-                      height: 44,
+                      height: AppSizes.chipBarHeight,
                       child: ListView(
                         scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                         children: visibleSlots.map((slot) {
                           final selected = slot == _selectedSlot;
                           return Padding(
-                            padding: const EdgeInsets.only(right: 8),
+                            padding: const EdgeInsets.only(right: AppSpacing.sm),
                             child: ChoiceChip(
                               label: Text(slot.displayName),
                               selected: selected,
@@ -158,17 +160,17 @@ class _AvatarCustomizationScreenState
                         }).toList(),
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.md),
                     Expanded(
                       child: slotItems.isEmpty
                           ? Center(
                               child: Text(
-                                'No owned items in this category yet.',
+                                UIStrings.noOwnedItems,
                                 style: Theme.of(context).textTheme.bodyMedium,
                               ),
                             )
                           : GridView.builder(
-                              padding: const EdgeInsets.all(16),
+                              padding: AppInsets.card,
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: 4,
@@ -223,22 +225,24 @@ class _AvatarCustomizationScreenState
                             ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: AppInsets.card,
                       child: FilledButton(
                         onPressed: _hasChanges
                             ? () => _confirm(progress, catalog)
                             : null,
-                        child: const Text('Confirm'),
+                        child: const Text(UIStrings.confirm),
                       ),
                     ),
                   ],
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('Error loading catalog: $e')),
+              error: (e, _) =>
+                  Center(child: Text(UIStrings.errorLoadingCatalog(e))),
             ),
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: Text('Error loading progress: $e')),
+            error: (e, _) =>
+                Center(child: Text(UIStrings.errorLoadingProgress(e))),
           ),
         ),
       ),
@@ -259,29 +263,29 @@ class _ItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tileColor = item.color ?? Colors.grey;
+    final tileColor = item.color ?? AppColors.neutral;
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
           color: item.imageAssetPath != null
-              ? Colors.grey.withValues(alpha: 0.08)
-              : tileColor.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(12),
+              ? AppColors.neutral.withValues(alpha: 0.08)
+              : tileColor.withValues(alpha: AppOpacity.faintPlus),
+          borderRadius: BorderRadius.circular(AppRadius.ms),
           border: Border.all(
             color: selected
                 ? Theme.of(context).colorScheme.primary
                 : Colors.transparent,
-            width: 2,
+            width: AppSizes.borderMedium,
           ),
         ),
         child: item.imageAssetPath != null
             ? Padding(
-                padding: const EdgeInsets.all(4),
+                padding: const EdgeInsets.all(AppSpacing.xs),
                 child: SvgPicture.asset(item.imageAssetPath!),
               )
-            : Icon(item.icon, color: tileColor, size: 28),
+            : Icon(item.icon, color: tileColor, size: AppIconSizes.lg),
       ),
     );
   }

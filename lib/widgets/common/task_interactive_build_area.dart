@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../../config/ui_strings.dart';
 import 'task_build_area.dart';
 
 /// A specialized [TaskBuildArea] that integrates a [DragTarget].
@@ -17,7 +19,7 @@ class TaskInteractiveBuildArea<T extends Object> extends StatelessWidget {
     required this.onAccept,
     this.isCorrect,
     this.shakeController,
-    this.hintText = 'Drag items here',
+    this.hintText = UIStrings.dragItemsHere,
     this.spacing = 12,
   });
 

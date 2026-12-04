@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../models/task.dart';
+import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
 import '../../providers/audio_providers.dart';
 import '../common/task_header.dart';
 
@@ -48,7 +50,7 @@ class _MatchingWordsTaskWidgetState extends ConsumerState<MatchingWordsTaskWidge
       ref.read(audioServiceProvider).playSuccess();
       
       if (_completedGurmukhi.length == _gurmukhiWords.length) {
-        Future.delayed(const Duration(milliseconds: 600), widget.onComplete);
+        Future.delayed(AppDurations.mediumSlow, widget.onComplete);
       }
     } else {
       HapticFeedback.heavyImpact();
@@ -60,11 +62,13 @@ class _MatchingWordsTaskWidgetState extends ConsumerState<MatchingWordsTaskWidge
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: AppInsets.card,
       child: Column(
         children: [
-          const TaskHeader(title: 'Match Gurmukhi words to English'),
-          const SizedBox(height: 24),
+          const TaskHeader(
+            title: UIStrings.matchingWordsInstruction,
+          ),
+          const SizedBox(height: AppSpacing.lg),
           Expanded(
             child: Row(
               children: [
@@ -96,7 +100,7 @@ class _MatchingWordsTaskWidgetState extends ConsumerState<MatchingWordsTaskWidge
                     }).toList(),
                   ),
                 ),
-                const SizedBox(width: 32),
+                const SizedBox(width: AppSpacing.xl),
                 // English words (Right)
                 Expanded(
                   child: Column(
@@ -153,25 +157,25 @@ class _WordTile extends StatelessWidget {
         ? scheme.secondaryContainer 
         : scheme.primaryContainer;
     
-    if (isCompleted) backgroundColor = Colors.green.shade100;
+    if (isCompleted) backgroundColor = AppColors.successContainer;
     if (isTargeted) backgroundColor = scheme.tertiaryContainer;
-    if (isDragging) backgroundColor = backgroundColor.withValues(alpha: 0.3);
+    if (isDragging) backgroundColor = backgroundColor.withValues(alpha: AppOpacity.disabled);
 
     return Material(
       color: Colors.transparent,
       child: Container(
         width: isFeedback ? 140 : double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.ms, vertical: AppSpacing.md),
         decoration: BoxDecoration(
           color: backgroundColor,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.ms),
           border: Border.all(
-            color: isCompleted ? Colors.green : (isTargeted ? scheme.tertiary : scheme.outlineVariant),
+            color: isCompleted ? AppColors.success : (isTargeted ? scheme.tertiary : scheme.outlineVariant),
             width: isTargeted ? 3 : 1,
           ),
           boxShadow: isFeedback ? [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.2),
+              color: Colors.black.withValues(alpha: AppOpacity.subtle),
               blurRadius: 8,
               offset: const Offset(0, 4),
             )
@@ -184,7 +188,7 @@ class _WordTile extends StatelessWidget {
             style: TextStyle(
               fontSize: isEnglish ? 18 : 22,
               fontWeight: FontWeight.bold,
-              color: isCompleted ? Colors.green.shade900 : (isEnglish ? scheme.onSecondaryContainer : scheme.onPrimaryContainer),
+              color: isCompleted ? AppColors.successDarker : (isEnglish ? scheme.onSecondaryContainer : scheme.onPrimaryContainer),
             ),
           ),
         ),

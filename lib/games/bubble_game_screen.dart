@@ -145,7 +145,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
     });
 
     _gameLoop = Timer.periodic(
-      const Duration(milliseconds: 16),
+      AppDurations.tick,
       (timer) {
         if (!_gameOver) _updateBubbles();
       },
@@ -189,8 +189,8 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
           letter: letter,
           speed: _minSpeed + _random.nextDouble() * (_maxSpeed - _minSpeed),
           size: bubbleSize,
-          color: Colors.primaries[_random.nextInt(Colors.primaries.length)]
-              .withValues(alpha: 0.6),
+          color: AppColors.bubblePalette[_random.nextInt(AppColors.bubblePalette.length)]
+              .withValues(alpha: AppOpacity.strong),
         ),
       );
     });
@@ -243,7 +243,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
     }
 
     // Stage 1: Show the result icon for a moment
-    await Future.delayed(const Duration(milliseconds: 600));
+    await Future.delayed(AppDurations.mediumSlow);
     if (!mounted) return;
 
     // Stage 2: Trigger the "burst" animation
@@ -252,7 +252,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
     });
 
     // Stage 3: Wait for animation to finish before removing
-    await Future.delayed(const Duration(milliseconds: 400));
+    await Future.delayed(AppDurations.medium);
     if (!mounted) return;
 
     setState(() {
@@ -367,7 +367,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
             // UI Overlay
             SafeArea(
               child: Padding(
-                padding: const EdgeInsets.all(16.0),
+                padding: AppInsets.card,
                 child: Column(
                   children: [
                     Row(
@@ -375,10 +375,10 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                       children: [
                         context.canSafelyPop
                             ? IconButton(
-                                icon: const Icon(Icons.close, size: 32),
+                                icon: const Icon(Icons.close, size: AppIconSizes.xl),
                                 onPressed: () => context.exitToJourney(_newAchievement),
                               )
-                            : const SizedBox(width: 32, height: 32),
+                            : const SizedBox(width: AppIconSizes.xl, height: AppIconSizes.xl),
                         Row(
                           children: [
                             ...List.generate(
@@ -394,7 +394,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                                     ? Icons.favorite
                                     : Icons.favorite_border,
                                 color: AppColors.heart,
-                                size: 32,
+                                size: AppIconSizes.xl,
                               ),
                             ),
                             if ((ref
@@ -410,16 +410,16 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                                 style: const TextStyle(
                                   color: AppColors.heart,
                                   fontWeight: FontWeight.bold,
-                                  fontSize: 20,
+                                  fontSize: AppFontSizes.xl,
                                 ),
                               ),
                             ],
                           ],
                         ),
                         Text(
-                          '${UIStrings.scoreLabel}: $_score',
+                          UIStrings.scoreLine(_score),
                           style: const TextStyle(
-                            fontSize: 24,
+                            fontSize: AppFontSizes.xxl,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -430,12 +430,21 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                       children: [
                         if (_selectedDifficulty != null) ...[
                           Text(
-                            'Difficulty: ${_selectedDifficulty!.displayName}',
+                            UIStrings.difficultyLine(
+                              _selectedDifficulty!.displayName,
+                            ),
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                           const SizedBox(width: AppSpacing.sm),
                           Text(
-                            'Best: ${ref.read(progressProvider).value?.gameHighScores[widget.game.id]?[_selectedDifficulty!.name] ?? 0} ⭐',
+                            UIStrings.bestAttempt(
+                              ref
+                                      .read(progressProvider)
+                                      .value
+                                      ?.gameHighScores[widget.game.id]?[_selectedDifficulty!
+                                          .name] ??
+                                  0,
+                            ),
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ],
@@ -445,11 +454,11 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                     Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.lg,
-                        vertical: 12,
+                        vertical: AppSpacing.ms,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.8),
-                        borderRadius: BorderRadius.circular(20),
+                        color: Colors.white.withValues(alpha: AppOpacity.high),
+                        borderRadius: BorderRadius.circular(AppRadius.lg),
                       ),
                       child: Column(
                         children: [
@@ -475,7 +484,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
 
             if (_gameOver)
               Container(
-                color: AppColors.barrierDark.withValues(alpha: 0.7),
+                color: AppColors.barrierDark.withValues(alpha: AppOpacity.emphasized),
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -484,7 +493,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                         _gameWon ? UIStrings.victoryTitle : UIStrings.gameOverTitle,
                         style: TextStyle(
                           color: _gameWon ? Colors.yellow : AppColors.error,
-                          fontSize: 48,
+                          fontSize: AppFontSizes.gridTileLetter,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -493,7 +502,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                         UIStrings.finalScore(_score),
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 24,
+                          fontSize: AppFontSizes.xxl,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xl),
@@ -570,19 +579,19 @@ class _DifficultySelectionOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.black.withValues(alpha: 0.5),
+      color: AppColors.scrim,
       child: Center(
         child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 32),
+          margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surface,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(AppRadius.xxl),
             boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 20)],
           ),
           child: Stack(
             children: [
               Padding(
-                padding: const EdgeInsets.all(24),
+                padding: AppInsets.screen,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -593,21 +602,21 @@ class _DifficultySelectionOverlay extends StatelessWidget {
                           ),
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 8),
-                    const Text('Select difficulty:'),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSpacing.sm),
+                    const Text(UIStrings.selectDifficulty),
+                    const SizedBox(height: AppSpacing.lg),
                     _DifficultyButton(
                       difficulty: GameDifficulty.easy,
                       isLocked: false,
                       onPressed: () => onSelected(GameDifficulty.easy),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.ms),
                     _DifficultyButton(
                       difficulty: GameDifficulty.medium,
                       isLocked: unlockedLevel < 1,
                       onPressed: () => onSelected(GameDifficulty.medium),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.ms),
                     _DifficultyButton(
                       difficulty: GameDifficulty.hard,
                       isLocked: unlockedLevel < 2,
@@ -617,8 +626,8 @@ class _DifficultySelectionOverlay extends StatelessWidget {
                 ),
               ),
               Positioned(
-                right: 8,
-                top: 8,
+                right: AppSpacing.sm,
+                top: AppSpacing.sm,
                 child: IconButton(
                   icon: const Icon(Icons.close),
                   onPressed: onClose,
@@ -649,12 +658,12 @@ class _DifficultyButton extends StatelessWidget {
       width: double.infinity,
       child: OutlinedButton.icon(
         onPressed: isLocked ? null : onPressed,
-        icon: Icon(isLocked ? Icons.lock : difficulty.icon, size: 20),
+        icon: Icon(isLocked ? Icons.lock : difficulty.icon, size: AppIconSizes.md),
         label: Text(difficulty.displayName),
         style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 14),
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
         ),
       ),
     );
@@ -694,7 +703,7 @@ class _BubbleWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(end: bubble.popped ? 1.0 : 0.0),
-      duration: const Duration(milliseconds: 400),
+      duration: AppDurations.medium,
       curve: Curves.easeOutCubic,
       builder: (context, value, child) {
         // When popped: scale from 1.0 to 1.5, fade from 1.0 to 0.0
@@ -717,9 +726,9 @@ class _BubbleWidget extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  bubble.color.withValues(alpha: 0.85),
-                  bubble.color.withValues(alpha: 0.6),
-                  bubble.color.withValues(alpha: 0.3),
+                  bubble.color.withValues(alpha: AppOpacity.overlay),
+                  bubble.color.withValues(alpha: AppOpacity.strong),
+                  bubble.color.withValues(alpha: AppOpacity.disabled),
                 ],
                 stops: const [0.0, 0.7, 1.0],
                 center: const Alignment(-0.3, -0.3),
@@ -727,19 +736,19 @@ class _BubbleWidget extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.3),
+                  color: AppColors.shadowMedium,
                   blurRadius: 12,
                   offset: const Offset(5, 8),
                 ),
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
+                  color: AppColors.shadowLight,
                   blurRadius: 6,
                   offset: const Offset(2, 4),
                 ),
               ],
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.3),
-                width: 1.0,
+                color: Colors.white.withValues(alpha: AppOpacity.disabled),
+                width: AppSizes.borderThin,
               ),
             ),
           ),
@@ -755,8 +764,8 @@ class _BubbleWidget extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    Colors.white.withValues(alpha: 0.35),
-                    Colors.white.withValues(alpha: 0.0),
+                    Colors.white.withValues(alpha: AppOpacity.thirtyFive),
+                    Colors.white.withValues(alpha: AppOpacity.zero),
                   ],
                   stops: const [0.2, 1.0],
                 ),
@@ -767,7 +776,7 @@ class _BubbleWidget extends StatelessWidget {
           // Content (Letter or Status Icon)
           Center(
             child: Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(AppSpacing.sm),
               child: _buildContent(),
             ),
           ),
@@ -780,7 +789,7 @@ class _BubbleWidget extends StatelessWidget {
     if (bubble.status == _BubbleStatus.correct) {
       return Icon(
         Icons.check_circle,
-        color: Colors.green,
+        color: AppColors.success,
         size: bubble.size * 0.7,
         shadows: const [Shadow(color: Colors.black26, blurRadius: 8)],
       );
@@ -788,7 +797,7 @@ class _BubbleWidget extends StatelessWidget {
     if (bubble.status == _BubbleStatus.wrong) {
       return Icon(
         Icons.cancel,
-        color: Colors.red,
+        color: AppColors.error,
         size: bubble.size * 0.7,
         shadows: const [Shadow(color: Colors.black26, blurRadius: 8)],
       );

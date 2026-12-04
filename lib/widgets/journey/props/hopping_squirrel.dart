@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/ui_config.dart';
 
 /// A squirrel that hops gently in place, as if perched near a tree.
 class HoppingSquirrel extends StatefulWidget {
@@ -8,7 +9,7 @@ class HoppingSquirrel extends StatefulWidget {
 
   const HoppingSquirrel({
     super.key,
-    this.period = const Duration(milliseconds: 1400),
+    this.period = AppDurations.hop,
     this.size = 26,
   });
 

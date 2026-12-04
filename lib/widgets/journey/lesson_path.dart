@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
 import '../../models/lesson.dart';
 import '../../models/game_config.dart';
 import './props/flying_butterfly.dart';
@@ -91,7 +92,7 @@ class LessonPath extends StatelessWidget {
             left: x,
             top: y,
             child: FloatingLeaf(
-              size: 16 + random.nextDouble() * 10,
+              size: AppIconSizes.sm + random.nextDouble() * 10,
               period: Duration(milliseconds: 2200 + random.nextInt(1600)),
             ),
           ),
@@ -233,7 +234,7 @@ class LessonPath extends StatelessWidget {
                   Positioned(
                     left: nodeCenters[i].dx - 70,
                     top: nodeCenters[i].dy - _nodeSize / 2 - 50,
-                    width: 140,
+                    width: AppSizes.buttonMin.width,
                     child: LessonNode(
                       title: lessons[i].title,
                       state: _stateFor(lessons[i]),

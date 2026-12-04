@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
+
 class GameNode extends StatefulWidget {
   final String title;
   final bool isLocked;
@@ -28,7 +30,7 @@ class _GameNodeState extends State<GameNode> with SingleTickerProviderStateMixin
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 2),
+      duration: AppDurations.short,
     )..repeat(reverse: true);
   }
 
@@ -52,42 +54,42 @@ class _GameNodeState extends State<GameNode> with SingleTickerProviderStateMixin
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  width: 60,
-                  height: 60,
+                  width: AppSizes.gameNode,
+                  height: AppSizes.gameNode,
                   decoration: BoxDecoration(
-                    color: widget.isLocked ? Colors.grey.shade300 : widget.color.withValues(alpha: 0.9),
+                    color: widget.isLocked ? AppColors.border : widget.color.withValues(alpha: AppOpacity.solid),
                     shape: BoxShape.circle,
                     boxShadow: [
                       if (!widget.isLocked)
                         BoxShadow(
-                          color: widget.color.withValues(alpha: 0.4),
+                          color: widget.color.withValues(alpha: AppOpacity.muted),
                           blurRadius: 12 + (_controller.value * 4),
                           spreadRadius: 2 + (_controller.value * 2),
                         ),
                     ],
                     border: Border.all(
-                      color: widget.isLocked ? Colors.grey.shade400 : widget.color,
-                      width: 3,
+                      color: widget.isLocked ? AppColors.neutralMuted : widget.color,
+                      width: AppSizes.borderThick,
                     ),
                   ),
                   child: Icon(
                     widget.isLocked ? Icons.lock : widget.icon,
-                    color: widget.isLocked ? Colors.grey.shade600 : Colors.white,
-                    size: 30,
+                    color: widget.isLocked ? AppColors.neutralText : Colors.white,
+                    size: AppIconSizes.lgPlus,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: AppSpacing.xs),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xxs),
                   decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.6),
-                    borderRadius: BorderRadius.circular(10),
+                    color: Colors.black.withValues(alpha: AppOpacity.strong),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                   ),
                   child: Text(
                     widget.title,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 10,
+                      fontSize: AppFontSizes.xxs,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

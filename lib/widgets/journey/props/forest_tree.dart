@@ -1,5 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/forest_palette.dart';
+import '../../../config/ui_config.dart';
 import 'forest_utils.dart';
 import 'forest_bush.dart';
 
@@ -46,13 +48,13 @@ class ForestTree {
       trunkPath,
       Paint()
         ..shader = const LinearGradient(
-          colors: [Color(0xFF725640), Color(0xFF95744F), Color(0xFF7A5C3E)],
+          colors: [ForestPalette.trunkDark, ForestPalette.trunkLight, ForestPalette.trunkMid],
           stops: [0.0, 0.55, 1.0],
         ).createShader(trunkRect),
     );
 
     final barkPaint = Paint()
-      ..color = const Color(0xFF5E4630).withValues(alpha: 0.5)
+      ..color = ForestPalette.trunkShadow.withValues(alpha: AppOpacity.medium)
       ..strokeWidth = 1;
     for (int i = -1; i <= 1; i++) {
       canvas.drawLine(
@@ -70,23 +72,23 @@ class ForestTree {
         width: trunkBaseWidth * 1.6,
         height: trunkBaseWidth * 0.5,
       ),
-      Paint()..color = const Color(0xFF6E5236).withValues(alpha: 0.35),
+      Paint()..color = ForestPalette.trunk.withValues(alpha: AppOpacity.thirtyFive),
     );
 
     final hueShift = random.nextDouble();
     final darkGreen = Color.lerp(
-      const Color(0xFF365E30),
-      const Color(0xFF3F7238),
+      ForestPalette.canopyDeep,
+      ForestPalette.canopyMidDark,
       hueShift,
     )!;
     final midGreen = Color.lerp(
-      const Color(0xFF54924A),
-      const Color(0xFF6FA85C),
+      ForestPalette.canopyMidLight,
+      ForestPalette.canopyBright,
       hueShift,
     )!;
     final lightGreen = Color.lerp(
-      const Color(0xFF80B86A),
-      const Color(0xFF9BCB82),
+      ForestPalette.canopyGlow,
+      ForestPalette.canopyHighlight,
       hueShift,
     )!;
 
@@ -107,7 +109,7 @@ class ForestTree {
       final r = foliageRadius * (0.5 + random.nextDouble() * 0.16);
       canvas.drawPath(
         ForestUtils.organicBlobPath(center, r, random),
-        Paint()..color = darkGreen.withValues(alpha: 0.85),
+        Paint()..color = darkGreen.withValues(alpha: AppOpacity.overlay),
       );
     }
 
@@ -116,11 +118,11 @@ class ForestTree {
       final r = foliageRadius * (0.46 + random.nextDouble() * 0.16);
       canvas.drawPath(
         ForestUtils.organicBlobPath(center, r, random),
-        Paint()..color = midGreen.withValues(alpha: 0.95),
+        Paint()..color = midGreen.withValues(alpha: AppOpacity.almostOpaque),
       );
     }
 
-    final dabPaint = Paint()..color = darkGreen.withValues(alpha: 0.3);
+    final dabPaint = Paint()..color = darkGreen.withValues(alpha: AppOpacity.disabled);
     for (int i = 0; i < 7; i++) {
       final angle = random.nextDouble() * 2 * pi;
       final dist = random.nextDouble() * foliageRadius * 0.55;
@@ -142,10 +144,10 @@ class ForestTree {
         random,
         irregularity: 0.3,
       ),
-      Paint()..color = lightGreen.withValues(alpha: 0.55),
+      Paint()..color = lightGreen.withValues(alpha: AppOpacity.fiftyFive),
     );
 
-    final sparklePaint = Paint()..color = lightGreen.withValues(alpha: 0.55);
+    final sparklePaint = Paint()..color = lightGreen.withValues(alpha: AppOpacity.fiftyFive);
     for (int i = 0; i < 5; i++) {
       final angle = pi * 1.1 + random.nextDouble() * pi * 0.6;
       final dist = random.nextDouble() * foliageRadius * 0.38;
@@ -166,7 +168,7 @@ class ForestTree {
   ) {
     ForestUtils.paintShadow(canvas, base, height * 0.32, height * 0.16);
 
-    final trunkPaint = Paint()..color = const Color(0xFF6E5236);
+    final trunkPaint = Paint()..color = ForestPalette.trunk;
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCenter(
@@ -181,10 +183,10 @@ class ForestTree {
 
     const tiers = 4;
     final tierColors = [
-      const Color(0xFF2F5B2A),
-      const Color(0xFF3D6B36),
-      const Color(0xFF4B7F42),
-      const Color(0xFF5C9650),
+      ForestPalette.canopyDeepest,
+      ForestPalette.canopyDark,
+      ForestPalette.canopyMid,
+      ForestPalette.canopyLight,
     ];
 
     for (int t = 0; t < tiers; t++) {
@@ -228,20 +230,20 @@ class ForestTree {
 
       canvas.drawPath(
         tierPath,
-        Paint()..color = tierColors[t].withValues(alpha: 0.95),
+        Paint()..color = tierColors[t].withValues(alpha: AppOpacity.almostOpaque),
       );
       canvas.drawPath(
         tierPath,
         Paint()
-          ..color = const Color(0xFF24401F).withValues(alpha: 0.4)
+          ..color = ForestPalette.canopyShadow.withValues(alpha: AppOpacity.muted)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.7,
       );
 
       final highlightPaint = Paint()
-        ..color = const Color(
-          0xFF8FCB78,
-        ).withValues(alpha: 0.35 * (0.4 + progress * 0.6));
+        ..color = ForestPalette.canopyShine.withValues(
+          alpha: 0.35 * (0.4 + progress * 0.6),
+        );
       final hlPath = Path()
         ..moveTo(top.dx, top.dy + tierDepth * 0.1)
         ..lineTo(leftBase.dx + tierWidth * 0.18, leftBase.dy - tierDepth * 0.05)

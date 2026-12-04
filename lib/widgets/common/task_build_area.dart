@@ -1,6 +1,9 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
+
 class TaskBuildArea extends StatelessWidget {
   final List<Widget> children;
   final bool? isCorrect;
@@ -13,7 +16,7 @@ class TaskBuildArea extends StatelessWidget {
     required this.children,
     this.isCorrect,
     this.shakeController,
-    this.hintText = 'Drag items here',
+    this.hintText = UIStrings.dragItemsHere,
     this.spacing = 8,
   });
 
@@ -21,17 +24,17 @@ class TaskBuildArea extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget content = Container(
       width: double.infinity,
-      constraints: const BoxConstraints(minHeight: 110),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      constraints: const BoxConstraints(minHeight: AppSizes.buildAreaMinHeight),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.ml, vertical: AppSpacing.lg),
       decoration: BoxDecoration(
-        color: Colors.grey.shade50,
+        color: AppColors.surfaceMuted,
         border: Border.all(
           color: isCorrect == null
-              ? Colors.grey.shade300
-              : (isCorrect! ? Colors.green : Colors.red),
-          width: 3,
+              ? AppColors.border
+              : (isCorrect! ? AppColors.success : AppColors.error),
+          width: AppSizes.borderThick,
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Wrap(
         spacing: spacing,
@@ -43,8 +46,8 @@ class TaskBuildArea extends StatelessWidget {
                 Text(
                   hintText,
                   style: TextStyle(
-                    color: Colors.grey.shade400,
-                    fontSize: 18,
+                    color: AppColors.neutralMuted,
+                    fontSize: AppFontSizes.lg,
                     fontWeight: FontWeight.w500,
                   ),
                 )

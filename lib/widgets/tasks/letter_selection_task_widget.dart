@@ -7,6 +7,7 @@ import '../../models/task.dart';
 import '../../providers/audio_providers.dart';
 import '../../config/task_config.dart';
 import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
 import '../common/task_speaker_button.dart';
 import '../common/task_header.dart';
 import '../common/task_grid_tile.dart';
@@ -37,7 +38,7 @@ class _LetterSelectionTaskWidgetState
 
   late final AnimationController _shakeController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 400),
+    duration: AppDurations.medium,
   );
 
   @override
@@ -76,7 +77,7 @@ class _LetterSelectionTaskWidgetState
     });
 
     if (option == correct) {
-      Future.delayed(const Duration(milliseconds: 600), widget.onComplete);
+      Future.delayed(AppDurations.mediumSlow, widget.onComplete);
     } else {
       HapticFeedback.heavyImpact();
       _shakeController.forward(from: 0.0);
@@ -103,16 +104,18 @@ class _LetterSelectionTaskWidgetState
     const spacing = AppSpacing.md;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
+      padding: AppInsets.taskPage,
       child: Column(
         children: [
-          const TaskHeader(title: 'Listen and select the correct letter'),
-          const SizedBox(height: 32),
+          const TaskHeader(
+            title: UIStrings.letterSelectionInstruction,
+          ),
+          const SizedBox(height: AppSpacing.xl),
           TaskSpeakerButton(
             audioId: widget.task.content['audioFile'] as String? ?? '',
             iconSize: 64,
           ),
-          const SizedBox(height: 48),
+          const SizedBox(height: AppSpacing.xxl),
           Expanded(
             child: AnimatedBuilder(
               animation: _shakeController,

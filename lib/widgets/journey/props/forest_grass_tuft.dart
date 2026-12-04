@@ -1,10 +1,12 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/forest_palette.dart';
+import '../../../config/ui_config.dart';
 
 class ForestGrassTuft {
   static void paint(Canvas canvas, Offset base, Random random) {
     final paint = Paint()
-      ..color = const Color(0xFF6FA85C).withValues(alpha: 0.85)
+      ..color = ForestPalette.canopyBright.withValues(alpha: AppOpacity.overlay)
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round;
     for (int blade = 0; blade < 3; blade++) {

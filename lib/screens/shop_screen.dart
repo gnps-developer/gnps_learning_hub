@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../config/reward_config.dart';
+import '../config/ui_config.dart';
+import '../config/ui_strings.dart';
 import '../models/progress.dart';
 import '../models/avatar/avatar_slot.dart';
 import '../models/shop/shop_item.dart';
@@ -21,7 +23,7 @@ class ShopScreen extends ConsumerWidget {
     return progressAsync.when(
       data: (progress) => _ShopContent(progress: progress),
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, _) => const Center(child: Text('Could not load shop.')),
+      error: (_, _) => const Center(child: Text(UIStrings.shopLoadError)),
     );
   }
 }
@@ -36,17 +38,17 @@ class _ShopContent extends ConsumerStatefulWidget {
 }
 
 class _ShopContentState extends ConsumerState<_ShopContent> {
-  String _selectedFilter = 'All';
+  String _selectedFilter = UIStrings.shopFilterAll;
 
   Future<void> _buy(BuildContext context, ShopItem item) async {
     final result = await ref.read(progressProvider.notifier).purchaseItem(item);
     if (!context.mounted) return;
 
     final message = switch (result) {
-      PurchaseResult.success => 'You bought ${item.name}!',
+      PurchaseResult.success => UIStrings.purchaseSuccess(item.name),
       PurchaseResult.insufficientGems =>
-        'Not enough ${RewardConfig.labelPlural} yet.',
-      PurchaseResult.alreadyOwned => 'You already own ${item.name}.',
+        UIStrings.purchaseInsufficient(RewardConfig.labelPlural),
+      PurchaseResult.alreadyOwned => UIStrings.purchaseAlreadyOwned(item.name),
     };
 
     final messenger = ScaffoldMessenger.of(context);
@@ -72,9 +74,9 @@ class _ShopContentState extends ConsumerState<_ShopContent> {
         }).toList();
 
         // Determine available filters based on content
-        final List<String> filters = ['All'];
+        final List<String> filters = [UIStrings.shopFilterAll];
         if (purchasableCatalog.any((i) => i.category == ShopItemCategory.powerUp)) {
-          filters.add('Power-ups');
+          filters.add(UIStrings.shopFilterPowerUps);
         }
         for (final slot in AvatarSlot.values) {
           if (slot == AvatarSlot.base || slot == AvatarSlot.skinTone) continue;
@@ -84,8 +86,8 @@ class _ShopContentState extends ConsumerState<_ShopContent> {
         }
 
         final filteredItems = purchasableCatalog.where((i) {
-          if (_selectedFilter == 'All') return true;
-          if (_selectedFilter == 'Power-ups') {
+          if (_selectedFilter == UIStrings.shopFilterAll) return true;
+          if (_selectedFilter == UIStrings.shopFilterPowerUps) {
             return i.category == ShopItemCategory.powerUp;
           }
           return i.avatarSlot?.displayName == _selectedFilter;
@@ -96,29 +98,29 @@ class _ShopContentState extends ConsumerState<_ShopContent> {
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, 0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Shop',
+                        UIStrings.shopTitle,
                         style: Theme.of(context).textTheme.headlineMedium,
                       ),
                       GemBalance(points: widget.progress.totalPoints),
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.md),
                 SizedBox(
-                  height: 44,
+                  height: AppSizes.chipBarHeight,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                     itemCount: filters.length,
                     itemBuilder: (context, index) {
                       final filter = filters[index];
                       return Padding(
-                        padding: const EdgeInsets.only(right: 8),
+                        padding: const EdgeInsets.only(right: AppSpacing.sm),
                         child: ChoiceChip(
                           label: Text(filter),
                           selected: _selectedFilter == filter,
@@ -130,12 +132,12 @@ class _ShopContentState extends ConsumerState<_ShopContent> {
                     },
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.sm),
                 Expanded(
                   child: filteredItems.isEmpty
-                      ? const Center(child: Text('No items found.'))
+                      ? const Center(child: Text(UIStrings.noShopItems))
                       : GridView.builder(
-                          padding: const EdgeInsets.all(16),
+                          padding: AppInsets.card,
                           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
                             mainAxisSpacing: 12,
@@ -161,7 +163,8 @@ class _ShopContentState extends ConsumerState<_ShopContent> {
         );
       },
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('Error loading catalog: $e')),
+      error: (e, _) =>
+          Center(child: Text(UIStrings.errorLoadingCatalog(e))),
     );
   }
 }

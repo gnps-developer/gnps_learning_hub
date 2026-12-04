@@ -1,5 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/ui_config.dart';
+import '../../../config/forest_palette.dart';
 
 /// A small bird drawn directly with CustomPainter (not an emoji, which
 /// faces the wrong way in most fonts and can't have its wing genuinely
@@ -15,9 +17,9 @@ class FlyingBird extends StatefulWidget {
   const FlyingBird({
     super.key,
     required this.travelWidth,
-    this.period = const Duration(seconds: 8),
+    this.period = AppDurations.ambient,
     this.size = 32,
-    this.color = const Color(0xFF5B6B7A),
+    this.color = ForestPalette.bird,
   });
 
   @override
@@ -89,7 +91,7 @@ class _BirdPainter extends CustomPainter {
       ..close();
     canvas.drawPath(beakPath, beakPaint);
 
-    final tailPaint = Paint()..color = color.withValues(alpha: 0.85);
+    final tailPaint = Paint()..color = color.withValues(alpha: AppOpacity.overlay);
     final tailBase = Offset(w * 0.22, h * 0.55);
     final tailPath = Path()
       ..moveTo(tailBase.dx, tailBase.dy - h * 0.08)
@@ -100,7 +102,7 @@ class _BirdPainter extends CustomPainter {
 
     final shoulder = Offset(w * 0.48, h * 0.42);
     final wingSpan = w * 0.55;
-    final wingPaint = Paint()..color = color.withValues(alpha: 0.95);
+    final wingPaint = Paint()..color = color.withValues(alpha: AppOpacity.almostOpaque);
 
     final wingPath = Path()
       ..moveTo(0, 0)

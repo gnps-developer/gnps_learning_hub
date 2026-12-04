@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gnps_learning_hub/providers/progress_providers.dart';
 import 'package:gnps_learning_hub/config/router.dart';
+import 'package:gnps_learning_hub/config/ui_config.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'widgets/common/web_portrait_wrapper.dart';
 
@@ -33,7 +34,7 @@ class LearningHubApp extends ConsumerWidget {
     final progressAsync = ref.watch(progressProvider);
     final seedColor = progressAsync.maybeWhen(
       data: (progress) => Color(progress.themeSeedColor),
-      orElse: () => Colors.deepOrange,
+      orElse: () => AppColors.defaultSeed,
     );
     final router = ref.watch(routerProvider);
 

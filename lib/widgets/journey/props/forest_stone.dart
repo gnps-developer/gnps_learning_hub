@@ -1,14 +1,16 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/forest_palette.dart';
+import '../../../config/ui_config.dart';
 import 'forest_utils.dart';
 
 class ForestStone {
   static void paint(Canvas canvas, Offset center, double radius, Random random) {
     const baseColors = [
-      Color(0xFF9C9284),
-      Color(0xFFA8A296),
-      Color(0xFF8A8175),
-      Color(0xFFB0AA9C),
+      ForestPalette.stone,
+      ForestPalette.stoneLight,
+      ForestPalette.stoneDark,
+      ForestPalette.stoneHighlight,
     ];
     final base = baseColors[random.nextInt(baseColors.length)];
 
@@ -33,11 +35,11 @@ class ForestStone {
     }
     path.close();
 
-    canvas.drawPath(path, Paint()..color = base.withValues(alpha: 0.9));
+    canvas.drawPath(path, Paint()..color = base.withValues(alpha: AppOpacity.solid));
     canvas.drawPath(
       path,
       Paint()
-        ..color = const Color(0xFF5F594E).withValues(alpha: 0.5)
+        ..color = ForestPalette.stoneShadow.withValues(alpha: AppOpacity.medium)
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.8,
     );
@@ -45,7 +47,7 @@ class ForestStone {
     canvas.drawCircle(
       Offset(-radius * 0.25, -radius * 0.25),
       radius * 0.28,
-      Paint()..color = Colors.white.withValues(alpha: 0.35),
+      Paint()..color = Colors.white.withValues(alpha: AppOpacity.thirtyFive),
     );
 
     canvas.restore();

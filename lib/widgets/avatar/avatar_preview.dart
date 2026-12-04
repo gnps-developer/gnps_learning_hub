@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../config/ui_config.dart';
 import '../../models/avatar/avatar_slot.dart';
 import '../../models/shop/shop_item.dart';
 import '../../models/shop/default_item_ids.dart';
@@ -101,8 +102,8 @@ class AvatarPreview extends StatelessWidget {
       return Center(
         child: Icon(
           item?.icon ?? Icons.person,
-          size: 300 * 0.6,
-          color: skinTone?.color ?? item?.color ?? Colors.grey.shade600,
+          size: AppIconSizes.avatar * 0.6,
+          color: skinTone?.color ?? item?.color ?? AppColors.neutralText,
         ),
       );
     }
@@ -125,7 +126,7 @@ class _Layer extends StatelessWidget {
     } else {
       // Fallback for non-SVG items (unlikely for layers, but kept for safety)
       child = Center(
-        child: Icon(item.icon, size: 40, color: item.color),
+        child: Icon(item.icon, size: AppIconSizes.xxl, color: item.color),
       );
     }
 

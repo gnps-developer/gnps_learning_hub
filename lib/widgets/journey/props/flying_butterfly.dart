@@ -1,5 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/ui_config.dart';
+import '../../../config/forest_palette.dart';
 
 /// A small butterfly drawn directly with CustomPainter, built the same way
 /// as the reference FlyingBird: a single wing shape is defined once and
@@ -19,11 +21,11 @@ class FlyingButterfly extends StatefulWidget {
   const FlyingButterfly({
     super.key,
     required this.travelWidth,
-    this.period = const Duration(seconds: 9),
+    this.period = AppDurations.ambientSlow,
     this.size = 4,
     this.flyLeft = false,
-    this.primaryColor = const Color(0xFFFF9F00),
-    this.secondaryColor = const Color(0xFFCC3300),
+    this.primaryColor = ForestPalette.butterflyPrimary,
+    this.secondaryColor = ForestPalette.butterflySecondary,
   });
 
   @override
@@ -227,7 +229,7 @@ class _ButterflyPainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = const Color(0xFF1A1A1A)
+        ..color = ForestPalette.insect
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.0
         ..strokeJoin = StrokeJoin.round,
@@ -235,7 +237,7 @@ class _ButterflyPainter extends CustomPainter {
   }
 
   void _drawBody(Canvas canvas, double w, double h, double centerX) {
-    final bodyPaint = Paint()..color = const Color(0xFF242424);
+    final bodyPaint = Paint()..color = ForestPalette.insectBody;
 
     // Abdomen
     canvas.drawOval(
@@ -251,7 +253,7 @@ class _ButterflyPainter extends CustomPainter {
 
     // Antennae
     final antennaPaint = Paint()
-      ..color = const Color(0xFF1F1F1F)
+      ..color = ForestPalette.insectLeg
       ..strokeWidth = 1.0
       ..style = PaintingStyle.stroke;
     canvas.drawPath(

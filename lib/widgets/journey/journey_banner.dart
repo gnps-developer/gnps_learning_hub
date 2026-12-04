@@ -52,11 +52,11 @@ class JourneyBanner extends StatelessWidget {
                   onTap: onTapProfile,
                   child: CircleAvatar(
                     radius: 18,
-                    backgroundColor: Colors.grey.shade200,
+                    backgroundColor: AppColors.neutralBg,
                     child: ClipOval(
                       child: SizedBox(
-                        width: 36,
-                        height: 36,
+                        width: AppSizes.bannerIcon,
+                        height: AppSizes.bannerIcon,
                       child: AvatarPreview(
                         equippedItemIds: progress.equippedItemIds,
                         catalog: catalog,
@@ -65,7 +65,7 @@ class JourneyBanner extends StatelessWidget {
                   ),
                 ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: AppSpacing.sm),
                 Flexible(
                   child: Text(
                     UIStrings.greeting,
@@ -137,16 +137,16 @@ class _StatPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.sm),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.ms),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: color, size: 20),
-          const SizedBox(width: 3),
+          Icon(icon, color: color, size: AppIconSizes.md),
+          const SizedBox(width: AppSpacing.xs),
           Text(
             value,
             style: Theme.of(

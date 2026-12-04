@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/ui_config.dart';
 
 /// A small pulsing spark of light that drifts lazily.
 class FireflySparkle extends StatefulWidget {
@@ -8,7 +9,7 @@ class FireflySparkle extends StatefulWidget {
 
   const FireflySparkle({
     super.key,
-    this.period = const Duration(seconds: 2),
+    this.period = AppDurations.short,
     this.size = 10,
   });
 
@@ -52,7 +53,7 @@ class _FireflySparkleState extends State<FireflySparkle>
           color: Colors.yellowAccent,
           boxShadow: [
             BoxShadow(
-              color: Colors.yellowAccent.withValues(alpha: 0.8),
+              color: Colors.yellowAccent.withValues(alpha: AppOpacity.high),
               blurRadius: widget.size,
               spreadRadius: widget.size * 0.3,
             ),

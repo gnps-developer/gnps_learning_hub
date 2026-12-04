@@ -1,5 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/forest_palette.dart';
+import '../../../config/ui_config.dart';
 import 'forest_grass_tuft.dart';
 import 'forest_leaf_litter.dart';
 
@@ -23,7 +25,7 @@ class ForestTrailEdgeDecor {
         ForestGrassTuft.paint(canvas, point, random);
       } else {
         final dirtPaint = Paint()
-          ..color = const Color(0xFFC9AF7C).withValues(alpha: 0.5);
+          ..color = ForestPalette.trailMid.withValues(alpha: AppOpacity.medium);
         canvas.drawOval(
           Rect.fromCenter(
             center: point,
@@ -47,7 +49,7 @@ class ForestTrailEdgeDecor {
 
       if (random.nextBool()) {
         final pebblePaint = Paint()
-          ..color = const Color(0xFFAFA089).withValues(alpha: 0.8);
+          ..color = ForestPalette.trailShadow.withValues(alpha: AppOpacity.high);
         canvas.drawCircle(point, 2.5 + random.nextDouble() * 2, pebblePaint);
       } else {
         ForestLeafLitter.paint(canvas, point, random);

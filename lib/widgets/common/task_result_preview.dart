@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
+
 class TaskResultPreview extends StatelessWidget {
   final String text;
   final bool? isCorrect;
@@ -15,10 +17,10 @@ class TaskResultPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.ms),
       decoration: BoxDecoration(
-        color: Colors.blue.shade50.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(20),
+        color: AppColors.infoContainer.withValues(alpha: AppOpacity.medium),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Text(
         text,
@@ -28,7 +30,7 @@ class TaskResultPreview extends StatelessWidget {
           fontWeight: FontWeight.bold,
           color: isCorrect == null
               ? Colors.black
-              : (isCorrect! ? Colors.green : Colors.red),
+              : (isCorrect! ? AppColors.success : AppColors.error),
         ),
       ),
     );

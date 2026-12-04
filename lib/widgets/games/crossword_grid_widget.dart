@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../config/ui_config.dart';
 import '../../models/games/crossword_data.dart';
 
 class CrosswordGridWidget extends StatelessWidget {
@@ -82,18 +83,18 @@ class CrosswordGridWidget extends StatelessWidget {
 
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 400, maxHeight: 400),
+        constraints: const BoxConstraints(maxWidth: AppSizes.boardMax, maxHeight: AppSizes.boardMax),
         child: AspectRatio(
           aspectRatio: aspectRatio,
           child: Container(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.25),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.2), width: 1.5),
+              color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: AppOpacity.quarter),
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              border: Border.all(color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: AppOpacity.subtle), width: AppSizes.borderSemi),
               boxShadow: [
                 BoxShadow(
-                  color: Theme.of(context).colorScheme.shadow.withValues(alpha: 0.05),
+                  color: Theme.of(context).colorScheme.shadow.withValues(alpha: AppOpacity.ghost),
                   blurRadius: 15,
                   spreadRadius: 2,
                 )
@@ -121,10 +122,10 @@ class CrosswordGridWidget extends StatelessWidget {
                       return Container(
                         decoration: BoxDecoration(
                           color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(AppRadius.xs),
                           border: Border.all(
-                            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
-                            width: 0.5,
+                            color: Theme.of(context).colorScheme.primary.withValues(alpha: AppOpacity.faint),
+                            width: AppSizes.borderHairline,
                           ),
                         ),
                       );
@@ -133,19 +134,19 @@ class CrosswordGridWidget extends StatelessWidget {
                     final number = cellNumber[r][c];
 
                     return AnimatedContainer(
-                      duration: const Duration(milliseconds: 400),
+                      duration: AppDurations.medium,
                       curve: Curves.easeOutQuad,
                       decoration: BoxDecoration(
                         color:
                         revealed[r][c]
                             ? Theme.of(context).colorScheme.primaryContainer
-                            : Theme.of(context).colorScheme.surface.withValues(alpha: 0.95),
-                        borderRadius: BorderRadius.circular(4),
+                            : Theme.of(context).colorScheme.surface.withValues(alpha: AppOpacity.almostOpaque),
+                        borderRadius: BorderRadius.circular(AppRadius.xs),
                         boxShadow:
                         revealed[r][c]
                             ? [
                           BoxShadow(
-                            color: Theme.of(context).colorScheme.shadow.withValues(alpha: 0.1),
+                            color: Theme.of(context).colorScheme.shadow.withValues(alpha: AppOpacity.faint),
                             blurRadius: 2,
                             offset: const Offset(0, 1),
                           ),
@@ -155,7 +156,7 @@ class CrosswordGridWidget extends StatelessWidget {
                           color:
                           revealed[r][c]
                               ? Theme.of(context).colorScheme.primary
-                              : Theme.of(context).colorScheme.outline.withValues(alpha: 0.4),
+                              : Theme.of(context).colorScheme.outline.withValues(alpha: AppOpacity.muted),
                           width: revealed[r][c] ? 2.0 : 1.0,
                         ),
                       ),
@@ -170,7 +171,7 @@ class CrosswordGridWidget extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: cellSize * 0.22,
                                   fontWeight: FontWeight.w600,
-                                  color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
+                                  color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: AppOpacity.emphasized),
                                 ),
                               ),
                             ),

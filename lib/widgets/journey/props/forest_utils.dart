@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/forest_palette.dart';
 
 /// Shared drawing utilities for forest scenery.
 class ForestUtils {
@@ -11,7 +12,7 @@ class ForestUtils {
     double radiusY,
   ) {
     final paint = Paint()
-      ..color = const Color(0xFF2B3A1E).withValues(alpha: 0.18)
+      ..color = ForestPalette.foliageShadow.withValues(alpha: 0.18)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
     canvas.drawOval(
       Rect.fromCenter(

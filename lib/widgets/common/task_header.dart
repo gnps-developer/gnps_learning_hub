@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
+
 class TaskHeader extends StatelessWidget {
   final String title;
 
@@ -11,7 +13,7 @@ class TaskHeader extends StatelessWidget {
       title,
       style: Theme.of(context).textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.bold,
-            color: Colors.blueGrey.shade800,
+            color: AppColors.neutralStrong,
           ),
       textAlign: TextAlign.center,
     );

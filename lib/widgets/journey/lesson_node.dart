@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
 import '../../config/ui_strings.dart';
 
 enum LessonNodeState { locked, unlocked, current, completed }
@@ -51,7 +52,7 @@ class LessonNode extends StatelessWidget {
   Color _baseColor(BuildContext context) {
     switch (state) {
       case LessonNodeState.locked:
-        return Colors.grey.shade400;
+        return AppColors.neutralMuted;
       case LessonNodeState.unlocked:
       case LessonNodeState.current:
         return Theme.of(context).colorScheme.primary;
@@ -99,13 +100,13 @@ class LessonNode extends StatelessWidget {
         color: color,
         boxShadow: [
           BoxShadow(
-            color: color.withValues(alpha: 0.4),
+            color: color.withValues(alpha: AppOpacity.muted),
             blurRadius: 0,
             offset: const Offset(0, 6),
             spreadRadius: 0,
           ),
         ],
-        border: Border.all(color: Colors.white, width: 4),
+        border: Border.all(color: Colors.white, width: AppSizes.borderHeavy),
       ),
       child: Icon(_icon(), color: Colors.white, size: size * 0.45),
     );
@@ -128,7 +129,7 @@ class LessonNode extends StatelessWidget {
                         ? completedChapters / chapterCount!
                         : progress.clamp(0.0, 1.0),
                   ),
-                  duration: const Duration(milliseconds: 600),
+                  duration: AppDurations.mediumSlow,
                   curve: Curves.easeOutCubic,
                   builder: (context, value, _) => CustomPaint(
                     size: Size(ringBoxSize, ringBoxSize),
@@ -136,7 +137,7 @@ class LessonNode extends StatelessWidget {
                       progress: value,
                       segments: chapterCount,
                       color: accent,
-                      trackColor: Colors.grey.shade300,
+                      trackColor: AppColors.border,
                       strokeWidth: ringStrokeWidth,
                     ),
                   ),
@@ -153,7 +154,7 @@ class LessonNode extends StatelessWidget {
         if (state == LessonNodeState.current)
           _StartBubble(color: color, isStarted: isStarted),
         node,
-        const SizedBox(height: 6),
+        const SizedBox(height: AppSpacing.xs),
         SizedBox(
           width: size + 24,
           child: Text(
@@ -164,7 +165,7 @@ class LessonNode extends StatelessWidget {
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
               fontWeight: FontWeight.bold,
               fontSize: state == LessonNodeState.current ? 14 : 12,
-              color: state == LessonNodeState.locked ? Colors.grey : null,
+              color: state == LessonNodeState.locked ? AppColors.neutral : null,
             ),
           ),
         ),
@@ -272,7 +273,7 @@ class _StartBubbleState extends State<_StartBubble>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 900),
+    duration: AppDurations.slowPlus,
   )..repeat(reverse: true);
 
   @override
@@ -289,12 +290,12 @@ class _StartBubbleState extends State<_StartBubble>
         end: 1.05,
       ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut)),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 6),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.ms, vertical: AppSpacing.sm),
         decoration: BoxDecoration(
           color: widget.color,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.white, width: 3),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: Colors.white, width: AppSizes.borderThick),
         ),
         child: Text(
           widget.isStarted ? UIStrings.continueCapsLabel : UIStrings.startLabel,
@@ -303,7 +304,7 @@ class _StartBubbleState extends State<_StartBubble>
           style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
-            fontSize: 13,
+            fontSize: AppFontSizes.ms,
             letterSpacing: 0.5,
           ),
         ),

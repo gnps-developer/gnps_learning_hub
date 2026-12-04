@@ -6,6 +6,7 @@ import '../../models/task.dart';
 import '../../providers/audio_providers.dart';
 import '../../config/task_config.dart';
 import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
 import '../common/task_speaker_button.dart';
 import '../common/task_header.dart';
 import '../common/task_grid_tile.dart';
@@ -36,7 +37,7 @@ class _MatchingPicturesTaskWidgetState
 
   late final AnimationController _shakeController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 400),
+    duration: AppDurations.medium,
   );
 
   @override
@@ -73,7 +74,7 @@ class _MatchingPicturesTaskWidgetState
     });
 
     if (option == correct) {
-      Future.delayed(const Duration(milliseconds: 600), widget.onComplete);
+      Future.delayed(AppDurations.mediumSlow, widget.onComplete);
     } else {
       _shakeController.forward(from: 0.0);
       widget.onIncorrect?.call();
@@ -86,7 +87,7 @@ class _MatchingPicturesTaskWidgetState
       isSelected: _selected == emoji,
       isCorrect: _isCorrect,
       onTap: () => _select(emoji),
-      borderRadius: AppRadius.sm,
+      borderRadius: AppRadius.ms,
       textStyle: const TextStyle(fontSize: AppFontSizes.gridTileEmoji),
     );
   }
@@ -97,21 +98,23 @@ class _MatchingPicturesTaskWidgetState
     const spacing = AppSpacing.ms;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
+      padding: AppInsets.taskPage,
       child: Column(
         children: [
-          const TaskHeader(title: 'Select the correct picture'),
-          const SizedBox(height: 4),
+          const TaskHeader(
+            title: UIStrings.matchingPicturesInstruction,
+          ),
+          const SizedBox(height: AppSpacing.xs),
           Column(
             children: [
               TaskSpeakerButton(
                 audioId: widget.task.content['audioFile'] as String? ?? '',
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.ms),
               Text(word, style: Theme.of(context).textTheme.displaySmall),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.ms),
           Expanded(
             child: AnimatedBuilder(
               animation: _shakeController,

@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/task.dart';
 import '../../providers/audio_providers.dart';
 import '../../config/task_config.dart';
+import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
 import '../common/task_speaker_button.dart';
 import '../common/task_header.dart';
 import '../common/task_letter_bank.dart';
@@ -36,7 +38,7 @@ class _FillInBlankTaskWidgetState extends ConsumerState<FillInBlankTaskWidget>
 
   late final AnimationController _shakeController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 400),
+    duration: AppDurations.medium,
   );
 
   @override
@@ -71,7 +73,7 @@ class _FillInBlankTaskWidgetState extends ConsumerState<FillInBlankTaskWidget>
       _isCorrect = option == correctWord;
     });
     if (option == correctWord) {
-      Future.delayed(const Duration(milliseconds: 600), widget.onComplete);
+      Future.delayed(AppDurations.mediumSlow, widget.onComplete);
     } else {
       _shakeController.forward(from: 0.0);
       widget.onIncorrect?.call();
@@ -85,15 +87,15 @@ class _FillInBlankTaskWidgetState extends ConsumerState<FillInBlankTaskWidget>
     );
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
+      padding: AppInsets.taskPage,
       child: Column(
         children: [
-          const TaskHeader(title: 'Fill in the blank'),
-          const SizedBox(height: 12),
+          const TaskHeader(title: UIStrings.fillInBlankInstruction),
+          const SizedBox(height: AppSpacing.ms),
           TaskSpeakerButton(
             audioId: widget.task.content['audioFile'] as String? ?? '',
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.ms),
 
           TaskInteractiveBuildArea<String>(
             onAccept: _select,
@@ -101,30 +103,32 @@ class _FillInBlankTaskWidgetState extends ConsumerState<FillInBlankTaskWidget>
             shakeController: _shakeController,
             hintText: '',
             children: parts.map((p) {
-              final isBlank = p == '___';
+              final isBlank = p == UIStrings.blankPlaceholder;
               Color? tileColor;
               if (isBlank) {
                 tileColor = _isCorrect == null
-                    ? Colors.blue.shade700
-                    : (_isCorrect! ? Colors.green : Colors.red);
+                    ? AppColors.infoDark
+                    : (_isCorrect! ? AppColors.success : AppColors.error);
               } else {
                 tileColor = Colors.black87;
               }
 
               return TaskBuiltTile(
-                text: isBlank ? (_selected ?? '___') : p,
+                text: isBlank
+                    ? (_selected ?? UIStrings.blankPlaceholder)
+                    : p,
                 onTap: () {
                   if (isBlank && _isCorrect != true) {
                     setState(() => _selected = null);
                   }
                 },
                 color: tileColor,
-                fontSize: 36,
+                fontSize: AppFontSizes.title,
               );
             }).toList(),
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.md),
           Wrap(
             spacing: 12,
             runSpacing: 12,

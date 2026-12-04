@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
+
 class TaskDoneButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String label;
@@ -7,7 +10,7 @@ class TaskDoneButton extends StatelessWidget {
   const TaskDoneButton({
     super.key,
     required this.onPressed,
-    this.label = 'Done',
+    this.label = UIStrings.doneLabel,
   });
 
   @override
@@ -17,10 +20,10 @@ class TaskDoneButton extends StatelessWidget {
       style: FilledButton.styleFrom(
         minimumSize: const Size(140, 56),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         textStyle: const TextStyle(
-          fontSize: 18,
+          fontSize: AppFontSizes.lg,
           fontWeight: FontWeight.bold,
           letterSpacing: 1.1,
         ),

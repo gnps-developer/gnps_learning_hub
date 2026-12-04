@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
+
 class TaskBuiltTile extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
@@ -24,7 +26,7 @@ class TaskBuiltTile extends StatelessWidget {
         style: TextStyle(
           fontSize: fontSize,
           fontWeight: FontWeight.bold,
-          color: color ?? Colors.blue.shade700,
+          color: color ?? AppColors.infoDark,
         ),
       ),
     );

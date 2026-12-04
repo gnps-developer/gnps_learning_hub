@@ -52,7 +52,7 @@ class AchievementsScreen extends ConsumerWidget {
                   child: Text(
                     UIStrings.noTrophiesMessage,
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 18, color: Colors.grey),
+                    style: TextStyle(fontSize: AppFontSizes.lg, color: AppColors.neutral),
                   ),
                 ),
               );
@@ -75,10 +75,12 @@ class AchievementsScreen extends ConsumerWidget {
             );
           },
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text('Error loading journey: $e')),
+          error: (e, _) =>
+              Center(child: Text(UIStrings.errorLoadingJourney(e))),
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error loading profile: $e')),
+        error: (e, _) =>
+            Center(child: Text(UIStrings.errorLoadingProfile(e))),
       ),
     );
   }
@@ -92,18 +94,18 @@ class _AchievementSummaryHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: AppInsets.screen,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
             Theme.of(context).colorScheme.primary,
-            Theme.of(context).colorScheme.primary.withValues(alpha: 0.8),
+            Theme.of(context).colorScheme.primary.withValues(alpha: AppOpacity.high),
           ],
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         boxShadow: [
           BoxShadow(
-            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
+            color: Theme.of(context).colorScheme.primary.withValues(alpha: AppOpacity.disabled),
             blurRadius: 12,
             offset: const Offset(0, 6),
           )
@@ -111,25 +113,25 @@ class _AchievementSummaryHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.stars, color: Colors.white, size: 48),
-          const SizedBox(width: 20),
+          const Icon(Icons.stars, color: Colors.white, size: AppIconSizes.hero),
+          const SizedBox(width: AppSpacing.ml),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'TOTAL ACHIEVEMENTS',
+                UIStrings.totalAchievementsLabel,
                 style: TextStyle(
                   color: Colors.white70,
-                  fontSize: 12,
+                  fontSize: AppFontSizes.smPlus,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.2,
                 ),
               ),
               Text(
-                '$count Earned',
+                UIStrings.achievementsEarned(count),
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 32,
+                  fontSize: AppFontSizes.displayLg,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -162,10 +164,10 @@ class _GameAchievementCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: AppSpacing.lg),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
+      elevation: AppElevations.low,
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppSpacing.ml),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -175,7 +177,7 @@ class _GameAchievementCard extends StatelessWidget {
                   padding: const EdgeInsets.all(AppSpacing.sm),
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.ms),
                   ),
                   child: Icon(
                     icon,
@@ -195,9 +197,12 @@ class _GameAchievementCard extends StatelessWidget {
                       ),
                       if (isCrossword)
                         Text(
-                          'Progress: ${trophies.clamp(0, totalLevels)} / $totalLevels Levels',
+                          UIStrings.crosswordProgress(
+                            trophies.clamp(0, totalLevels),
+                            totalLevels,
+                          ),
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: Colors.grey,
+                                color: AppColors.neutral,
                               ),
                         ),
                     ],
@@ -266,14 +271,14 @@ class _MasterBadgeItem extends StatelessWidget {
           children: [
             Icon(
               Icons.military_tech,
-              color: isEarned ? color : Colors.grey.shade300,
-              size: 64,
+              color: isEarned ? color : AppColors.border,
+              size: AppIconSizes.display,
             ),
             if (!isEarned)
               const Icon(
                 Icons.lock,
-                size: 20,
-                color: Colors.grey,
+                size: AppIconSizes.md,
+                color: AppColors.neutral,
               ),
           ],
         ),
@@ -282,8 +287,8 @@ class _MasterBadgeItem extends StatelessWidget {
           label,
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            fontSize: 16,
-            color: isEarned ? color : Colors.grey,
+            fontSize: AppFontSizes.ml,
+            color: isEarned ? color : AppColors.neutral,
           ),
         ),
       ],
@@ -315,14 +320,14 @@ class _TrophyItem extends StatelessWidget {
           children: [
             Icon(
               Icons.emoji_events,
-              color: isEarned ? color : Colors.grey.shade300,
-              size: 48,
+              color: isEarned ? color : AppColors.border,
+              size: AppIconSizes.hero,
             ),
             if (!isEarned)
               const Icon(
                 Icons.lock,
-                size: 16,
-                color: Colors.grey,
+                size: AppIconSizes.sm,
+                color: AppColors.neutral,
               ),
           ],
         ),
@@ -331,18 +336,18 @@ class _TrophyItem extends StatelessWidget {
           level.displayName,
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: isEarned ? null : Colors.grey,
+            color: isEarned ? null : AppColors.neutral,
           ),
         ),
         const SizedBox(height: AppSpacing.xs),
         SizedBox(
-          height: 16,
+          height: AppSpacing.md,
           child: showBestScore
               ? Text(
                   UIStrings.bestAttempt(score),
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: AppColors.warning.shade800,
+                        color: AppColors.warningDarker,
                       ),
                 )
               : null,

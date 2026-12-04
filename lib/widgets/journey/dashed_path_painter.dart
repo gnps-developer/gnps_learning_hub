@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../config/forest_palette.dart';
 
 class DashedPathPainter extends CustomPainter {
   final List<Offset> points;
@@ -9,7 +10,7 @@ class DashedPathPainter extends CustomPainter {
 
   DashedPathPainter({
     required this.points,
-    this.color = const Color(0xFFE0E0E0),
+    this.color = ForestPalette.dashedPath,
     this.strokeWidth = 6,
     this.dashLength = 10,
     this.gapLength = 8,

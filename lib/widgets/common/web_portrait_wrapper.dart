@@ -1,6 +1,8 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
+
 /// A wrapper widget that constrains the web app to a spacious tablet portrait aspect ratio (3:4)
 /// on landscape displays.
 class WebPortraitWrapper extends StatelessWidget {
@@ -21,7 +23,7 @@ class WebPortraitWrapper extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
     final outerBackground = isDark
         ? theme.colorScheme.surfaceContainerLow
-        : theme.colorScheme.primaryContainer.withValues(alpha: 0.3);
+        : theme.colorScheme.primaryContainer.withValues(alpha: AppOpacity.disabled);
 
     return Container(
       color: outerBackground,
@@ -46,7 +48,7 @@ class WebPortraitWrapper extends StatelessWidget {
                 boxShadow: isLandscape
                     ? [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.2),
+                          color: Colors.black.withValues(alpha: AppOpacity.subtle),
                           blurRadius: 24,
                           offset: const Offset(0, 8),
                         ),

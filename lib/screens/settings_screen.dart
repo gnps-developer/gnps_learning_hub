@@ -20,17 +20,7 @@ import '../providers/content_providers.dart';
 import '../providers/progress_providers.dart';
 import '../widgets/celebration/achievement_celebration_overlay.dart';
 
-const List<Color> _themeColorOptions = [
-  Colors.blue,
-  Colors.purple,
-  Colors.pink,
-  Colors.red,
-  Colors.orange,
-  Colors.amber,
-  Colors.green,
-  Colors.teal,
-  Colors.indigo,
-];
+const List<Color> _themeColorOptions = AppColors.themeSeeds;
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -87,7 +77,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final Uri emailLaunchUri = Uri(
       scheme: 'mailto',
       path: UIStrings.supportEmail,
-      query: 'subject=Support Request: Gurmukhi Sikho',
+      queryParameters: {'subject': UIStrings.supportRequestSubject},
     );
 
     try {
@@ -140,15 +130,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         .read(progressProvider.notifier)
                         .updateThemeSeedColor(color.toARGB32()),
                     child: Container(
-                      width: 40,
-                      height: 40,
+                      width: AppSizes.swatch,
+                      height: AppSizes.swatch,
                       decoration: BoxDecoration(
                         color: color,
                         shape: BoxShape.circle,
                         border: isSelected
                             ? Border.all(
                           color: Theme.of(context).colorScheme.onSurface,
-                          width: 3,
+                          width: AppSizes.borderThick,
                         )
                             : null,
                       ),
@@ -255,7 +245,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               leading: const Icon(Icons.email_outlined),
               title: const Text(UIStrings.contactSupport),
               subtitle: const Text(UIStrings.supportEmail),
-              trailing: const Icon(Icons.open_in_new, size: 16),
+              trailing: const Icon(Icons.open_in_new, size: AppIconSizes.sm),
             ),
             const Divider(height: AppSpacing.xl),
             const _SectionHeader(UIStrings.accountManagementLabel),
@@ -300,7 +290,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ],
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error loading settings: $e')),
+        error: (e, _) =>
+            Center(child: Text(UIStrings.errorLoadingSettings(e))),
       ),
     );
   }
@@ -461,8 +452,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       context: context,
       barrierDismissible: false,
       barrierLabel: 'Test Celebration',
-      barrierColor: Colors.black.withValues(alpha: 0.85),
-      transitionDuration: const Duration(milliseconds: 400),
+      barrierColor: AppColors.overlayDark,
+      transitionDuration: AppDurations.medium,
       pageBuilder: (context, _, _) {
         return AchievementCelebrationOverlay(
           gameTitle: reward.gameTitle,
@@ -471,10 +462,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           rewardWidget: Icon(
             reward.icon,
             color: reward.color,
-            size: 110,
+            size: AppIconSizes.massive,
             shadows: [
               Shadow(
-                color: Colors.black.withValues(alpha: 0.5),
+                color: AppColors.barrierDark,
                 blurRadius: 15,
                 offset: const Offset(0, 4),
               )
@@ -495,7 +486,7 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.ms),
       child: Text(
         title,
         style: Theme.of(context).textTheme.titleSmall?.copyWith(
@@ -522,10 +513,10 @@ class _SettingsActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = isDestructive ? Colors.red : null;
+    final color = isDestructive ? AppColors.error : null;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: OutlinedButton.icon(
         onPressed: onPressed,
         icon: Icon(icon, color: color),
@@ -534,16 +525,16 @@ class _SettingsActionButton extends StatelessWidget {
           style: TextStyle(
             color: color,
             fontWeight: FontWeight.bold,
-            fontSize: 16,
+            fontSize: AppFontSizes.ml,
           ),
         ),
         style: OutlinedButton.styleFrom(
           side: color != null ? BorderSide(color: color) : null,
           minimumSize: const Size(double.infinity, 52),
           alignment: Alignment.centerLeft,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.ms),
           ),
         ),
       ),

@@ -2,6 +2,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../config/app_routes.dart';
+import '../config/ui_config.dart';
+import '../config/ui_strings.dart';
 import '../models/journey.dart';
 import '../models/lesson.dart';
 import '../repositories/content_repository.dart';
@@ -38,16 +40,19 @@ class LessonLoaderScreen extends StatelessWidget {
 
         if (lesson == null) {
           return Scaffold(
-            appBar: AppBar(title: const Text('Error')),
+            appBar: AppBar(title: const Text(UIStrings.errorTitle)),
             body: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Lesson not found: $lessonId', style: const TextStyle(fontSize: 20)),
-                  const SizedBox(height: 16),
+                  Text(
+                    UIStrings.lessonNotFound(lessonId),
+                    style: const TextStyle(fontSize: AppFontSizes.xl),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
                   ElevatedButton(
                     onPressed: () => context.go(AppRoutes.journey),
-                    child: const Text('Go to Home'),
+                    child: const Text(UIStrings.goToHome),
                   ),
                 ],
               ),

@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/task.dart';
 import '../../providers/audio_providers.dart';
 import '../../config/task_config.dart';
+import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
 import '../common/task_speaker_button.dart';
 import '../common/task_check_button.dart';
 import '../common/task_header.dart';
@@ -38,7 +40,7 @@ class _ArrangeSentenceTaskWidgetState
 
   late final AnimationController _shakeController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 400),
+    duration: AppDurations.medium,
   );
 
   @override
@@ -95,7 +97,7 @@ class _ArrangeSentenceTaskWidgetState
 
     setState(() => _lastCheckCorrect = isCorrect);
     if (isCorrect) {
-      Future.delayed(const Duration(milliseconds: 600), widget.onComplete);
+      Future.delayed(AppDurations.mediumSlow, widget.onComplete);
     } else {
       _shakeController.forward(from: 0.0);
       widget.onIncorrect?.call();
@@ -106,40 +108,44 @@ class _ArrangeSentenceTaskWidgetState
   Widget build(BuildContext context) {
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
+      padding: AppInsets.taskPage,
       child: Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  const TaskHeader(title: 'Arrange the sentence'),
-                  const SizedBox(height: 4),
+                  const TaskHeader(
+                    title: UIStrings.arrangeSentenceInstruction,
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
                   TaskSpeakerButton(
                     audioId: widget.task.content['audioFile'] as String? ?? '',
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.ms),
 
                   TaskInteractiveBuildArea<_WordTile>(
                     onAccept: _moveToBuilt,
                     isCorrect: _lastCheckCorrect,
                     shakeController: _shakeController,
-                    hintText: 'Drag words here in order',
+                    hintText: UIStrings.dragWordsHere,
                     children: _builtTiles
                         .map(
                           (t) => TaskBuiltTile(
                             text: t.text,
-                            fontSize: 36,
+                            fontSize: AppFontSizes.title,
                             onTap: () => _moveToBank(t),
                             color: _lastCheckCorrect == null
-                                ? Colors.blue.shade700
-                                : (_lastCheckCorrect! ? Colors.green : Colors.red),
+                                ? AppColors.infoDark
+                                : (_lastCheckCorrect!
+                                      ? AppColors.success
+                                      : AppColors.error),
                           ),
                         )
                         .toList(),
                   ),
 
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.ms),
 
                   // Word bank
                   Wrap(
@@ -156,12 +162,12 @@ class _ArrangeSentenceTaskWidgetState
                         )
                         .toList(),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.sm),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.sm),
           TaskCheckButton(onPressed: _builtTiles.isEmpty ? null : _check),
         ],
       ),

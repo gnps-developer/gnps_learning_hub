@@ -76,7 +76,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
     showGeneralDialog(
       context: context,
       barrierDismissible: false,
-      barrierLabel: 'Celebration',
+      barrierLabel: UIStrings.celebrationBarrierLabel,
       barrierColor: AppColors.overlayDark,
       transitionDuration: AppDurations.medium,
       pageBuilder: (context, _, _) => AchievementCelebrationOverlay(
@@ -86,10 +86,10 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
         rewardWidget: Icon(
           reward.icon,
           color: reward.color,
-          size: 110,
+          size: AppIconSizes.massive,
           shadows: [
             Shadow(
-              color: Colors.black.withValues(alpha: 0.5),
+              color: AppColors.scrim,
               blurRadius: 15,
               offset: const Offset(0, 4),
             )
@@ -127,14 +127,16 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
                     onTapGame: (game) => _openGame(game, journey),
                   ),
                   loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (e, _) => Center(child: Text('Error loading catalog: $e')),
+                  error: (e, _) =>
+                      Center(child: Text(UIStrings.errorLoadingCatalog(e))),
                 ),
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, _) =>
-                    Center(child: Text('Error loading progress: $e')),
+                    Center(child: Text(UIStrings.errorLoadingProgress(e))),
               ),
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('Error loading lessons: $e')),
+              error: (e, _) =>
+                  Center(child: Text(UIStrings.errorLoadingLessons(e))),
             ),
             const ShopScreen(),
             const ProfileScreen(),
@@ -148,15 +150,15 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.map_outlined),
-            label: 'Journey',
+            label: UIStrings.journeyLabel,
           ),
           NavigationDestination(
             icon: Icon(Icons.storefront_outlined),
-            label: 'Shop',
+            label: UIStrings.shopTitle,
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
-            label: 'Profile',
+            label: UIStrings.profileTitle,
           ),
         ],
       ),

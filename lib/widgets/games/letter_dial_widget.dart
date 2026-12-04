@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import '../../config/ui_config.dart';
 
 class LetterDialWidget extends StatefulWidget {
   final List<String> letters;
@@ -65,23 +66,23 @@ class _LetterDialWidgetState extends State<LetterDialWidget> {
                       gradient: RadialGradient(
                         colors: [
                           Theme.of(context).colorScheme.secondaryContainer
-                              .withValues(alpha: 0.9),
+                              .withValues(alpha: AppOpacity.solid),
                           Theme.of(
                             context,
-                          ).colorScheme.primaryContainer.withValues(alpha: 0.7),
+                          ).colorScheme.primaryContainer.withValues(alpha: AppOpacity.emphasized),
                         ],
                       ),
                       border: Border.all(
                         color: Theme.of(
                           context,
-                        ).colorScheme.primary.withValues(alpha: 0.4),
-                        width: 6,
+                        ).colorScheme.primary.withValues(alpha: AppOpacity.muted),
+                        width: AppSizes.borderExtraHeavy,
                       ),
                       boxShadow: [
                         BoxShadow(
                           color: Theme.of(
                             context,
-                          ).colorScheme.shadow.withValues(alpha: 0.2),
+                          ).colorScheme.shadow.withValues(alpha: AppOpacity.subtle),
                           blurRadius: 25,
                           offset: const Offset(0, 8),
                         ),
@@ -132,10 +133,10 @@ class _LetterDialWidgetState extends State<LetterDialWidget> {
                     top: pos.dy - 45,
                     child: AnimatedScale(
                       scale: isSelected ? 1.2 : 1.0,
-                      duration: const Duration(milliseconds: 200),
+                      duration: AppDurations.fast,
                       child: Container(
-                        width: 90,
-                        height: 90,
+                        width: AppSizes.dialSize,
+                        height: AppSizes.dialSize,
                         decoration: BoxDecoration(
                           color: isSelected
                               ? Theme.of(context).colorScheme.primary
@@ -145,7 +146,7 @@ class _LetterDialWidgetState extends State<LetterDialWidget> {
                             BoxShadow(
                               color: Theme.of(
                                 context,
-                              ).colorScheme.shadow.withValues(alpha: 0.2),
+                              ).colorScheme.shadow.withValues(alpha: AppOpacity.subtle),
                               blurRadius: 10,
                               offset: const Offset(0, 5),
                             ),
@@ -154,11 +155,11 @@ class _LetterDialWidgetState extends State<LetterDialWidget> {
                             color: isSelected
                                 ? Theme.of(
                                     context,
-                                  ).colorScheme.onPrimary.withValues(alpha: 0.5)
+                                  ).colorScheme.onPrimary.withValues(alpha: AppOpacity.medium)
                                 : Theme.of(
                                     context,
-                                  ).colorScheme.primary.withValues(alpha: 0.3),
-                            width: 4,
+                                  ).colorScheme.primary.withValues(alpha: AppOpacity.disabled),
+                            width: AppSizes.borderHeavy,
                           ),
                         ),
                         child: Stack(
@@ -167,7 +168,7 @@ class _LetterDialWidgetState extends State<LetterDialWidget> {
                               child: Text(
                                 widget.letters[index],
                                 style: TextStyle(
-                                  fontSize: 42,
+                                  fontSize: AppFontSizes.headlineLg,
                                   fontWeight: FontWeight.bold,
                                   color: isSelected
                                       ? Theme.of(context).colorScheme.onPrimary
@@ -177,8 +178,8 @@ class _LetterDialWidgetState extends State<LetterDialWidget> {
                             ),
                             if (useCount > 1)
                               Positioned(
-                                top: 4,
-                                right: 4,
+                                top: AppSpacing.xs,
+                                right: AppSpacing.xs,
                                 child: Container(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 5,
@@ -188,12 +189,12 @@ class _LetterDialWidgetState extends State<LetterDialWidget> {
                                     color: Theme.of(
                                       context,
                                     ).colorScheme.onPrimary,
-                                    borderRadius: BorderRadius.circular(8),
+                                    borderRadius: BorderRadius.circular(AppRadius.sm),
                                   ),
                                   child: Text(
                                     'x$useCount',
                                     style: TextStyle(
-                                      fontSize: 12,
+                                      fontSize: AppFontSizes.smPlus,
                                       fontWeight: FontWeight.bold,
                                       color: Theme.of(
                                         context,
@@ -289,7 +290,7 @@ class _LinePainter extends CustomPainter {
     if (selectedIndices.isEmpty) return;
 
     final paint = Paint()
-      ..color = color.withValues(alpha: 0.7)
+      ..color = color.withValues(alpha: AppOpacity.emphasized)
       ..strokeWidth = 14.0
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;

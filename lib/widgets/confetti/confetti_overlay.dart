@@ -1,6 +1,8 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
+import '../../config/ui_config.dart';
+
 class ConfettiParticle {
   double x;
   double y;
@@ -34,21 +36,13 @@ class ConfettiOverlayState extends State<ConfettiOverlay>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 3),
+    duration: AppDurations.long,
   )..addListener(_tick);
 
   final List<ConfettiParticle> _particles = [];
   final Random _random = Random();
 
-  static const _colors = [
-    Colors.red,
-    Colors.orange,
-    Colors.yellow,
-    Colors.green,
-    Colors.blue,
-    Colors.purple,
-    Colors.pink,
-  ];
+  static const _colors = AppColors.confettiPalette;
 
   void play() {
     final size = MediaQuery.sizeOf(context);

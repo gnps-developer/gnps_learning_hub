@@ -1,6 +1,7 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import '../config/ui_config.dart';
 
 /// Speaks Punjabi (Gurmukhi) text using pre-recorded local audio assets.
 /// All audio mapping is defined explicitly in the lesson JSON data.
@@ -50,7 +51,7 @@ class AudioService {
       debugPrint('Audio: Playing $assetPath');
       isSpeaking.value = true;
       // Reset speaking state after a conservative delay
-      Future.delayed(const Duration(seconds: 2), () {
+      Future.delayed(AppDurations.short, () {
         isSpeaking.value = false;
       });
     } catch (e) {

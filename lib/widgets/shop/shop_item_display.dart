@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../config/ui_config.dart';
 import '../../models/avatar/avatar_slot.dart';
 import '../../models/shop/shop_item.dart';
 
@@ -62,7 +63,7 @@ class ShopItemDisplay extends StatelessWidget {
           width: width,
           height: height,
           child: ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(11)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.ms)),
             child: OverflowBox(
               minWidth: width,
               maxWidth: width * scale,

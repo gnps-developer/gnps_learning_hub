@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/task.dart';
 import '../../providers/audio_providers.dart';
 import '../../config/task_config.dart';
+import '../../config/ui_config.dart';
+import '../../config/ui_strings.dart';
 import '../common/task_speaker_button.dart';
 import '../common/task_check_button.dart';
 import '../common/task_header.dart';
@@ -39,7 +41,7 @@ class _SpellingTaskWidgetState extends ConsumerState<SpellingTaskWidget>
 
   late final AnimationController _shakeController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 400),
+    duration: AppDurations.medium,
   );
 
   @override
@@ -91,7 +93,7 @@ class _SpellingTaskWidgetState extends ConsumerState<SpellingTaskWidget>
     setState(() => _lastCheckCorrect = isCorrect);
 
     if (isCorrect) {
-      Future.delayed(const Duration(milliseconds: 600), widget.onComplete);
+      Future.delayed(AppDurations.mediumSlow, widget.onComplete);
     } else {
       HapticFeedback.heavyImpact();
       _shakeController.forward(from: 0.0);
@@ -105,45 +107,47 @@ class _SpellingTaskWidgetState extends ConsumerState<SpellingTaskWidget>
     final audioFile = widget.task.content['audioFile'] as String? ?? '';
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
+      padding: AppInsets.taskPage,
       child: Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  const TaskHeader(title: 'Spell the word'),
-                  const SizedBox(height: 4),
+                  const TaskHeader(title: UIStrings.spellingInstruction),
+                  const SizedBox(height: AppSpacing.xs),
                   SizedBox(
-                    height: 140,
+                    height: AppSizes.emojiBox,
                     child: Center(
-                      child: Text(emoji, style: const TextStyle(fontSize: 96)),
+                      child: Text(emoji, style: const TextStyle(fontSize: AppFontSizes.hero)),
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.xs),
                   TaskSpeakerButton(audioId: audioFile),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.md),
 
                   // Integrated Build Area + Preview
                   TaskInteractiveBuildArea<_Tile>(
                     onAccept: _moveToBuilt,
                     isCorrect: _lastCheckCorrect,
                     shakeController: _shakeController,
-                    hintText: 'Drag letters here',
+                    hintText: UIStrings.dragLettersHere,
                     children: [
                       if (_builtTiles.isNotEmpty)
                         TaskBuiltTile(
                           text: _builtTiles.map((t) => t.text).join(),
-                          fontSize: 36,
+                          fontSize: AppFontSizes.title,
                           onTap: () => _moveToBank(_builtTiles.last),
                           color: _lastCheckCorrect == null
                               ? null
-                              : (_lastCheckCorrect! ? Colors.green : Colors.red),
+                              : (_lastCheckCorrect!
+                                    ? AppColors.success
+                                    : AppColors.error),
                         ),
                     ],
                   ),
 
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.md),
 
                   // Letter bank
                   Wrap(
@@ -160,12 +164,12 @@ class _SpellingTaskWidgetState extends ConsumerState<SpellingTaskWidget>
                         )
                         .toList(),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.sm),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.sm),
           TaskCheckButton(onPressed: _builtTiles.isEmpty ? null : _check),
         ],
       ),

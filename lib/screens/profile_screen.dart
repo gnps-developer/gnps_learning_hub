@@ -50,7 +50,7 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                   IconButton(
                     onPressed: () => _openSettingsScreen(context),
-                    icon: const Icon(Icons.settings, size: 40),
+                    icon: const Icon(Icons.settings, size: AppIconSizes.xxl),
                     tooltip: UIStrings.settingsTitle,
                   ),
                 ],
@@ -74,7 +74,7 @@ class ProfileScreen extends ConsumerWidget {
                       child: _StatCard(
                         icon: Icons.local_fire_department,
                         color: AppColors.streak,
-                        label: 'Streak',
+                        label: UIStrings.streakTitle,
                         value: UIStrings.streakDays(progress.currentStreak),
                       ),
                     ),
@@ -132,10 +132,12 @@ class ProfileScreen extends ConsumerWidget {
           ),
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Error loading catalog: $e')),
+        error: (e, _) =>
+            Center(child: Text(UIStrings.errorLoadingCatalog(e))),
       ),
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('Error loading profile: $e')),
+      error: (e, _) =>
+          Center(child: Text(UIStrings.errorLoadingProfile(e))),
     );
   }
 }
@@ -160,11 +162,11 @@ class _AvatarWithEditBadge extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 48,
-            backgroundColor: Colors.grey.shade200,
+            backgroundColor: AppColors.neutralBg,
             child: ClipOval(
               child: SizedBox(
-                width: 96,
-                height: 96,
+                width: AppSizes.avatarLarge,
+                height: AppSizes.avatarLarge,
                 child: AvatarPreview(
                   equippedItemIds: equippedItemIds,
                   catalog: catalog,
@@ -176,13 +178,13 @@ class _AvatarWithEditBadge extends StatelessWidget {
             bottom: -2,
             right: -2,
             child: Container(
-              padding: const EdgeInsets.all(4),
+              padding: const EdgeInsets.all(AppSpacing.xs),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.primary,
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 2),
+                border: Border.all(color: Colors.white, width: AppSizes.borderMedium),
               ),
-              child: const Icon(Icons.edit, size: 16, color: Colors.white),
+              child: const Icon(Icons.edit, size: AppIconSizes.sm, color: Colors.white),
             ),
           ),
         ],
@@ -258,9 +260,9 @@ class _NameFieldState extends ConsumerState<_NameField> {
         // Invisible placeholder to balance the edit icon on the right
         const Opacity(
           opacity: 0,
-          child: Icon(Icons.edit, size: 18),
+          child: Icon(Icons.edit, size: AppIconSizes.smPlus),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: AppSpacing.xs),
         Flexible(
           child: Text(
             hasName ? widget.currentName! : UIStrings.addNameHint,
@@ -273,12 +275,12 @@ class _NameFieldState extends ConsumerState<_NameField> {
                 ),
           ),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: AppSpacing.xs),
         GestureDetector(
           onTap: _startEditing,
           child: Icon(
             Icons.edit,
-            size: 18,
+            size: AppIconSizes.smPlus,
             color: Theme.of(context).colorScheme.outline,
           ),
         ),
@@ -307,7 +309,7 @@ class _StatCard extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           children: [
-            Icon(icon, color: color, size: 32),
+            Icon(icon, color: color, size: AppIconSizes.xl),
             const SizedBox(height: AppSpacing.sm),
             Text(value, style: Theme.of(context).textTheme.headlineSmall),
             Text(label, style: Theme.of(context).textTheme.bodyMedium),

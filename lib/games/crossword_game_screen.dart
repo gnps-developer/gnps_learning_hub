@@ -107,7 +107,7 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
     }
 
     // Short delay to allow the last word revelation to be seen
-    await Future.delayed(const Duration(milliseconds: 1000));
+    await Future.delayed(AppDurations.settle);
     if (!mounted) return;
 
     if (_currentLevelIndex < _crosswordData.levels.length - 1) {
@@ -163,7 +163,7 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
                   subtitle: Text(w.hint.isNotEmpty ? w.hint : '—'),
                   trailing: Icon(
                     w.isHorizontal ? Icons.arrow_forward : Icons.arrow_downward,
-                    size: 18,
+                    size: AppIconSizes.smPlus,
                   ),
                 ),
             ],
@@ -198,13 +198,13 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
                       children: [
                         context.canSafelyPop
                             ? IconButton(
-                                icon: const Icon(Icons.close, size: 28),
+                                icon: const Icon(Icons.close, size: AppIconSizes.lg),
                                 onPressed: () => context.exitToJourney(),
                                 style: IconButton.styleFrom(
-                                  backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh.withValues(alpha: 0.3),
+                                  backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh.withValues(alpha: AppOpacity.disabled),
                                 ),
                               )
-                            : const SizedBox(width: 28, height: 28),
+                            : const SizedBox(width: AppIconSizes.lg, height: AppIconSizes.lg),
                         const Spacer(),
                         Container(
                           padding: const EdgeInsets.symmetric(
@@ -212,23 +212,26 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
                             vertical: AppSpacing.sm,
                           ),
                           decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.surfaceContainerHigh.withValues(alpha: 0.3),
-                            borderRadius: BorderRadius.circular(20),
+                            color: Theme.of(context).colorScheme.surfaceContainerHigh.withValues(alpha: AppOpacity.disabled),
+                            borderRadius: BorderRadius.circular(AppRadius.lg),
                           ),
                           child: Text(
-                            'Level ${_currentLevel.levelNumber} / ${_crosswordData.levels.length}',
+                            UIStrings.levelProgress(
+                              _currentLevel.levelNumber,
+                              _crosswordData.levels.length,
+                            ),
                             style: const TextStyle(
-                              fontSize: 18,
+                              fontSize: AppFontSizes.lg,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
                         const Spacer(),
                         IconButton(
-                          icon: const Icon(Icons.lightbulb_outline, size: 26),
+                          icon: const Icon(Icons.lightbulb_outline, size: AppIconSizes.mlPlus),
                           onPressed: _showHints,
                           style: IconButton.styleFrom(
-                            backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh.withValues(alpha: 0.3),
+                            backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh.withValues(alpha: AppOpacity.disabled),
                           ),
                         ),
                       ],
@@ -259,25 +262,25 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
 
             if (_gameFinished)
               Container(
-                color: Theme.of(context).colorScheme.scrim.withValues(alpha: 0.7),
+                color: Theme.of(context).colorScheme.scrim.withValues(alpha: AppOpacity.emphasized),
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Congratulations! 🎉',
+                        UIStrings.allLevelsCompleteTitle,
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.primary,
-                          fontSize: 40,
+                          fontSize: AppFontSizes.headline,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),
                       Text(
-                        'You finished all levels!',
+                        UIStrings.allLevelsCompleteBody,
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.onSurface,
-                          fontSize: 24,
+                          fontSize: AppFontSizes.xxl,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.xl),

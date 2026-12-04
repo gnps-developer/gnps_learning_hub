@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/reward_config.dart';
+import '../config/ui_config.dart';
 import '../config/ui_strings.dart';
 import '../models/journey.dart';
 import '../models/lesson.dart';
@@ -93,7 +94,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     ref.read(audioServiceProvider).playSuccess();
 
     setState(() => _showingSuccess = true);
-    await Future.delayed(const Duration(milliseconds: 1200));
+    await Future.delayed(AppDurations.transition);
 
     if (!mounted) return;
     setState(() => _showingSuccess = false);
@@ -172,10 +173,12 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
-        title: Text('${section.title} Complete! 🏆'),
+        title: Text(UIStrings.sectionComplete(section.title)),
         content: Text(
-          'Great job! You earned $pointsEarned ${RewardConfig.labelPlural}. '
-          'Ready for the next chapter?',
+          UIStrings.sectionCompleteMessage(
+            pointsEarned,
+            RewardConfig.labelPlural,
+          ),
         ),
         actions: [
           TextButton(
@@ -204,8 +207,13 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
-        title: const Text('Lesson complete! 🎉'),
-        content: Text('You earned $pointsEarned ${RewardConfig.labelPlural}'),
+        title: const Text(UIStrings.lessonCompleteTitle),
+        content: Text(
+          UIStrings.lessonCompleteMessage(
+            pointsEarned,
+            RewardConfig.labelPlural,
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () {
@@ -270,7 +278,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   Widget build(BuildContext context) {
     if (_sessionTasks.isEmpty) {
       return const Scaffold(
-        body: Center(child: Text('No tasks in this lesson')),
+        body: Center(child: Text(UIStrings.noTasksMessage)),
       );
     }
 
@@ -309,11 +317,11 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                   ),
                   if (_showingSuccess)
                     Container(
-                      color: Colors.white.withValues(alpha: 0.8),
+                      color: Colors.white.withValues(alpha: AppOpacity.high),
                       child: Center(
                         child: TweenAnimationBuilder<double>(
                           tween: Tween(begin: 0.0, end: 1.0),
-                          duration: const Duration(milliseconds: 500),
+                          duration: AppDurations.mediumPlus,
                           curve: Curves.elasticOut,
                           builder: (context, value, child) {
                             return Transform.scale(scale: value, child: child);
@@ -323,15 +331,15 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                             children: [
                               const Icon(
                                 Icons.check_circle,
-                                color: Colors.green,
-                                size: 120,
+                                color: AppColors.success,
+                                size: AppIconSizes.colossal,
                               ),
-                              const SizedBox(height: 16),
+                              const SizedBox(height: AppSpacing.md),
                               Text(
-                                'Correct!',
+                                UIStrings.correctLabel,
                                 style: Theme.of(context).textTheme.displaySmall
                                     ?.copyWith(
-                                      color: Colors.green,
+                                      color: AppColors.success,
                                       fontWeight: FontWeight.bold,
                                     ),
                               ),

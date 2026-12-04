@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/forest_palette.dart';
 
 class ForestTrailRut {
   static void paint(
@@ -10,7 +11,7 @@ class ForestTrailRut {
     Random random,
   ) {
     final rutPaint = Paint()
-      ..color = const Color(0xFF9C8459).withValues(alpha: 0.45)
+      ..color = ForestPalette.rut.withValues(alpha: 0.45)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.2
       ..strokeCap = StrokeCap.round;

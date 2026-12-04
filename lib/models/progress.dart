@@ -1,6 +1,7 @@
 import 'avatar/avatar_slot.dart';
 import 'shop/default_item_ids.dart';
 import '../config/reward_config.dart';
+import '../config/ui_config.dart';
 
 class LocalProgress {
   String? userName;
@@ -49,7 +50,7 @@ class LocalProgress {
     Map<String, int>? unlockedGameDifficulties,
     this.soundEnabled = true,
     this.hapticsEnabled = true,
-    this.themeSeedColor = 0xFF2196F3, // Colors.blue
+    this.themeSeedColor = AppColors.defaultSeedArgb, // Colors.blue
     this.hasCompletedOnboarding = false,
     this.dailyGoalMinutes = 10,
     this.isDeveloperModeEnabled = false,
@@ -128,7 +129,8 @@ class LocalProgress {
       },
       soundEnabled: json['soundEnabled'] as bool? ?? true,
       hapticsEnabled: json['hapticsEnabled'] as bool? ?? true,
-      themeSeedColor: (json['themeSeedColor'] as num?)?.toInt() ?? 0xFF2196F3,
+      themeSeedColor: (json['themeSeedColor'] as num?)?.toInt() ??
+          AppColors.defaultSeedArgb,
       hasCompletedOnboarding: json['hasCompletedOnboarding'] as bool? ?? false,
       dailyGoalMinutes: (json['dailyGoalMinutes'] as num?)?.toInt() ?? 10,
       isDeveloperModeEnabled: json['isDeveloperModeEnabled'] as bool? ?? false,

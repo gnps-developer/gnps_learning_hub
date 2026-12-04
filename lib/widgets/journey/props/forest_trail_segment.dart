@@ -1,5 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
+import '../../../config/forest_palette.dart';
+import '../../../config/ui_config.dart';
 
 class ForestTrailSegment {
   static void paint(
@@ -20,10 +22,10 @@ class ForestTrailSegment {
       final colorMix = random.nextDouble();
       final trailPaint = Paint()
         ..color = Color.lerp(
-          const Color(0xFFDCC49A),
-          const Color(0xFFC9AF7C),
+          ForestPalette.trailEdge,
+          ForestPalette.trailMid,
           colorMix,
-        )!.withValues(alpha: 0.75)
+        )!.withValues(alpha: AppOpacity.threeQuarter)
         ..style = PaintingStyle.stroke
         ..strokeWidth = width
         ..strokeCap = StrokeCap.round;
@@ -33,7 +35,7 @@ class ForestTrailSegment {
 
     // Worn center line
     final wornPaint = Paint()
-      ..color = const Color(0xFFE8D5AE).withValues(alpha: 0.4)
+      ..color = ForestPalette.trailLight.withValues(alpha: AppOpacity.muted)
       ..style = PaintingStyle.stroke
       ..strokeWidth = baseWidth * 0.4
       ..strokeCap = StrokeCap.round;
