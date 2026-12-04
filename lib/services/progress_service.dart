@@ -400,6 +400,17 @@ class ProgressService {
     return updated;
   }
 
+  Future<LocalProgress> setItemQuantity(
+    LocalProgress progress,
+    String itemId,
+    int quantity,
+  ) async {
+    final updated = progress.clone();
+    updated.ownedItemQuantities[itemId] = quantity < 0 ? 0 : quantity;
+    await _repository.save(updated);
+    return updated;
+  }
+
   /// Equips [item] into its avatar slot. [item] must already be owned
   /// (or free/default) — callers should only offer owned items in the
   /// customization UI. No-ops if the item has no avatarSlot or isn't owned.

@@ -53,6 +53,19 @@ extension AppNavigationExtension on BuildContext {
     }
   }
 
+  /// Checks if the current route was reached via standalone deep link
+  /// (i.e. the Journey screen '/' is not in the navigation match history stack).
+  bool get isStandaloneDeepLink {
+    try {
+      final router = GoRouter.maybeOf(this);
+      if (router == null) return false;
+      final matches = router.routerDelegate.currentConfiguration.matches;
+      return !matches.any((m) => m.matchedLocation == AppRoutes.journey);
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Safely pops the current screen if a navigation history exists,
   /// or navigates to the Journey screen if opened directly via a deep link.
   void exitToJourney([Object? result]) {

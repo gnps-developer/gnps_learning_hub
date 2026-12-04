@@ -27,7 +27,7 @@ Learn Punjabi through engaging, gamified lessons. Earn gems, build streaks, unlo
 - **Immersive Audio**: Google TTS (`tl=pa`) integrated with pre-rendered audio asset management.
 - **Tactile Feedback**: Haptics and dynamic theming for a polished native experience.
 
-👉 **[View Full Features Specification](guides/FEATURES.md)** | **[Curriculum Guide](guides/CURRICULUM.md)**
+👉 **[View Full Features Specification](guides/FEATURES.md)** | **[Curriculum Guide](guides/CURRICULUM.md)** | **[All Games Guide](guides/ALL_GAMES_GUIDE.md)**
 
 ---
 

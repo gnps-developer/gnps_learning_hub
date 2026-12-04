@@ -283,7 +283,7 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
                       const SizedBox(height: AppSpacing.xl),
                       ElevatedButton(
                         onPressed: () {
-                          if (context.canSafelyPop) {
+                          if (!context.isStandaloneDeepLink) {
                             context.exitToJourney(_newAchievement);
                           } else {
                             setState(() {
@@ -299,7 +299,7 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
                             vertical: AppSpacing.md,
                           ),
                         ),
-                        child: Text(context.canSafelyPop ? UIStrings.backToJourney : 'Play Again'),
+                        child: Text(!context.isStandaloneDeepLink ? UIStrings.backToJourney : 'Play Again'),
                       ),
                     ],
                   ),

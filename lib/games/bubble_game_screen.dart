@@ -10,6 +10,7 @@ import '../models/shop/default_item_ids.dart';
 import '../config/ui_config.dart';
 import '../config/ui_strings.dart';
 import '../config/app_routes.dart';
+import '../config/reward_config.dart';
 import '../providers/progress_providers.dart';
 import '../providers/audio_providers.dart';
 import '../widgets/common/task_speaker_button.dart';
@@ -80,6 +81,12 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
   }
 
   void _startGame(GameDifficulty diff) {
+    if (context.isStandaloneDeepLink) {
+      ref.read(progressProvider.notifier).setItemQuantity(
+        DefaultItemIds.extraLife,
+        RewardConfig.initialExtraLives,
+      );
+    }
     setState(() {
       _selectedDifficulty = diff;
     });
@@ -119,6 +126,9 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
   }
 
   Future<void> _initGame() async {
+    _spawnTimer?.cancel();
+    _gameLoop?.cancel();
+
     final content = widget.game.content;
     final Map<String, dynamic>? mapping = content['itemPool'];
     final List<String> letters = mapping?.keys.toList() ?? [];
@@ -269,12 +279,16 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
             .consumeItem(DefaultItemIds.extraLife);
 
         if (hearts <= 1 && mounted) {
+          _spawnTimer?.cancel();
+          _gameLoop?.cancel();
           setState(() => _gameOver = true);
           ref.read(audioServiceProvider).playGameOver();
           _recordFinalScore(won: false);
         }
       } else {
         if (mounted) {
+          _spawnTimer?.cancel();
+          _gameLoop?.cancel();
           setState(() => _gameOver = true);
           ref.read(audioServiceProvider).playGameOver();
           _recordFinalScore(won: false);
@@ -285,6 +299,8 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
   }
 
   void _winGame() {
+    _spawnTimer?.cancel();
+    _gameLoop?.cancel();
     setState(() {
       _gameOver = true;
       _gameWon = true;
@@ -483,14 +499,21 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                       const SizedBox(height: AppSpacing.xl),
                       ElevatedButton(
                         onPressed: () {
-                          if (context.canSafelyPop) {
+                          if (!context.isStandaloneDeepLink) {
                             context.exitToJourney(_newAchievement);
                           } else {
+                            _spawnTimer?.cancel();
+                            _gameLoop?.cancel();
+                            ref.read(progressProvider.notifier).setItemQuantity(
+                              DefaultItemIds.extraLife,
+                              RewardConfig.initialExtraLives,
+                            );
                             setState(() {
                               _gameOver = false;
                               _gameWon = false;
                               _score = 0;
                               _selectedDifficulty = null;
+                              _bubbles.clear();
                             });
                           }
                         },
@@ -500,7 +523,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                             vertical: AppSpacing.md,
                           ),
                         ),
-                        child: Text(context.canSafelyPop ? UIStrings.backToJourney : 'Play Again'),
+                        child: Text(!context.isStandaloneDeepLink ? UIStrings.backToJourney : 'Play Again'),
                       ),
                     ],
                   ),
@@ -519,7 +542,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                     0,
                 onSelected: _startGame,
                 onClose: () => {
-                  if (context.canSafelyPop) {
+                  if (!context.isStandaloneDeepLink) {
                     context.exitToJourney()
                   }
                 },

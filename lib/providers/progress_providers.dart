@@ -221,6 +221,14 @@ class ProgressNotifier extends StateNotifier<AsyncValue<LocalProgress>> {
     state = AsyncValue.data(updated);
   }
 
+  Future<void> setItemQuantity(String itemId, int quantity) async {
+    await _initialLoad;
+    final current = state.value;
+    if (current == null) return;
+    final updated = await _service.setItemQuantity(current, itemId, quantity);
+    state = AsyncValue.data(updated);
+  }
+
   Future<void> completeOnboarding() async {
     await _initialLoad;
     final current = state.value;
