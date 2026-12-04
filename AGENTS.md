@@ -1,34 +1,39 @@
 # AGENTS.md - Gurmukhi Sikho
 
-Flutter (stable) + Riverpod 2.x + Hive. Entry `lib/main.dart`: `ProviderScope`, portrait-only, `Hive.initFlutter()`, web wrapper max 800px.
+Flutter stable + Riverpod 2.x + Hive + go_router. Entry `lib/main.dart`: `ProviderScope`, portrait-only, `Hive.initFlutter()`; navigation comes from `routerProvider` in `lib/config/router.dart`. Web builds are constrained to a 3:4 portrait frame (`WebPortraitWrapper`).
 
 ## Context & Token Efficiency (Local 64K Model Rules)
-- **Never read, create, or hand-edit generated files** (`*.g.dart`, `*.freezed.dart`, `build/`, `.dart_tool/`). Only edit source annotations/models and regenerate via `build_runner`.
-- **Keep file edits and responses surgical:** When replying or proposing changes, show only the modified widgets, providers, or functions with brief surrounding context—never dump entire multi-hundred-line files unless explicitly asked.
-- **Read targeted slices:** Inspect specific line ranges or relevant files (`lib/models/`, `lib/providers/`, `assets/data/`) rather than scanning large asset directories or generated code.
-- **Keep tool outputs lean:** Run targeted tests first (e.g., `flutter test test/curriculum_integrity_test.dart`) before running the full test suite so long logs don't flood context.
+- **Never read, create, or hand-edit generated/build output** (`*.g.dart`, `*.freezed.dart`, `build/`, `.dart_tool/`); see `.aiexclude`.
+- **Keep edits and replies surgical:** show only the modified widget, provider, or function with brief surrounding context, never whole multi-hundred-line files.
+- **Read targeted slices** (`lib/models/`, `lib/providers/`, one JSON file) rather than scanning `assets/` or generated trees.
+- **Keep tool outputs lean:** run targeted tests before the full suite.
 
 ## Commands (order matters)
-- `flutter pub get`
-- After any `lib/models/*.dart` change: `dart run build_runner build --delete-conflicting-outputs`
-- Verify: `flutter analyze` then `flutter test test/curriculum_integrity_test.dart` then full `flutter test`
+- Setup: `flutter pub get`
+- Verify: `flutter analyze` -> `flutter test test/curriculum_integrity_test.dart` -> `flutter test` (same order as the release script).
 - Single widget test: `flutter test test/widgets/tasks/spelling_task_widget_test.dart`
-- Physics perf: `flutter run --release` (Bubble Pop stutters in debug)
-- Curriculum docs: `dart tools/appcontent/generate_curriculum.dart` (updates `guides/CURRICULUM.md`); shop: `dart tools/appcontent/generate_shop_catalog.dart`
-- Audio (embedded, Google TTS `tl=pa`): `dart tools/appaudio/generate_audio.dart` / `dart tools/appaudio/generate_audio.dart lesson_tracing lesson_spelling` / `dart tools/appaudio/generate_audio.dart --word "ਸਤਿਨਾਮ" --path "audio/lessons/words/satnam.mp3"` / add `--force` to overwrite
-- Brochure (requires Chrome): `dart tools/brochure/generate_full_brochure.dart`, `dart tools/brochure/generate_one_pager.dart` -> `exports/brochure/`
-- Release: must be on `develop`; `./tools/release/prepare_release.sh v1.0.X` (runs integrity test, tags); after store live `./tools/release/finish_release.sh` (ff-only `develop` -> `main`). Codemagic triggers on `develop` push: analyze + test + AAB/APK/IPA + web (`--base-href /gurmukhi-sikho-webapp/`).
+- **No active codegen:** models are plain Dart and Hive boxes store JSON strings (no `@HiveType`, no `*.g.dart`). Only run `dart run build_runner build --delete-conflicting-outputs` if you add annotations that need it; otherwise it does nothing.
+- Physics perf: `flutter run --release` (Bubble Pop stutters in debug).
+- Docs/catalog (generated, do not hand-edit outputs): `dart tools/appcontent/generate_curriculum.dart` -> `guides/CURRICULUM.md`; `dart tools/appcontent/generate_shop_catalog.dart` -> `guides/SHOP_ITEMS.md`.
+- Audio (Google TTS `tl=pa`, needs network; scans JSON `audioFile` paths): `dart tools/appaudio/generate_audio.dart`; filter by lesson id `... lesson_tracing lesson_spelling`; one-off `... --word "ਸਤਿਨਾਮ" --path "audio/lessons/words/satnam.mp3"`; add `--force` to overwrite.
+- Emoji sync: `dart tools/sync_emoji_lessons.dart` rewrites `matching_images.json` from `assets/data/emoji_reference.json`.
+- Brochures (requires Chrome): `dart tools/brochure/generate_full_brochure.dart`, `dart tools/brochure/generate_one_pager.dart` -> `exports/brochure/`.
+- Release: must be on `develop`; `./tools/release/prepare_release.sh v1.0.X` (analyze, integrity, full tests, tag+push); after store sign-off `./tools/release/finish_release.sh` (ff-only `develop` -> `main`). Codemagic runs on every `develop` push: analyze + test + brochure + AAB/APK/IPA + web (`--base-href /gurmukhi-sikho-webapp/`) deployed to the separate `gurmukhi-sikho-webapp` repo. CI overrides versions with `1.0.$PROJECT_BUILD_NUMBER`; pubspec version is not the release source of truth.
 
 ## Architecture
-- `lib/providers/` (Riverpod) + `lib/repositories/` (Hive + JSON loading) + `lib/models/` (`lesson.dart`, `task.dart`, `task_type.dart`, `journey.dart`, `progress.dart`, `game_config.dart`). No new top-level `lib/` dirs.
-- Content: `assets/data/lessons/*.json` (7 files), `assets/data/games/*.json`. `TaskType`: `trace, letterSelection, spelling, matchingPictures, matchingWords, fillInBlank, arrangeSentence` (`lib/models/task_type.dart`).
-- Games: `lib/games/bubble_game_screen.dart`, `crossword_game_screen.dart`; unlocks via `GameConfig.unlockAfterLessonId` (Letter Bubbles after `lesson_tracing`, Word Bubbles after `lesson_matching_words`, Crossword after `lesson_arrange_sentence`).
-- Economy: `lib/models/avatar/`, `shop/`, `shop_providers.dart`; SVG via `flutter_svg`; power-ups stackable, cosmetics not.
+- Layers: `lib/config` (routes, UI config/strings), `screens`, `widgets`, `providers` (Riverpod), `repositories` (Hive + JSON loading), `services` (audio/haptics/navigation), `models`, `games`, `tools` (debug-only screens), `utils`. No new top-level `lib/` dirs.
+- **UI imports:** use `package:material_ui/material_ui.dart` like every other file; do not introduce `package:flutter/material.dart`.
+- Content loading: `ContentRepository` reads `assets/data/journey_manifest.json`, which explicitly lists lesson/game files. Adding/removing a JSON file requires updating the manifest; also bump manifest `version` or returning users keep the cached `content_cache` journey.
+- Hive boxes: `progress` (single JSON string; no cloud sync, uninstall wipes it) and `content_cache`.
+- Games: `lib/games/bubble_game_screen.dart`, `crossword_game_screen.dart`; unlocks via `GameConfig.unlockAfterLessonId` - `lesson_tracing` (Letter Bubbles), `lesson_matching_words` (Word Bubbles), `lesson_arrange_sentence` (Crossword).
+- Economy: models in `lib/models/avatar/`, `lib/models/shop/`; state in `shop_providers.dart`; SVGs under `assets/avatars/`, `assets/shop/`. Power-ups are `stackable: true`; cosmetics default to non-stackable.
 
-## Content invariants (enforced by tests - do not bypass)
-- `test/curriculum_integrity_test.dart`: every task needs `audioFile` except `matchingWords` which needs `itemPool`; no null/empty/whitespace-padded strings; `spelling.targetWord` must be buildable from `letterBank` (longest-tile-first); distractors must not contain answer; `fillInBlank.options` must contain `correctWord`; `arrangeSentence.words.length == correctOrder.length`.
-- `test/audio_assets_test.dart`: strict 1:1 - no missing mp3, no extra mp3 in `assets/audio/`, every audio dir must be listed in `pubspec.yaml`, `assets/sounds/` must contain exactly the 6 system sounds.
-- Punjabi: Gurmukhi U+0A00-U+0A7F only; trace needs `letter` + `transliteration`; `audioFile` paths lowercase e.g. `audio/lessons/words/cat.mp3`.
+## Content invariants (tests enforce - do not bypass)
+- `test/curriculum_integrity_test.dart`: `audioFile` required except `matchingWords` (needs non-empty `itemPool`); no null/empty/whitespace-padded strings; `spelling.targetWord` buildable from `letterBank` (longest-tile-first); correct answer absent from `letterSelection.distractorLetters` and `matchingPictures.distractorEmojis`; `matchingWords` English values unique; `fillInBlank.options` contains `correctWord`; `arrangeSentence.words.length == correctOrder.length`; crossword answers exist in `itemPool`.
+- `test/audio_assets_test.dart`: strict 1:1 between JSON-referenced mp3s and `assets/audio/` (no missing, no extras); every audio directory listed in `pubspec.yaml`; `assets/sounds/` contains exactly success, failure, gem_earned, lesson-completed, game_won, game_over.
+- `test/emoji_accuracy_test.dart`: `matchingPictures` emojis must match `assets/data/emoji_reference.json` (source of truth); do not invent emojis.
+- Punjabi: Gurmukhi U+0A00-U+0A7F only; `trace` needs `letter` + `transliteration`; `audioFile` paths lowercase e.g. `audio/lessons/words/cat.mp3`.
+- `TaskType`: `trace, letterSelection, spelling, matchingPictures, matchingWords, fillInBlank, arrangeSentence` (`lib/models/task_type.dart`).
 
 ## OpenCode
 - Default agent `gurmukhi-builder` (`.opencode/opencode.jsonc`). Subagents: `curriculum-curator`, `bubble-pop-tuner`, `crossword-tuner`, `qa-reviewer` (read-only), `release-manager`.
