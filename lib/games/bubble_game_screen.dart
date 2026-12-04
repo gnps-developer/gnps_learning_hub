@@ -523,7 +523,7 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                             vertical: AppSpacing.md,
                           ),
                         ),
-                        child: Text(!context.isStandaloneDeepLink ? UIStrings.backToJourney : 'Play Again'),
+                        child: Text(!context.isStandaloneDeepLink ? UIStrings.backToJourney : UIStrings.playAgainLabel),
                       ),
                     ],
                   ),

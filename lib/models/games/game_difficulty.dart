@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../config/ui_strings.dart';
 
 enum GameDifficulty {
   easy,
@@ -8,11 +9,11 @@ enum GameDifficulty {
   String get displayName {
     switch (this) {
       case GameDifficulty.easy:
-        return 'Easy';
+        return UIStrings.easy;
       case GameDifficulty.medium:
-        return 'Medium';
+        return UIStrings.medium;
       case GameDifficulty.hard:
-        return 'Hard';
+        return UIStrings.hard;
     }
   }
 

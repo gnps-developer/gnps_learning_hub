@@ -12,6 +12,7 @@ class UIStrings {
   static const ok = 'OK';
   static const close = 'Close';
   static const copy = 'Copy';
+  static const playAgainLabel = 'Play Again';
 
   // Splash Screen
   static const appNameCaps = 'GURMUKHI SIKHO';
@@ -45,6 +46,10 @@ class UIStrings {
   static const trophySilver = 'Silver';
   static const trophyGold = 'Gold';
   static const trophyMaster = 'Crossword Master';
+  static const easy = 'Easy';
+  static const medium = 'Medium';
+  static const hard = 'Hard';
+  
   static const gameHighScores = 'Game High Scores';
   static String trophyUnlocked(String tier) => '$tier Trophy Unlocked!';
   static String masterEarned(String name) => '$name Unlocked!';
