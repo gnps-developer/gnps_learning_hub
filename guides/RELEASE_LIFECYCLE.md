@@ -28,7 +28,7 @@ graph TD
     Verify --> GenBrochure
     Verify --> BuildAndroid
     Verify --> BuildIOS
-    Verify --> BuildWeb
+    BuildWeb --> BuildWeb
 
     %% Deployment & Artifacts
     subgraph Targets ["Publishing Targets (Internal Testing Track)"]
