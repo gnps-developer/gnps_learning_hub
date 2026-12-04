@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../models/game_config.dart';
 import '../models/achievements/achievement_reward.dart';
@@ -10,6 +9,7 @@ import '../models/games/game_difficulty.dart';
 import '../models/shop/default_item_ids.dart';
 import '../config/ui_config.dart';
 import '../config/ui_strings.dart';
+import '../config/app_routes.dart';
 import '../providers/progress_providers.dart';
 import '../providers/audio_providers.dart';
 import '../widgets/common/task_speaker_button.dart';
@@ -357,10 +357,12 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        IconButton(
-                          icon: const Icon(Icons.close, size: 32),
-                          onPressed: () => context.pop(_newAchievement),
-                        ),
+                        context.canSafelyPop
+                            ? IconButton(
+                                icon: const Icon(Icons.close, size: 32),
+                                onPressed: () => context.exitToJourney(_newAchievement),
+                              )
+                            : const SizedBox(width: 32, height: 32),
                         Row(
                           children: [
                             ...List.generate(
@@ -480,14 +482,25 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                       ),
                       const SizedBox(height: AppSpacing.xl),
                       ElevatedButton(
-                        onPressed: () => context.pop(_newAchievement),
+                        onPressed: () {
+                          if (context.canSafelyPop) {
+                            context.exitToJourney(_newAchievement);
+                          } else {
+                            setState(() {
+                              _gameOver = false;
+                              _gameWon = false;
+                              _score = 0;
+                              _selectedDifficulty = null;
+                            });
+                          }
+                        },
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.xxl,
                             vertical: AppSpacing.md,
                           ),
                         ),
-                        child: const Text(UIStrings.backToJourney),
+                        child: Text(context.canSafelyPop ? UIStrings.backToJourney : 'Play Again'),
                       ),
                     ],
                   ),
@@ -505,7 +518,11 @@ class _BubbleGameScreenState extends ConsumerState<BubbleGameScreen>
                         ?.unlockedGameDifficulties[widget.game.id] ??
                     0,
                 onSelected: _startGame,
-                onClose: () => context.pop(),
+                onClose: () => {
+                  if (context.canSafelyPop) {
+                    context.exitToJourney()
+                  }
+                },
               ),
           ],
         ),

@@ -1,13 +1,13 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../models/game_config.dart';
 import '../models/games/crossword_data.dart';
 import '../models/achievements/achievement_reward.dart';
 import '../config/ui_config.dart';
 import '../config/ui_strings.dart';
+import '../config/app_routes.dart';
 import '../providers/progress_providers.dart';
 import '../providers/audio_providers.dart';
 import '../widgets/games/crossword_grid_widget.dart';
@@ -196,13 +196,15 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
                   children: [
                     Row(
                       children: [
-                        IconButton(
-                          icon: const Icon(Icons.close, size: 28),
-                          onPressed: () => context.pop(),
-                          style: IconButton.styleFrom(
-                            backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh.withValues(alpha: 0.3),
-                          ),
-                        ),
+                        context.canSafelyPop
+                            ? IconButton(
+                                icon: const Icon(Icons.close, size: 28),
+                                onPressed: () => context.exitToJourney(),
+                                style: IconButton.styleFrom(
+                                  backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh.withValues(alpha: 0.3),
+                                ),
+                              )
+                            : const SizedBox(width: 28, height: 28),
                         const Spacer(),
                         Container(
                           padding: const EdgeInsets.symmetric(
@@ -280,14 +282,24 @@ class _CrosswordGameScreenState extends ConsumerState<CrosswordGameScreen> {
                       ),
                       const SizedBox(height: AppSpacing.xl),
                       ElevatedButton(
-                        onPressed: () => context.pop(_newAchievement),
+                        onPressed: () {
+                          if (context.canSafelyPop) {
+                            context.exitToJourney(_newAchievement);
+                          } else {
+                            setState(() {
+                              _gameFinished = false;
+                              _currentLevelIndex = 0;
+                              _wordsFoundInLevel = 0;
+                            });
+                          }
+                        },
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(
                             horizontal: AppSpacing.xxl,
                             vertical: AppSpacing.md,
                           ),
                         ),
-                        child: const Text(UIStrings.backToJourney),
+                        child: Text(context.canSafelyPop ? UIStrings.backToJourney : 'Play Again'),
                       ),
                     ],
                   ),

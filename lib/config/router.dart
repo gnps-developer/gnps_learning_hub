@@ -26,6 +26,35 @@ export 'app_routes.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: AppRoutes.splash,
+    errorBuilder: (context, state) => const JourneyScreen(),
+    redirect: (context, state) {
+      final progress = ref.read(progressProvider).value;
+      if (progress == null) return null;
+
+      final hasCompletedOnboarding = progress.hasCompletedOnboarding;
+      final location = state.matchedLocation;
+
+      final isOnboardingRoute = location == AppRoutes.intro ||
+          location == AppRoutes.goalSetup ||
+          location == AppRoutes.avatarSelection;
+
+      final isContentRoute = AppRoutes.isAllowedAnonymousDeepLink(location);
+
+      // 1. If onboarding is complete, prevent accessing onboarding screens
+      if (hasCompletedOnboarding && isOnboardingRoute) {
+        return AppRoutes.journey;
+      }
+
+      // 2. If onboarding is incomplete, prevent accessing main app screens
+      if (!hasCompletedOnboarding &&
+          !isOnboardingRoute &&
+          !isContentRoute &&
+          location != AppRoutes.splash) {
+        return AppRoutes.intro;
+      }
+
+      return null;
+    },
     routes: [
       GoRoute(
         path: AppRoutes.splash,

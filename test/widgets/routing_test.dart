@@ -19,12 +19,10 @@ import 'package:gnps_learning_hub/screens/journey_screen.dart';
 import 'package:gnps_learning_hub/screens/intro_screen.dart';
 import 'package:gnps_learning_hub/screens/shop_screen.dart';
 import 'package:gnps_learning_hub/screens/profile_screen.dart';
-import 'package:gnps_learning_hub/screens/goal_setup_screen.dart';
 import 'package:gnps_learning_hub/screens/achievements_screen.dart';
 import 'package:gnps_learning_hub/screens/streak_screen.dart';
 import 'package:gnps_learning_hub/screens/attributions_screen.dart';
 import 'package:gnps_learning_hub/screens/avatar_customization_screen.dart';
-import 'package:gnps_learning_hub/screens/avatar_selection_screen.dart';
 import 'package:gnps_learning_hub/screens/settings_screen.dart';
 import 'package:gnps_learning_hub/screens/game_loader_screen.dart';
 import 'package:gnps_learning_hub/screens/lesson_loader_screen.dart';
@@ -49,8 +47,12 @@ class MockJourneySyncNotifier extends StateNotifier<JourneySyncState>
 }
 
 class MockProgressRepository extends ProgressRepository {
+  final LocalProgress initialProgress;
+
+  MockProgressRepository(this.initialProgress);
+
   @override
-  Future<LocalProgress> load() async => LocalProgress(isDeveloperModeEnabled: false);
+  Future<LocalProgress> load() async => initialProgress;
 
   @override
   Future<void> save(LocalProgress progress) async {}
@@ -73,13 +75,20 @@ class MockProgressService extends ProgressService {
 
 class MockAudioService extends AudioService {}
 
-ProgressNotifier mockProgressNotifier({bool isDeveloperModeEnabled = false}) {
-  final mockRepo = MockProgressRepository();
+ProgressNotifier mockProgressNotifier({
+  bool isDeveloperModeEnabled = false,
+  bool hasCompletedOnboarding = true,
+}) {
+  final p = LocalProgress(
+    isDeveloperModeEnabled: isDeveloperModeEnabled,
+    hasCompletedOnboarding: hasCompletedOnboarding,
+  );
+  final mockRepo = MockProgressRepository(p);
   return ProgressNotifier(
     mockRepo,
     MockProgressService(mockRepo),
     MockAudioService(),
-  )..state = AsyncValue.data(LocalProgress(isDeveloperModeEnabled: isDeveloperModeEnabled));
+  )..state = AsyncValue.data(p);
 }
 
 void main() async {
@@ -89,19 +98,32 @@ void main() async {
   Hive.init(tempDir.path);
   await Hive.openBox('progress');
 
-  List<Override> createOverrides({bool isDeveloperModeEnabled = false}) {
+  List<Override> createOverrides({
+    bool isDeveloperModeEnabled = false,
+    bool hasCompletedOnboarding = true,
+  }) {
     return [
-      progressProvider.overrideWith((ref) => mockProgressNotifier(isDeveloperModeEnabled: isDeveloperModeEnabled)),
+      progressProvider.overrideWith((ref) => mockProgressNotifier(
+            isDeveloperModeEnabled: isDeveloperModeEnabled,
+            hasCompletedOnboarding: hasCompletedOnboarding,
+          )),
       journeySyncProvider.overrideWith((ref) => MockJourneySyncNotifier()),
       shopCatalogProvider.overrideWith((ref) async => <ShopItem>[]),
     ];
   }
 
-  Future<GoRouter> pumpApp(WidgetTester tester, {bool isDeveloperModeEnabled = false}) async {
+  Future<GoRouter> pumpApp(
+    WidgetTester tester, {
+    bool isDeveloperModeEnabled = false,
+    bool hasCompletedOnboarding = true,
+  }) async {
     late GoRouter router;
     await tester.pumpWidget(
       ProviderScope(
-        overrides: createOverrides(isDeveloperModeEnabled: isDeveloperModeEnabled),
+        overrides: createOverrides(
+          isDeveloperModeEnabled: isDeveloperModeEnabled,
+          hasCompletedOnboarding: hasCompletedOnboarding,
+        ),
         child: Consumer(
           builder: (context, ref, child) {
             router = ref.watch(routerProvider);
@@ -120,13 +142,34 @@ void main() async {
       await tester.pump(const Duration(milliseconds: 500));
     });
 
-    testWidgets('Route AppRoutes.intro resolves to IntroScreen', (WidgetTester tester) async {
-      final router = await pumpApp(tester);
+    testWidgets('Completed onboarding redirects from /intro to JourneyScreen', (WidgetTester tester) async {
+      final router = await pumpApp(tester, hasCompletedOnboarding: true);
       await tester.pump(const Duration(milliseconds: 500));
       router.go(AppRoutes.intro);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(JourneyScreen), findsOneWidget);
+    });
+
+    testWidgets('Incomplete onboarding redirects from /shop to IntroScreen', (WidgetTester tester) async {
+      final router = await pumpApp(tester, hasCompletedOnboarding: false);
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 100));
       expect(find.byType(IntroScreen), findsOneWidget);
+
+      router.go(AppRoutes.shop);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(IntroScreen), findsOneWidget);
+    });
+
+    testWidgets('Incomplete onboarding allows deep linking to game route without redirecting to IntroScreen', (WidgetTester tester) async {
+      final router = await pumpApp(tester, hasCompletedOnboarding: false);
+      await tester.pump(const Duration(milliseconds: 500));
+      router.go(AppRoutes.gamePath('bubble_pop_letters'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(GameLoaderScreen), findsOneWidget);
     });
 
     testWidgets('Route AppRoutes.journey resolves to JourneyScreen', (WidgetTester tester) async {
@@ -154,15 +197,6 @@ void main() async {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.byType(ProfileScreen), findsOneWidget);
-    });
-
-    testWidgets('Route AppRoutes.goalSetup resolves to GoalSetupScreen', (WidgetTester tester) async {
-      final router = await pumpApp(tester);
-      await tester.pump(const Duration(milliseconds: 500));
-      router.go(AppRoutes.goalSetup);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(find.byType(GoalSetupScreen), findsOneWidget);
     });
 
     testWidgets('Route AppRoutes.achievements resolves to AchievementsScreen', (WidgetTester tester) async {
@@ -199,15 +233,6 @@ void main() async {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.byType(AvatarCustomizationScreen), findsOneWidget);
-    });
-
-    testWidgets('Route AppRoutes.avatarSelection resolves to AvatarSelectionScreen', (WidgetTester tester) async {
-      final router = await pumpApp(tester);
-      await tester.pump(const Duration(milliseconds: 500));
-      router.go(AppRoutes.avatarSelection);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(find.byType(AvatarSelectionScreen), findsOneWidget);
     });
 
     testWidgets('Route AppRoutes.settings resolves to SettingsScreen', (WidgetTester tester) async {
@@ -265,6 +290,15 @@ void main() async {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.byType(CheckpointRecorderScreen), findsOneWidget);
+    });
+
+    testWidgets('Invalid route falls back to JourneyScreen via errorBuilder', (WidgetTester tester) async {
+      final router = await pumpApp(tester);
+      await tester.pump(const Duration(milliseconds: 500));
+      router.go('/invalid/nonexistent/path');
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(JourneyScreen), findsOneWidget);
     });
   });
 }
