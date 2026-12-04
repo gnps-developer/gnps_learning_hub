@@ -4,7 +4,7 @@ This document is automatically generated from the app's lesson data.
 
 ### 📊 App Statistics
 - **Total Lessons**: 7
-- **Total Interactive Tasks**: 532
+- **Total Interactive Tasks**: 516
 - **Total Games**: 3
 
 ---
@@ -31,40 +31,40 @@ This document is automatically generated from the app's lesson data.
 - **Labial Sounds** (5 tasks)
 - **Semivowels** (5 tasks)
 
-### 3. Spelling (146 tasks)
+### 3. Spelling (138 tasks)
 - **Animals** (10 tasks)
 - **Everyday Objects** (10 tasks)
 - **Fruits** (10 tasks)
 - **Colors** (10 tasks)
 - **Travel & Transport** (10 tasks)
-- **School** (7 tasks)
+- **School** (5 tasks)
 - **Weather** (10 tasks)
 - **Clothes** (10 tasks)
-- **Kitchen** (9 tasks)
-- **Nature** (10 tasks)
+- **Kitchen** (8 tasks)
+- **Nature** (9 tasks)
 - **Birds** (10 tasks)
 - **Days** (7 tasks)
 - **Directions** (4 tasks)
 - **Office** (9 tasks)
-- **Shopping** (10 tasks)
-- **Eating** (10 tasks)
+- **Shopping** (7 tasks)
+- **Eating** (9 tasks)
 
-### 4. Match the Picture (139 tasks)
+### 4. Match the Picture (131 tasks)
 - **Animals** (10 tasks)
 - **Everyday Objects** (10 tasks)
 - **Fruits** (10 tasks)
 - **Colors** (10 tasks)
 - **Travel & Transport** (10 tasks)
-- **School** (7 tasks)
+- **School** (5 tasks)
 - **Weather** (10 tasks)
 - **Clothes** (10 tasks)
-- **Kitchen** (9 tasks)
-- **Nature** (10 tasks)
+- **Kitchen** (8 tasks)
+- **Nature** (9 tasks)
 - **Birds** (10 tasks)
 - **Directions** (4 tasks)
 - **Office** (9 tasks)
-- **Shopping** (10 tasks)
-- **Eating** (10 tasks)
+- **Shopping** (7 tasks)
+- **Eating** (9 tasks)
 
 ### 5. Match the Words (17 tasks)
 - **Months of the Year** (3 tasks)
@@ -121,4 +121,4 @@ This document is automatically generated from the app's lesson data.
 - **Punjabi Crossword**: crossword game unlocked after `lesson_arrange_sentence`.
 
 ---
-*Last Updated: 2026-09-14*
+*Last Updated: 2026-12-04*
