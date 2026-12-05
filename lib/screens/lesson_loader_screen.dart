@@ -1,36 +1,30 @@
-import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../config/app_routes.dart';
-import '../config/ui_config.dart';
-import '../config/ui_strings.dart';
-import '../models/journey.dart';
 import '../models/lesson.dart';
-import '../repositories/content_repository.dart';
+import '../providers/content_providers.dart';
+import 'journey_screen.dart';
 import 'lesson_screen.dart';
 
-class LessonLoaderScreen extends StatelessWidget {
+class LessonLoaderScreen extends ConsumerWidget {
   final String lessonId;
 
   const LessonLoaderScreen({super.key, required this.lessonId});
 
   @override
-  Widget build(BuildContext context) {
-    final repo = ContentRepository();
-    return FutureBuilder<Journey>(
-      future: repo.getBundledJourney(),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData) {
-          return Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(
-                color: Theme.of(context).colorScheme.primary,
-              ),
-            ),
-          );
-        }
+  Widget build(BuildContext context, WidgetRef ref) {
+    final journeyAsync = ref.watch(journeyProvider);
 
-        final journey = snapshot.data!;
+    return journeyAsync.when(
+      loading: () => Scaffold(
+        body: Center(
+          child: CircularProgressIndicator(
+            color: Theme.of(context).colorScheme.primary,
+          ),
+        ),
+      ),
+      error: (_, _) => const JourneyScreen(),
+      data: (journey) {
         Lesson? lesson;
         try {
           lesson = journey.lessons.firstWhere((l) => l.id == lessonId);
@@ -39,25 +33,7 @@ class LessonLoaderScreen extends StatelessWidget {
         }
 
         if (lesson == null) {
-          return Scaffold(
-            appBar: AppBar(title: const Text(UIStrings.errorTitle)),
-            body: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    UIStrings.lessonNotFound(lessonId),
-                    style: const TextStyle(fontSize: AppFontSizes.xl),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  ElevatedButton(
-                    onPressed: () => context.go(AppRoutes.journey),
-                    child: const Text(UIStrings.goToHome),
-                  ),
-                ],
-              ),
-            ),
-          );
+          return const JourneyScreen();
         }
 
         return LessonScreen(lesson: lesson, journey: journey);

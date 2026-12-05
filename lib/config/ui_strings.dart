@@ -172,12 +172,6 @@ class UIStrings {
   static const noTasksMessage = 'No tasks in this lesson';
   static const correctLabel = 'Correct!';
 
-  // Loaders
-  static const errorTitle = 'Error';
-  static String lessonNotFound(String id) => 'Lesson not found: $id';
-  static String gameNotFound(String id) => 'Game not found: $id';
-  static const goToHome = 'Go to Home';
-
   // Streak
   static const monthNames = [
     'January',

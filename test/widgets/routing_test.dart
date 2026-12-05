@@ -300,5 +300,23 @@ void main() async {
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.byType(JourneyScreen), findsOneWidget);
     });
+
+    testWidgets('Invalid lesson ID falls back to JourneyScreen', (WidgetTester tester) async {
+      final router = await pumpApp(tester);
+      await tester.pump(const Duration(milliseconds: 500));
+      router.go(AppRoutes.lessonPath('nonexistent_lesson_id'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(JourneyScreen), findsOneWidget);
+    });
+
+    testWidgets('Invalid game ID falls back to JourneyScreen', (WidgetTester tester) async {
+      final router = await pumpApp(tester);
+      await tester.pump(const Duration(milliseconds: 500));
+      router.go(AppRoutes.gamePath('nonexistent_game_id'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(JourneyScreen), findsOneWidget);
+    });
   });
 }

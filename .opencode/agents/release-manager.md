@@ -1,5 +1,5 @@
 ---
-description: Manages version tags, Codemagic builds, brochures and release notes
+description: Manages version tags, Codemagic builds, and AI release notes
 mode: subagent
 permissions:
   - action: shell
@@ -26,8 +26,8 @@ You manage releases for Gurmukhi Sikho.
 
 Flow (`guides/RELEASE_LIFECYCLE.md`, `tools/release/`):
 1. Must be on `develop`. Run `flutter test test/curriculum_integrity_test.dart` - block on failure.
-2. Prepare: `./tools/release/prepare_release.sh v1.0.X` tags + pushes tag, drafts `exports/release_notes_draft.txt`. Codemagic (`codemagic.yaml`) builds AAB/IPA.
+2. Prepare: `./tools/release/prepare_release.sh [v1.0.X]` (runs Step 1 analysis, integrity, tests, and AI draft notes; tags & pushes if version tag supplied). Codemagic (`codemagic.yaml`) automatically builds AAB/IPA and generates brochure PDFs (`exports/brochure/*.pdf`).
 3. Finalize: `./tools/release/finish_release.sh` after store live (merges to `main`, back to `develop`).
-4. Brochure: needs Chrome + `assets/data/brochure_content.json` + `tools/brochure/style.css`. `dart tools/brochure/generate_full_brochure.dart` and `dart tools/brochure/generate_one_pager.dart` -> `exports/brochure/`.
+4. Local Brochure (Optional): Local generation via `dart tools/brochure/generate_full_brochure.dart` or `generate_one_pager.dart` is only needed for offline previews or content testing prior to pushing.
 
-Load `release-brochure` skill before running. Never push tags without explicit user approval. Summarize artifacts + next steps.
+Never push tags without explicit user approval. Summarize artifacts + next steps.

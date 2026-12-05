@@ -76,8 +76,10 @@ When code is pushed or merged into the `develop` branch, Codemagic automatically
 - **If internal testing passes:** Proceed to Step 4.
 
 ### 4. Release Preparation (`prepare_release.sh`)
-- Once internal testing is signed off, run `./tools/release/prepare_release.sh v1.0.X` while on the `develop` branch.
-- This executes local static analysis, curriculum integrity checks, and the full test suite, then generates release notes and pushes the version tag.
+- Preparation is structured into 2 distinct steps:
+  - **Step 1 (Analysis, Testing & Draft Release Notes):** Can be run from **any branch** (e.g. feature or test branches). Runs local static analysis, curriculum integrity checks, full test suite, and AI release notes generation into `exports/release_notes_draft.txt` with distinct **Functional Changes** and **Technical Changes** sections.
+  - **Step 2 (Tagging & Publishing):** Strictly requires the `develop` branch to create and push the release tag.
+- **Workflow:** Running `./tools/release/prepare_release.sh` without a version tag runs Step 1 on your current branch. Provide a version tag (e.g. `./tools/release/prepare_release.sh v1.0.X`) while on `develop` to run both Step 1 and Step 2.
 
 ### 5. Release Finalization (`finish_release.sh`)
 - Run `./tools/release/finish_release.sh` to merge the verified code from `develop` into `main` to establish the new production baseline once stores are live.
