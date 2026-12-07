@@ -4,66 +4,79 @@
     {
       "id": "01_intro",
       "text": "ਗੁਰਮੁਖੀ ਸਿੱਖੋ, ਖੇਡੋ ਤੇ ਵਧੋ।",
+      "translation": "Learn Gurmukhi, play and grow.",
       "description": "App Tagline Intro"
     },
     {
       "id": "02_journey",
-      "text": "ਇੱਕ ਦਿਲਚਸਪ ਸਫ਼ਰ ਸ਼ੁਰੂ ਕਰੋ ਜਿੱਥੇ ਤੁਸੀਂ ਪੰਜਾਬੀ ਅੱਖਰਾਂ ਤੋਂ ਲੈ ਕੇ ਪੂਰੇ ਵਾਕਾਂ ਤੱਕ ਸਭ ਕੁਝ ਸਿੱਖੋਗੇ।",
+      "text": "ਅੱਖਰਾਂ ਤੋਂ ਵਾਕਾਂ ਤੱਕ—ਇੱਕ ਸ਼ਾਨਦਾਰ ਸਫ਼ਰ!",
+      "translation": "An amazing journey from letters to sentences",
       "description": "Interactive Map Journey"
     },
     {
       "id": "03_tracing",
-      "text": "ਅੱਖਰਾਂ ਨੂੰ ਸਹੀ ਤਰੀਕੇ ਨਾਲ ਲਿਖਣਾ ਸਿੱਖਣ ਲਈ ਸਾਡੇ ਟ੍ਰੇਸਿੰਗ ਟੂਲ ਦੀ ਵਰਤੋਂ ਕਰੋ।",
+      "text": "ਟ੍ਰੇਸਿੰਗ ਨਾਲ ਸਿੱਖੋ ਸਹੀ ਅੱਖਰ ਲਿਖਣਾ।",
+      "translation": "Learn to write correct letters with tracing",
       "description": "Letter Tracing"
     },
     {
       "id": "04_recognition",
-      "text": "ਮਜ਼ੇਦਾਰ ਚੁਣੌਤੀਆਂ ਰਾਹੀਂ ਅੱਖਰਾਂ ਦੀ ਪਛਾਣ ਕਰੋ ਅਤੇ ਪੰਜਾਬੀ ਪੜ੍ਹਨ ਦੇ ਹੁਨਰ ਨੂੰ ਨਿਖਾਰੋ।",
+      "text": "ਅੱਖਰ ਸਿੱਖੋ, ਸ਼ਬਦ ਜੋੜੋ, ਪੰਜਾਬੀ ਪੜ੍ਹੋ!",
+      "translation": "Learn letters, build words, read Punjabi!",
       "description": "Letter Selection"
     },
     {
       "id": "05_visual_vocab",
-      "text": "ਰੰਗੀਨ ਤਸਵੀਰਾਂ ਨੂੰ ਸ਼ਬਦਾਂ ਨਾਲ ਮਿਲਾ ਕੇ ਆਪਣੀ ਪੰਜਾਬੀ ਸ਼ਬਦਾਵਲੀ ਵਧਾਓ।",
+      "text": "ਰੰਗੀਨ ਤਸਵੀਰਾਂ ਨਾਲ ਵਧਾਓ ਆਪਣੀ ਸ਼ਬਦਾਵਲੀ।",
+      "translation": "Expand your vocabulary with colorful pictures",
       "description": "Picture-Word Matching"
     },
     {
       "id": "06_spelling",
-      "text": "ਅੱਖਰਾਂ ਨੂੰ ਸਹੀ ਤਰਤੀਬ ਵਿੱਚ ਜੋੜ ਕੇ ਨਵੇਂ ਸ਼ਬਦ ਬਣਾਉਣ ਦੀ ਕਲਾ ਸਿੱਖੋ।",
+      "text": "ਅੱਖਰ ਜੋੜੋ, ਨਵੇਂ ਸ਼ਬਦ ਬਣਾਓ!",
+      "translation": "Combine letters, build new words!",
       "description": "Spelling/Word Building"
     },
     {
       "id": "07_sentences",
-      "text": "ਛੋਟੇ ਸ਼ਬਦਾਂ ਤੋਂ ਪੂਰੇ ਵਾਕ ਬਣਾਉਣ ਦੇ ਮਾਹਿਰ ਬਣੋ ਅਤੇ ਭਰੋਸੇ ਨਾਲ ਪੰਜਾਬੀ ਬੋਲੋ।",
+      "text": "ਵਾਕ ਬਣਾਓ ਤੇ ਭਰੋਸੇ ਨਾਲ ਪੰਜਾਬੀ ਬੋਲੋ।",
+      "translation": "Build sentences and speak Punjabi with confidence.",
       "description": "Sentence Building"
     },
     {
       "id": "08_crossword",
-      "text": "ਮਨੋਰੰਜਕ ਪਹੇਲੀਆਂ ਰਾਹੀਂ ਨਵੇਂ ਸ਼ਬਦ ਸਿੱਖੋ ਅਤੇ ਆਪਣੇ ਦਿਮਾਗ ਨੂੰ ਤੇਜ਼ ਬਣਾਓ।",
+      "text": "ਖੇਡੋ ਮਨੋਰੰਜਕ ਪਹੇਲੀਆਂ, ਤੇਜ਼ ਕਰੋ ਦਿਮਾਗ!",
+      "translation": "Play entertaining puzzles, sharpen your mind!",
       "description": "Crossword Module"
     },
     {
       "id": "09_arcade",
-      "text": "ਬੁਲਬੁਲੇ ਵਾਲੀਆਂ ਖੇਡਾਂ ਨਾਲ ਮਨੋਰੰਜਨ ਦੇ ਨਾਲ-ਨਾਲ ਪੜ੍ਹਾਈ ਦਾ ਅਨੰਦ ਲਓ।",
+      "text": "ਬੁਲਬੁਲੇ ਫੋੜੋ, ਅੱਖਰ ਸਿੱਖੋ, ਮੌਜਾਂ ਮਾਣੋ!",
+      "translation": "Pop bubbles, learn letters, have fun!",
       "description": "Arcade Games"
     },
     {
       "id": "10_avatar",
-      "text": "ਆਪਣਾ ਮਨਪਸੰਦ ਅਵਤਾਰ ਬਣਾਓ, ਖੂਬਸੂਰਤ ਦਸਤਾਰਾਂ ਅਤੇ ਕੱਪੜੇ ਚੁਣੋ।",
+      "text": "ਆਪਣਾ ਅਵਤਾਰ ਬਣਾਓ—ਦਸਤਾਰਾਂ ਤੇ ਕੱਪੜੇ ਚੁਣੋ!",
+      "translation": "Create your avatar—choose turbans and clothes!",
       "description": "Avatar Customizer"
     },
     {
       "id": "11_shop",
-      "text": "ਪੜ੍ਹਾਈ ਦੌਰਾਨ ਜਿੱਤੇ ਗਏ ਰਤਨਾਂ ਨਾਲ ਦੁਕਾਨ ਤੋਂ ਨਵੀਆਂ ਚੀਜ਼ਾਂ ਖਰੀਦੋ।",
+      "text": "ਰਤਨ ਕਮਾਓ, ਦੁਕਾਨ ਤੋਂ ਸ਼ਾਨਦਾਰ ਚੀਜ਼ਾਂ ਖਰੀਦੋ!",
+      "translation": "Earn gems, buy amazing items from the shop!",
       "description": "In-app Shop & Gems"
     },
     {
       "id": "12_motivation",
-      "text": "ਹਰ ਰੋਜ਼ ਪੜ੍ਹੋ, ਆਪਣੀ ਲੜੀ ਬਣਾਏ ਰੱਖੋ ਅਤੇ ਟਰਾਫੀਆਂ ਜਿੱਤੋ।",
+      "text": "ਹਰ ਰੋਜ਼ ਪੜ੍ਹੋ, ਲੜੀ ਬਣਾਈ ਰੱਖੋ, ਇਨਾਮ ਜਿੱਤੋ!",
+      "translation": "Study every day, maintain streak, win rewards!",
       "description": "Daily Streaks & Trophies"
     },
     {
       "id": "13_closing",
-      "text": "ਗੁਰਮੁਖੀ ਸਿੱਖੋ - ਆਓ ਮਿਲ ਕੇ ਆਪਣੀ ਵਿਰਾਸਤ ਨਾਲ ਜੁੜੀਏ।",
+      "text": "ਗੁਰਮੁਖੀ ਸਿੱਖੋ—ਆਪਣੀ ਵਿਰਾਸਤ ਨਾਲ ਜੁੜੋ!",
+      "translation": "Learn Gurmukhi—connect with your heritage!",
       "description": "Call to Action"
     }
   ]
