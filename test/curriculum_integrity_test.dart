@@ -159,6 +159,52 @@ void _validateTaskContent(String id, String type, Map<String, dynamic> content) 
       }
       break;
 
+    case 'matraExplanation':
+      checkString(content['matra'], 'matra');
+      checkString(content['name'], 'name');
+      checkString(content['description'], 'description');
+      final examples = content['examples'] as List?;
+      expect(examples, isNotNull);
+      expect(examples!.isNotEmpty, isTrue, reason: 'Task $id: examples cannot be empty');
+      for (final ex in examples) {
+        final exMap = Map<String, dynamic>.from(ex as Map);
+        checkString(exMap['consonant'], 'example consonant');
+        checkString(exMap['syllable'], 'example syllable');
+        checkString(exMap['word'], 'example word');
+        checkString(exMap['transliteration'], 'example transliteration');
+        checkString(exMap['meaning'], 'example meaning');
+        checkString(exMap['emoji'], 'example emoji');
+        checkString(exMap['audioFile'], 'example audioFile');
+      }
+      break;
+
+    case 'matraPlacement':
+      final target = content['targetWord'] as String?;
+      final segments = content['segments'] as List?;
+      final matraBank = content['matraBank'] as List?;
+      checkString(target, 'targetWord');
+      expect(segments, isNotNull);
+      expect(segments!.isNotEmpty, isTrue, reason: 'Task $id: segments cannot be empty');
+      for (final seg in segments) {
+        checkString(seg as String?, 'segment');
+      }
+      expect(matraBank, isNotNull);
+      expect(matraBank!.isNotEmpty, isTrue, reason: 'Task $id: matraBank cannot be empty');
+      for (final m in matraBank) {
+        checkString(m as String?, 'matraBank item');
+      }
+      expect(
+        _canBuildMatraPlacement(
+          target!,
+          segments.map((e) => e.toString()).toList(),
+          matraBank.map((e) => e.toString()).toList(),
+        ),
+        isTrue,
+        reason:
+            'Task $id: targetWord "$target" cannot be formed from segments $segments and matraBank $matraBank',
+      );
+      break;
+
     case 'fillInBlank':
       final correct = content['correctWord'] as String?;
       final options = content['options'] as List?;
@@ -176,6 +222,27 @@ void _validateTaskContent(String id, String type, Map<String, dynamic> content) 
       expect(words!.length, equals(order!.length));
       break;
   }
+}
+
+bool _canBuildMatraPlacement(
+    String target, List<String> segments, List<String> matraBank) {
+  bool dfs(int segIndex, List<String> availableMatras, String current) {
+    if (segIndex == segments.length) {
+      return current == target;
+    }
+    if (dfs(segIndex + 1, availableMatras, current + segments[segIndex])) {
+      return true;
+    }
+    for (int i = 0; i < availableMatras.length; i++) {
+      final nextMatras = List<String>.from(availableMatras)..removeAt(i);
+      if (dfs(segIndex + 1, nextMatras, current + segments[segIndex] + availableMatras[i])) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  return dfs(0, List<String>.from(matraBank), '');
 }
 
 String _findProjectRoot() {

@@ -1,7 +1,8 @@
 {
   "id": "lesson_matching_images",
   "title": "Match the Picture",
-  "order": 4,
+  "order": 5,
+  "description": "*Match Gurmukhi words with their correct visual emojis.*",
   "sections": [
     {
       "id": "section_matching_animals",

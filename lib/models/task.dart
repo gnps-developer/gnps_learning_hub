@@ -10,6 +10,8 @@ export 'task_type.dart';
 /// - matchingPictures: { word, correctImageUrl, distractorImageUrls: [...] }
 /// - arrangeSentence:  { words: [...], correctOrder: [...] }
 /// - fillInBlank:      { sentenceParts: [...], correctWord, options: [...] }
+/// - matraExplanation: { matra, name, description, audioFile, examples: [...] }
+/// - matraPlacement:   { targetWord, emoji?, segments: [...], matraBank: [...], audioFile }
 class Task {
   final String id;
   final TaskType type;

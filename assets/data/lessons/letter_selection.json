@@ -2,6 +2,7 @@
   "id": "lesson_letter_selection",
   "title": "Letter Identification",
   "order": 2,
+  "description": "*Practice auditory recognition and matching of Punjabi letters.*",
   "sections": [
     {
       "id": "section_vowel_selection",

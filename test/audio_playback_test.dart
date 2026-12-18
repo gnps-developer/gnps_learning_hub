@@ -12,6 +12,8 @@ import 'package:gnps_learning_hub/widgets/tasks/matching_pictures_task_widget.da
 import 'package:gnps_learning_hub/widgets/tasks/matching_words_task_widget.dart';
 import 'package:gnps_learning_hub/widgets/tasks/fill_in_blank_task_widget.dart';
 import 'package:gnps_learning_hub/widgets/tasks/arrange_sentence_task_widget.dart';
+import 'package:gnps_learning_hub/widgets/tasks/matra_explanation_task_widget.dart';
+import 'package:gnps_learning_hub/widgets/tasks/matra_placement_task_widget.dart';
 import 'package:gnps_learning_hub/providers/audio_providers.dart';
 import 'package:gnps_learning_hub/services/audio_service.dart';
 import 'package:mocktail/mocktail.dart';
@@ -82,7 +84,18 @@ void main() {
               // Wait for auto-play delay
               await tester.pump(const Duration(milliseconds: 1500));
 
-              if (expectedPath != null) {
+              if (task.type == TaskType.matraExplanation) {
+                final examples = (task.content['examples'] as List?) ?? [];
+                if (examples.isNotEmpty) {
+                  final exMap = Map<String, dynamic>.from(examples.first as Map);
+                  final exPath = exMap['audioFile'] as String?;
+                  if (exPath != null) {
+                    await tester.ensureVisible(find.byIcon(Icons.campaign).first);
+                    await tester.tap(find.byIcon(Icons.campaign).first);
+                    verify(() => mockAudioService.speak(exPath)).called(1);
+                  }
+                }
+              } else if (expectedPath != null) {
                 verify(() => mockAudioService.speak(expectedPath)).called(1);
               } else if (task.type == TaskType.matchingWords) {
                 // Matching words uses a pool, we check if clicking a tile works
@@ -123,6 +136,10 @@ Widget _buildTaskWidget(Task task) {
       return LetterSelectionTaskWidget(task: task, onComplete: () {});
     case TaskType.matchingWords:
       return MatchingWordsTaskWidget(task: task, onComplete: () {});
+    case TaskType.matraExplanation:
+      return MatraExplanationTaskWidget(task: task, onComplete: () {});
+    case TaskType.matraPlacement:
+      return MatraPlacementTaskWidget(task: task, onComplete: () {});
   }
 }
 

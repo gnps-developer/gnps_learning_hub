@@ -1,0 +1,935 @@
+{
+  "id": "lesson_vowel_signs",
+  "title": "Vowel Signs (Lagan Matra)",
+  "order": 3,
+  "description": "*Learn Gurmukhi vowel signs (Lagan Matra) and modifiers with guided examples and practice.*",
+  "shuffleSections": false,
+  "shuffleTasks": false,
+  "visible": true,
+  "sections": [
+    {
+      "id": "section_vs_kanna",
+      "title": "Kanna (ਕੰਨਾ)",
+      "tasks": [
+        {
+          "id": "vs_kanna_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ਾ",
+            "displayMatra": "ਕਾ",
+            "name": "Kanna (ਕੰਨਾ)",
+            "description": "Long 'aa' sound (as in 'father'). It is a half-length vertical line written after (to the right of) the consonant.",
+            "ttsText": "ਕੰਨਾ, ਆ",
+            "audioFile": "audio/lessons/vowels/kanna.mp3",
+            "examples": [
+              {
+                "consonant": "ਤ",
+                "syllable": "ਤਾ",
+                "word": "ਤਾਰਾ",
+                "transliteration": "Taara",
+                "meaning": "Star",
+                "emoji": "⭐",
+                "audioFile": "audio/lessons/words/star.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_kanna_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਤਾਰਾ",
+            "emoji": "⭐",
+            "segments": ["ਤ", "ਰ"],
+            "matraBank": ["ਾ", "ਾ"],
+            "audioFile": "audio/lessons/words/star.mp3"
+          }
+        },
+        {
+          "id": "vs_kanna_03",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕਾਰ",
+            "emoji": "🚗",
+            "segments": ["ਕ", "ਰ"],
+            "matraBank": ["ਾ"],
+            "audioFile": "audio/lessons/words/car.mp3"
+          }
+        },
+        {
+          "id": "vs_kanna_04",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਹਾਥੀ",
+            "emoji": "🐘",
+            "segments": ["ਹ", "ਥ"],
+            "matraBank": ["ਾ", "ੀ"],
+            "audioFile": "audio/lessons/words/hathi.mp3"
+          }
+        },
+        {
+          "id": "vs_kanna_05",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਪਾਣੀ",
+            "emoji": "🚰",
+            "segments": ["ਪ", "ਣ"],
+            "matraBank": ["ਾ", "ੀ"],
+            "audioFile": "audio/lessons/words/pani.mp3"
+          }
+        },
+        {
+          "id": "vs_kanna_06",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਤਾ",
+            "emoji": "⭐",
+            "segments": ["ਤ"],
+            "matraBank": ["ਾ"],
+            "audioFile": "audio/lessons/vowels/syl_taa.mp3"
+          }
+        },
+        {
+          "id": "vs_kanna_07",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕਾ",
+            "emoji": "🚗",
+            "segments": ["ਕ"],
+            "matraBank": ["ਾ"],
+            "audioFile": "audio/lessons/vowels/syl_kaa.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_vs_sihari",
+      "title": "Sihari (ਸਿਹਾਰੀ)",
+      "tasks": [
+        {
+          "id": "vs_sihari_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ਿ",
+            "displayMatra": "ਕਿ",
+            "name": "Sihari (ਸਿਹਾਰੀ)",
+            "description": "Short 'i' sound (as in 'sit'). It is written before (to the left of) the consonant it modifies.",
+            "ttsText": "ਸਿਹਾਰੀ, ਇ",
+            "audioFile": "audio/lessons/vowels/sihari.mp3",
+            "examples": [
+              {
+                "consonant": "ਕ",
+                "syllable": "ਕਿ",
+                "word": "ਕਿਤਾਬ",
+                "transliteration": "Kitab",
+                "meaning": "Book",
+                "emoji": "📖",
+                "audioFile": "audio/lessons/words/kitab.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_sihari_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕਿਤਾਬ",
+            "emoji": "📖",
+            "segments": ["ਕ", "ਤਾ", "ਬ"],
+            "matraBank": ["ਿ"],
+            "audioFile": "audio/lessons/words/kitab.mp3"
+          }
+        },
+        {
+          "id": "vs_sihari_03",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਦਿਨ",
+            "emoji": "☀️",
+            "segments": ["ਦ", "ਨ"],
+            "matraBank": ["ਿ"],
+            "audioFile": "audio/lessons/words/din.mp3"
+          }
+        },
+        {
+          "id": "vs_sihari_04",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਚਿੜੀ",
+            "emoji": "🐤",
+            "segments": ["ਚ", "ੜ"],
+            "matraBank": ["ਿ", "ੀ"],
+            "audioFile": "audio/lessons/words/sparrow.mp3"
+          }
+        },
+        {
+          "id": "vs_sihari_05",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕਿ",
+            "emoji": "📖",
+            "segments": ["ਕ"],
+            "matraBank": ["ਿ"],
+            "audioFile": "audio/lessons/vowels/syl_ki.mp3"
+          }
+        },
+        {
+          "id": "vs_sihari_06",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਦਿ",
+            "emoji": "☀️",
+            "segments": ["ਦ"],
+            "matraBank": ["ਿ"],
+            "audioFile": "audio/lessons/vowels/syl_di.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_vs_bihari",
+      "title": "Bihari (ਬਿਹਾਰੀ)",
+      "tasks": [
+        {
+          "id": "vs_bihari_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ੀ",
+            "displayMatra": "ਕੀ",
+            "name": "Bihari (ਬਿਹਾਰੀ)",
+            "description": "Long 'ee' sound (as in 'see'). It is written after (to the right of) the consonant it modifies.",
+            "ttsText": "ਬਿਹਾਰੀ, ਈ",
+            "audioFile": "audio/lessons/vowels/bihari.mp3",
+            "examples": [
+              {
+                "consonant": "ਘ",
+                "syllable": "ਘੀ",
+                "word": "ਘੜੀ",
+                "transliteration": "Ghadi",
+                "meaning": "Clock",
+                "emoji": "⏰",
+                "audioFile": "audio/lessons/words/clock.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_bihari_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਘੜੀ",
+            "emoji": "⏰",
+            "segments": ["ਘ", "ੜ"],
+            "matraBank": ["ੀ"],
+            "audioFile": "audio/lessons/words/clock.mp3"
+          }
+        },
+        {
+          "id": "vs_bihari_03",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਨਦੀ",
+            "emoji": "🌊",
+            "segments": ["ਨ", "ਦ"],
+            "matraBank": ["ੀ"],
+            "audioFile": "audio/lessons/words/river.mp3"
+          }
+        },
+        {
+          "id": "vs_bihari_04",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਪਰੀ",
+            "emoji": "🧚",
+            "segments": ["ਪ", "ਰ"],
+            "matraBank": ["ੀ"],
+            "audioFile": "audio/lessons/words/elephant.mp3"
+          }
+        },
+        {
+          "id": "vs_bihari_05",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕੀ",
+            "emoji": "⏰",
+            "segments": ["ਕ"],
+            "matraBank": ["ੀ"],
+            "audioFile": "audio/lessons/vowels/syl_kee.mp3"
+          }
+        },
+        {
+          "id": "vs_bihari_06",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਪੀ",
+            "emoji": "🌊",
+            "segments": ["ਪ"],
+            "matraBank": ["ੀ"],
+            "audioFile": "audio/lessons/vowels/syl_pee.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_vs_aunkar",
+      "title": "Aunkar (ਔਂਕੜ)",
+      "tasks": [
+        {
+          "id": "vs_aunkar_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ੁ",
+            "displayMatra": "ਕੁ",
+            "name": "Aunkar (ਔਂਕੜ)",
+            "description": "Short 'u' sound (as in 'put'). It is a single horizontal stroke written underneath the consonant.",
+            "ttsText": "ਔਂਕੜ, ਉ",
+            "audioFile": "audio/lessons/vowels/aunkar.mp3",
+            "examples": [
+              {
+                "consonant": "ਪ",
+                "syllable": "ਪੁ",
+                "word": "ਪੁਲ",
+                "transliteration": "Pul",
+                "meaning": "Bridge",
+                "emoji": "🌉",
+                "audioFile": "audio/lessons/words/bridge.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_aunkar_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਪੁਲ",
+            "emoji": "🌉",
+            "segments": ["ਪ", "ਲ"],
+            "matraBank": ["ੁ"],
+            "audioFile": "audio/lessons/words/bridge.mp3"
+          }
+        },
+        {
+          "id": "vs_aunkar_03",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਗੁਣ",
+            "emoji": "🌟",
+            "segments": ["ਗ", "ਣ"],
+            "matraBank": ["ੁ"],
+            "audioFile": "audio/lessons/words/flower.mp3"
+          }
+        },
+        {
+          "id": "vs_aunkar_04",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਗੁਲਾਬ",
+            "emoji": "🌹",
+            "segments": ["ਗ", "ਲ", "ਬ"],
+            "matraBank": ["ੁ", "ਾ"],
+            "audioFile": "audio/lessons/words/rose.mp3"
+          }
+        },
+        {
+          "id": "vs_aunkar_05",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕੁ",
+            "emoji": "🌉",
+            "segments": ["ਕ"],
+            "matraBank": ["ੁ"],
+            "audioFile": "audio/lessons/vowels/syl_ku.mp3"
+          }
+        },
+        {
+          "id": "vs_aunkar_06",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਗੁ",
+            "emoji": "🌟",
+            "segments": ["ਗ"],
+            "matraBank": ["ੁ"],
+            "audioFile": "audio/lessons/vowels/syl_gu.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_vs_dulankar",
+      "title": "Dulankar (ਦੁਲੈਂਕੜ)",
+      "tasks": [
+        {
+          "id": "vs_dulankar_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ੂ",
+            "displayMatra": "ਕੂ",
+            "name": "Dulankar (ਦੁਲੈਂਕੜ)",
+            "description": "Long 'oo' sound (as in 'moon'). It is two horizontal strokes written underneath the consonant.",
+            "ttsText": "ਦੁਲੈਂਕੜ, ਊ",
+            "audioFile": "audio/lessons/vowels/dulainkar.mp3",
+            "examples": [
+              {
+                "consonant": "ਸ",
+                "syllable": "ਸੂ",
+                "word": "ਸੂਰ",
+                "transliteration": "Soor",
+                "meaning": "Hero",
+                "emoji": "🦸",
+                "audioFile": "audio/lessons/words/sun.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_dulankar_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਸੂਰ",
+            "emoji": "🦸",
+            "segments": ["ਸ", "ਰ"],
+            "matraBank": ["ੂ"],
+            "audioFile": "audio/lessons/words/sun.mp3"
+          }
+        },
+        {
+          "id": "vs_dulankar_03",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਧੂੜ",
+            "emoji": "💨",
+            "segments": ["ਧ", "ੜ"],
+            "matraBank": ["ੂ"],
+            "audioFile": "audio/lessons/words/bear.mp3"
+          }
+        },
+        {
+          "id": "vs_dulankar_04",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕੂ",
+            "emoji": "🦸",
+            "segments": ["ਕ"],
+            "matraBank": ["ੂ"],
+            "audioFile": "audio/lessons/vowels/syl_koo.mp3"
+          }
+        },
+        {
+          "id": "vs_dulankar_05",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਸੂ",
+            "emoji": "💨",
+            "segments": ["ਸ"],
+            "matraBank": ["ੂ"],
+            "audioFile": "audio/lessons/vowels/syl_soo.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_vs_lavan",
+      "title": "Lavan (ਲਾਵਾਂ)",
+      "tasks": [
+        {
+          "id": "vs_lavan_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ੇ",
+            "displayMatra": "ਕੇ",
+            "name": "Lavan (ਲਾਵਾਂ)",
+            "description": "Long 'e' sound (as in 'play'). A single slanted stroke placed on top of the consonant.",
+            "ttsText": "ਲਾਵਾਂ, ਏ",
+            "audioFile": "audio/lessons/vowels/lavan.mp3",
+            "examples": [
+              {
+                "consonant": "ਸ",
+                "syllable": "ਸੇ",
+                "word": "ਸੇਬ",
+                "transliteration": "Seb",
+                "meaning": "Apple",
+                "emoji": "🍎",
+                "audioFile": "audio/lessons/words/apple.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_lavan_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਸੇਬ",
+            "emoji": "🍎",
+            "segments": ["ਸ", "ਬ"],
+            "matraBank": ["ੇ"],
+            "audioFile": "audio/lessons/words/seb.mp3"
+          }
+        },
+        {
+          "id": "vs_lavan_03",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਸ਼ੇਰ",
+            "emoji": "🦁",
+            "segments": ["ਸ਼", "ਰ"],
+            "matraBank": ["ੇ"],
+            "audioFile": "audio/lessons/words/sher.mp3"
+          }
+        },
+        {
+          "id": "vs_lavan_04",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਮੇਲ",
+            "emoji": "🤝",
+            "segments": ["ਮ", "ਲ"],
+            "matraBank": ["ੇ"],
+            "audioFile": "audio/lessons/words/banana.mp3"
+          }
+        },
+        {
+          "id": "vs_lavan_05",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਸੇ",
+            "emoji": "🍎",
+            "segments": ["ਸ"],
+            "matraBank": ["ੇ"],
+            "audioFile": "audio/lessons/vowels/syl_se.mp3"
+          }
+        },
+        {
+          "id": "vs_lavan_06",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕੇ",
+            "emoji": "🦁",
+            "segments": ["ਕ"],
+            "matraBank": ["ੇ"],
+            "audioFile": "audio/lessons/vowels/syl_ke.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_vs_dulaavan",
+      "title": "Dulaavan (ਦੁਲਾਵਾਂ)",
+      "tasks": [
+        {
+          "id": "vs_dulaavan_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ੈ",
+            "displayMatra": "ਕੈ",
+            "name": "Dulaavan (ਦੁਲਾਵਾਂ)",
+            "description": "Double 'ai' sound (as in 'cat' or 'fair'). Two slanted strokes placed on top of the consonant.",
+            "ttsText": "ਦੁਲਾਵਾਂ, ਐ",
+            "audioFile": "audio/lessons/vowels/dulavan.mp3",
+            "examples": [
+              {
+                "consonant": "ਪ",
+                "syllable": "ਪੈ",
+                "word": "ਪੈਰ",
+                "transliteration": "Pair",
+                "meaning": "Foot",
+                "emoji": "🦶",
+                "audioFile": "audio/lessons/words/pair.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_dulaavan_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਪੈਰ",
+            "emoji": "🦶",
+            "segments": ["ਪ", "ਰ"],
+            "matraBank": ["ੈ"],
+            "audioFile": "audio/lessons/words/pair.mp3"
+          }
+        },
+        {
+          "id": "vs_dulaavan_03",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਸੈਨ",
+            "emoji": "🛡️",
+            "segments": ["ਸ", "ਨ"],
+            "matraBank": ["ੈ"],
+            "audioFile": "audio/lessons/words/sainik.mp3"
+          }
+        },
+        {
+          "id": "vs_dulaavan_04",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਮੈਲ",
+            "emoji": "🧹",
+            "segments": ["ਮ", "ਲ"],
+            "matraBank": ["ੈ"],
+            "audioFile": "audio/lessons/words/shoe.mp3"
+          }
+        },
+        {
+          "id": "vs_dulaavan_05",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕੈ",
+            "emoji": "🛡️",
+            "segments": ["ਕ"],
+            "matraBank": ["ੈ"],
+            "audioFile": "audio/lessons/vowels/syl_kai.mp3"
+          }
+        },
+        {
+          "id": "vs_dulaavan_06",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਪੈ",
+            "emoji": "🦶",
+            "segments": ["ਪ"],
+            "matraBank": ["ੈ"],
+            "audioFile": "audio/lessons/vowels/syl_pai.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_vs_hora",
+      "title": "Hora (ਹੋੜਾ)",
+      "tasks": [
+        {
+          "id": "vs_hora_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ੋ",
+            "displayMatra": "ਕੋ",
+            "name": "Hora (ਹੋੜਾ)",
+            "description": "Long 'o' sound (as in 'go'). A curved stroke placed on top of the consonant.",
+            "ttsText": "ਹੋੜਾ, ਓ",
+            "audioFile": "audio/lessons/vowels/hora.mp3",
+            "examples": [
+              {
+                "consonant": "ਮ",
+                "syllable": "ਮੋ",
+                "word": "ਮੋਰ",
+                "transliteration": "Mor",
+                "meaning": "Peacock",
+                "emoji": "🦚",
+                "audioFile": "audio/lessons/words/peacock.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_hora_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਮੋਰ",
+            "emoji": "🦚",
+            "segments": ["ਮ", "ਰ"],
+            "matraBank": ["ੋ"],
+            "audioFile": "audio/lessons/words/peacock.mp3"
+          }
+        },
+        {
+          "id": "vs_hora_03",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਢੋਲ",
+            "emoji": "🪘",
+            "segments": ["ਢ", "ਲ"],
+            "matraBank": ["ੋ"],
+            "audioFile": "audio/lessons/words/parrot.mp3"
+          }
+        },
+        {
+          "id": "vs_hora_04",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਚੋਰ",
+            "emoji": "🦹",
+            "segments": ["ਚ", "ਰ"],
+            "matraBank": ["ੋ"],
+            "audioFile": "audio/lessons/words/horse.mp3"
+          }
+        },
+        {
+          "id": "vs_hora_05",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕੋ",
+            "emoji": "🦚",
+            "segments": ["ਕ"],
+            "matraBank": ["ੋ"],
+            "audioFile": "audio/lessons/vowels/syl_ko.mp3"
+          }
+        },
+        {
+          "id": "vs_hora_06",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਤੋ",
+            "emoji": "🦹",
+            "segments": ["ਤ"],
+            "matraBank": ["ੋ"],
+            "audioFile": "audio/lessons/vowels/syl_to.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_vs_kanaura",
+      "title": "Kanaura (ਕਨੌੜਾ)",
+      "tasks": [
+        {
+          "id": "vs_kanaura_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ੌ",
+            "displayMatra": "ਕੌ",
+            "name": "Kanaura (ਕਨੌੜਾ)",
+            "description": "Open 'au' sound (as in 'caught'). A double curved stroke placed on top of the consonant.",
+            "ttsText": "ਕਨੌੜਾ, ਔ",
+            "audioFile": "audio/lessons/vowels/kanaura.mp3",
+            "examples": [
+              {
+                "consonant": "ਫ਼",
+                "syllable": "ਫ਼ੌ",
+                "word": "ਫ਼ੌਜ",
+                "transliteration": "Fauj",
+                "meaning": "Army",
+                "emoji": "🪖",
+                "audioFile": "audio/lessons/words/plant.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_kanaura_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਫ਼ੌਜ",
+            "emoji": "🪖",
+            "segments": ["ਫ਼", "ਜ"],
+            "matraBank": ["ੌ"],
+            "audioFile": "audio/lessons/words/plant.mp3"
+          }
+        },
+        {
+          "id": "vs_kanaura_03",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕੌਣ",
+            "emoji": "❓",
+            "segments": ["ਕ", "ਣ"],
+            "matraBank": ["ੌ"],
+            "audioFile": "audio/lessons/words/toy.mp3"
+          }
+        },
+        {
+          "id": "vs_kanaura_04",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਦੌੜ",
+            "emoji": "🏃",
+            "segments": ["ਦ", "ੜ"],
+            "matraBank": ["ੌ"],
+            "audioFile": "audio/lessons/words/ladder.mp3"
+          }
+        },
+        {
+          "id": "vs_kanaura_05",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕੌ",
+            "emoji": "❓",
+            "segments": ["ਕ"],
+            "matraBank": ["ੌ"],
+            "audioFile": "audio/lessons/vowels/syl_kau.mp3"
+          }
+        },
+        {
+          "id": "vs_kanaura_06",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਪੌ",
+            "emoji": "🏃",
+            "segments": ["ਪ"],
+            "matraBank": ["ੌ"],
+            "audioFile": "audio/lessons/vowels/syl_pau.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "section_vs_nasal_adhak",
+      "title": "Nasal Signs & Adhak",
+      "tasks": [
+        {
+          "id": "vs_tippi_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ੰ",
+            "displayMatra": "ਕੰ",
+            "name": "Tippi (ਟਿੱਪੀ)",
+            "description": "Adds a nasal 'n/m' sound with short vowels. Written as a small semicircle above the letter.",
+            "ttsText": "ਟਿੱਪੀ, ਅੰ",
+            "audioFile": "audio/lessons/vowels/tippi.mp3",
+            "examples": [
+              {
+                "consonant": "ਅ",
+                "syllable": "ਅੰ",
+                "word": "ਅੰਬ",
+                "transliteration": "Amb",
+                "meaning": "Mango",
+                "emoji": "🥭",
+                "audioFile": "audio/lessons/words/mango.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_tippi_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਚੰਦ",
+            "emoji": "🌙",
+            "segments": ["ਚ", "ਦ"],
+            "matraBank": ["ੰ"],
+            "audioFile": "audio/lessons/words/moon.mp3"
+          }
+        },
+        {
+          "id": "vs_bindi_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ਂ",
+            "displayMatra": "ਕਾਂ",
+            "name": "Bindi (ਬਿੰਦੀ)",
+            "description": "Adds a nasal sound with long vowels. Written as a dot above the letter.",
+            "ttsText": "ਬਿੰਦੀ, ਆਂ",
+            "audioFile": "audio/lessons/vowels/bindi.mp3",
+            "examples": [
+              {
+                "consonant": "ਕਾ",
+                "syllable": "ਕਾਂ",
+                "word": "ਕਾਂ",
+                "transliteration": "Kaan",
+                "meaning": "Crow",
+                "emoji": "🐦",
+                "audioFile": "audio/lessons/words/crow.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_bindi_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਕਾਂ",
+            "emoji": "🐦",
+            "segments": ["ਕਾ"],
+            "matraBank": ["ਂ"],
+            "audioFile": "audio/lessons/words/crow.mp3"
+          }
+        },
+        {
+          "id": "vs_adhak_01",
+          "type": "matraExplanation",
+          "pointsAwarded": 10,
+          "content": {
+            "matra": "ੱ",
+            "displayMatra": "ਕਿੱ",
+            "name": "Adhak (ਅੱਧਕ)",
+            "description": "Doubles (stresses) the sound of the following consonant.",
+            "ttsText": "ਅੱਧਕ, ਅੱ",
+            "audioFile": "audio/lessons/vowels/adhak.mp3",
+            "examples": [
+              {
+                "consonant": "ਬਿ",
+                "syllable": "ਬਿੱ",
+                "word": "ਬਿੱਲੀ",
+                "transliteration": "Billi",
+                "meaning": "Cat",
+                "emoji": "🐱",
+                "audioFile": "audio/lessons/words/cat.mp3"
+              }
+            ]
+          }
+        },
+        {
+          "id": "vs_adhak_02",
+          "type": "matraPlacement",
+          "pointsAwarded": 15,
+          "content": {
+            "targetWord": "ਬਿੱਲੀ",
+            "emoji": "🐱",
+            "segments": ["ਬਿ", "ਲ"],
+            "matraBank": ["ੱ", "ੀ"],
+            "audioFile": "audio/lessons/words/cat.mp3"
+          }
+        }
+      ]
+    }
+  ]
+}

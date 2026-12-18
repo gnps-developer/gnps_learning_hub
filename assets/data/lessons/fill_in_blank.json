@@ -1,7 +1,8 @@
 {
   "id": "lesson_fill_in_blank",
   "title": "Fill in the Blanks",
-  "order": 6,
+  "order": 7,
+  "description": "*Complete sentences by filling in missing vocabulary words.*",
   "sections": [
     {
       "id": "section_fb_animals",

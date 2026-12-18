@@ -12,6 +12,7 @@ class CurrentLessonBanner extends StatelessWidget {
   final int streak;
   final int points;
   final VoidCallback onBack;
+  final VoidCallback? onTapHint;
   final GlobalKey? iconKey;
 
   const CurrentLessonBanner({
@@ -23,6 +24,7 @@ class CurrentLessonBanner extends StatelessWidget {
     required this.streak,
     required this.points,
     required this.onBack,
+    this.onTapHint,
     this.iconKey,
   });
 
@@ -51,6 +53,14 @@ class CurrentLessonBanner extends StatelessWidget {
                 onPressed: onBack,
               ),
               const Spacer(),
+              if (onTapHint != null) ...[
+                IconButton(
+                  icon: Icon(Icons.lightbulb_outline, color: scheme.onPrimary),
+                  tooltip: UIStrings.hintLabel,
+                  onPressed: onTapHint,
+                ),
+                const SizedBox(width: AppSpacing.xs),
+              ],
               _StatChip(
                 icon: Icons.local_fire_department,
                 color: AppColors.streakAccent,

@@ -3,8 +3,8 @@
 This document is automatically generated from the app's lesson data.
 
 ### 📊 App Statistics
-- **Total Lessons**: 7
-- **Total Interactive Tasks**: 516
+- **Total Lessons**: 8
+- **Total Interactive Tasks**: 577
 - **Total Games**: 3
 
 ---
@@ -31,7 +31,22 @@ This document is automatically generated from the app's lesson data.
 - **Labial Sounds** (5 tasks)
 - **Semivowels** (5 tasks)
 
-### 3. Spelling (138 tasks)
+### 3. Vowel Signs (Lagan Matra) (61 tasks)
+*Learn Gurmukhi vowel signs (Lagan Matra) and modifiers with guided examples and practice.*
+- **Kanna (ਕੰਨਾ - ਾ)** (5 tasks)
+- **Sihari (ਸਿਹਾਰੀ - ਿ)** (5 tasks)
+- **Bihari (ਬਿਹਾਰੀ - ੀ)** (5 tasks)
+- **Aunkar (ਔਂਕੜ - ੁ)** (5 tasks)
+- **Dulainkar (ਦੁਲੈਂਕੜ - ੂ)** (5 tasks)
+- **Lavan (ਲਾਵਾਂ - ੇ)** (5 tasks)
+- **Dulavan (ਦੁਲਾਵਾਂ - ੈ)** (5 tasks)
+- **Hora (ਹੋੜਾ - ੋ)** (5 tasks)
+- **Kanaura (ਕਨੌੜਾ - ੌ)** (5 tasks)
+- **Nasal Signs (Tippi ੰ & Bindi ਂ)** (6 tasks)
+- **Adhak (ਅੱਧਕ - ੱ)** (5 tasks)
+- **Vowel Signs Review** (5 tasks)
+
+### 4. Spelling (138 tasks)
 - **Animals** (10 tasks)
 - **Everyday Objects** (10 tasks)
 - **Fruits** (10 tasks)
@@ -49,7 +64,7 @@ This document is automatically generated from the app's lesson data.
 - **Shopping** (7 tasks)
 - **Eating** (9 tasks)
 
-### 4. Match the Picture (131 tasks)
+### 5. Match the Picture (131 tasks)
 - **Animals** (10 tasks)
 - **Everyday Objects** (10 tasks)
 - **Fruits** (10 tasks)
@@ -66,7 +81,7 @@ This document is automatically generated from the app's lesson data.
 - **Shopping** (7 tasks)
 - **Eating** (9 tasks)
 
-### 5. Match the Words (17 tasks)
+### 6. Match the Words (17 tasks)
 - **Months of the Year** (3 tasks)
 - **Colors** (2 tasks)
 - **Animals** (2 tasks)
@@ -76,7 +91,7 @@ This document is automatically generated from the app's lesson data.
 - **Nature** (2 tasks)
 - **Common Objects** (2 tasks)
 
-### 6. Fill in the Blanks (80 tasks)
+### 7. Fill in the Blanks (80 tasks)
 - **Animals** (5 tasks)
 - **Everyday Objects** (5 tasks)
 - **Fruits** (5 tasks)
@@ -94,7 +109,7 @@ This document is automatically generated from the app's lesson data.
 - **Shopping** (5 tasks)
 - **Eating** (5 tasks)
 
-### 7. Sentence Arrangement (80 tasks)
+### 8. Sentence Arrangement (80 tasks)
 - **Animals** (5 tasks)
 - **Everyday Objects** (5 tasks)
 - **Fruits** (5 tasks)
@@ -121,4 +136,4 @@ This document is automatically generated from the app's lesson data.
 - **Punjabi Crossword**: crossword game unlocked after `lesson_arrange_sentence`.
 
 ---
-*Last Updated: 2026-12-04*
+*Last Updated: 2026-12-11*

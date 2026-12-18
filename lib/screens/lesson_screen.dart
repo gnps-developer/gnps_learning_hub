@@ -20,6 +20,8 @@ import '../widgets/tasks/fill_in_blank_task_widget.dart';
 import '../widgets/tasks/letter_selection_task_widget.dart';
 import '../widgets/tasks/matching_pictures_task_widget.dart';
 import '../widgets/tasks/matching_words_task_widget.dart';
+import '../widgets/tasks/matra_explanation_task_widget.dart';
+import '../widgets/tasks/matra_placement_task_widget.dart';
 import '../widgets/tasks/spelling_task_widget.dart';
 import '../widgets/tasks/trace_task_widget.dart';
 
@@ -91,13 +93,17 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   void _onTaskComplete(Task task) async {
     _pointsEarned += task.pointsAwarded;
 
-    ref.read(audioServiceProvider).playSuccess();
+    if (task.type == TaskType.matraExplanation) {
+      ref.read(audioServiceProvider).playGemEarned();
+    } else {
+      ref.read(audioServiceProvider).playSuccess();
 
-    setState(() => _showingSuccess = true);
-    await Future.delayed(AppDurations.transition);
+      setState(() => _showingSuccess = true);
+      await Future.delayed(AppDurations.transition);
 
-    if (!mounted) return;
-    setState(() => _showingSuccess = false);
+      if (!mounted) return;
+      setState(() => _showingSuccess = false);
+    }
 
     final currentSection = _taskToSection[task.id]!;
 
@@ -271,7 +277,61 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           onComplete: () => _onTaskComplete(task),
           onIncorrect: _onTaskIncorrect,
         );
+      case TaskType.matraExplanation:
+        return MatraExplanationTaskWidget(
+          task: task,
+          onComplete: () => _onTaskComplete(task),
+          onIncorrect: _onTaskIncorrect,
+        );
+      case TaskType.matraPlacement:
+        return MatraPlacementTaskWidget(
+          task: task,
+          onComplete: () => _onTaskComplete(task),
+          onIncorrect: _onTaskIncorrect,
+        );
     }
+  }
+
+  Task? _findHintTaskForCurrentPosition(Task currentTask) {
+    if (currentTask.type == TaskType.matraExplanation) return null;
+    final currentSectionId = _taskToSection[currentTask.id]?.id;
+    if (currentSectionId == null) return null;
+
+    for (int i = _taskIndex - 1; i >= 0; i--) {
+      final candidate = _sessionTasks[i];
+      if (_taskToSection[candidate.id]?.id != currentSectionId) break;
+      if (candidate.type == TaskType.matraExplanation) return candidate;
+    }
+
+    final section = _taskToSection[currentTask.id];
+    if (section != null) {
+      for (final candidate in section.tasks) {
+        if (candidate.type == TaskType.matraExplanation) return candidate;
+      }
+    }
+    return null;
+  }
+
+  void _showHintSheet(Task hintTask) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.xxl),
+        ),
+      ),
+      builder: (sheetContext) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.sizeOf(sheetContext).height * 0.75,
+          child: MatraExplanationTaskWidget(
+            task: hintTask,
+            isHintMode: true,
+            onComplete: () => Navigator.of(sheetContext).pop(),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -286,6 +346,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final progressAsync = ref.watch(progressProvider);
 
     final currentSectionTitle = _taskToSection[task.id]?.title;
+    final hintTask = _findHintTaskForCurrentPosition(task);
 
     return Scaffold(
       body: SafeArea(
@@ -300,6 +361,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                 streak: progress.currentStreak,
                 points: progress.totalPoints,
                 onBack: () => context.pop(),
+                onTapHint: hintTask != null ? () => _showHintSheet(hintTask) : null,
                 iconKey: _starIconKey,
               ),
               loading: () => const SizedBox.shrink(),

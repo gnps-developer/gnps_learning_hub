@@ -6,6 +6,8 @@ enum TaskType {
   matchingWords,
   fillInBlank,
   arrangeSentence,
+  matraExplanation,
+  matraPlacement,
 }
 
 TaskType taskTypeFromString(String value) {

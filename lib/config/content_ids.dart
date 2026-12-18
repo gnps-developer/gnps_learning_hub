@@ -4,6 +4,7 @@ class ContentIds {
   // Lessons
   static const tracing = 'lesson_tracing';
   static const letterSelection = 'lesson_letter_selection';
+  static const vowelSigns = 'lesson_vowel_signs';
   static const spelling = 'lesson_spelling';
   static const matchingPictures = 'lesson_matching_images';
   static const matchingWords = 'lesson_matching_words';

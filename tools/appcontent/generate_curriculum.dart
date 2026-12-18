@@ -6,14 +6,8 @@ import 'dart:io';
 ///
 /// To run this tool, use:
 /// ```bash
-/// dart tools/generate_curriculum.dart
+/// dart tools/appcontent/generate_curriculum.dart
 /// ```
-const Map<String, String> lessonDescriptions = {
-  'lesson_tracing': '*Master the strokes of the Gurmukhi script.*',
-  'lesson_letter_selection':
-      '*Practice auditory recognition and matching of Punjabi letters.*',
-  // Add new lesson descriptions here as they're introduced.
-};
 
 void main([List<String> args = const []]) {
   // 1. Load manifest
@@ -81,8 +75,8 @@ void main([List<String> args = const []]) {
 
     buffer.writeln('### ${i + 1}. ${lesson['title']} ($lessonTasks tasks)');
 
-    final description = lessonDescriptions[lesson['id']];
-    if (description != null) {
+    final description = lesson['description'] as String?;
+    if (description != null && description.isNotEmpty) {
       buffer.writeln(description);
     }
 

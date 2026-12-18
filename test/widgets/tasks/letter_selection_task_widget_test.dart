@@ -90,4 +90,39 @@ void main() {
     // Let the auto-play timer finish
     await tester.pump(const Duration(milliseconds: 1000));
   });
+
+  testWidgets('LetterSelectionTaskWidget uses custom prompt when provided', (tester) async {
+    final promptTask = Task(
+      id: 'ls_prompt',
+      type: TaskType.letterSelection,
+      pointsAwarded: 10,
+      content: {
+        'prompt': 'Listen and select the correct sound',
+        'correctLetter': 'ਕਿ',
+        'distractorLetters': ['ਕੀ', 'ਕਾ', 'ਕੁ'],
+      },
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          audioServiceProvider.overrideWithValue(mockAudioService),
+        ],
+        child: MaterialApp(
+          home: Scaffold(
+            body: LetterSelectionTaskWidget(
+              task: promptTask,
+              onComplete: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Listen and select the correct sound'), findsOneWidget);
+    expect(find.text('Listen and select the correct letter'), findsNothing);
+    expect(find.text('ਕਿ'), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 1000));
+  });
 }

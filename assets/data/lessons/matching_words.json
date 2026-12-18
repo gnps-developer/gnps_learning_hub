@@ -1,7 +1,8 @@
 {
   "id": "lesson_matching_words",
   "title": "Match the Words",
-  "order": 5,
+  "order": 6,
+  "description": "*Match Gurmukhi vocabulary with English definitions.*",
   "sections": [
     {
       "id": "section_match_months",

@@ -1,7 +1,8 @@
 {
   "id": "lesson_spelling",
   "title": "Spelling",
-  "order": 3,
+  "order": 4,
+  "description": "*Build target Punjabi words tile by tile.*",
   "sections": [
     {
       "id": "section_animals",

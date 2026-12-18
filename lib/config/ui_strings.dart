@@ -226,14 +226,22 @@ class UIStrings {
   static const doneLabel = 'Done';
   static const clearLabel = 'Clear';
   static const checkLabel = 'Check';
+  static const nextLabel = 'Next';
+  static const gotItLabel = 'Got it';
+  static const hintLabel = 'Hint';
   static const blankPlaceholder = '___';
   static const traceInstruction = 'Trace the letter';
   static const letterSelectionInstruction = 'Listen and select the correct letter';
+  static const vowelSoundSelectionInstruction = 'Listen and select the correct sound';
   static const spellingInstruction = 'Spell the word';
   static const matchingPicturesInstruction = 'Select the correct picture';
   static const matchingWordsInstruction = 'Match Gurmukhi words to English';
   static const fillInBlankInstruction = 'Fill in the blank';
   static const arrangeSentenceInstruction = 'Arrange the sentence';
+  static const matraPlacementInstruction =
+      'Drag the vowel sign onto the right letter';
+  static const matraPlacementHint =
+      'Drag a sign onto a letter (or tap to select)';
   static const traceOffLetter = 'Off the letter — tap Clear and try again';
   static const traceNicelyDone = 'Nicely traced! Tap Done.';
   static String traceKeepTracing(int percent) =>

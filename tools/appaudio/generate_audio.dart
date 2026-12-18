@@ -139,7 +139,12 @@ void _extractExplicitAudio(dynamic data, Map<String, String> queue) {
     // 1. Match typical fields
     if (data.containsKey('audioFile')) {
       final path = data['audioFile'] as String;
-      final text = data['letter'] ?? data['targetWord'] ?? data['correctLetter'] ?? data['word'] ?? data['fullSentence'];
+      final text = data['ttsText'] ??
+          data['letter'] ??
+          data['targetWord'] ??
+          data['correctLetter'] ??
+          data['word'] ??
+          data['fullSentence'];
       if (text is String) {
         queue[path] = text;
       }

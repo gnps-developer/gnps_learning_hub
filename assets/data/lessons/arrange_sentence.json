@@ -1,7 +1,8 @@
 {
   "id": "lesson_arrange_sentence",
   "title": "Sentence Arrangement",
-  "order": 7,
+  "order": 8,
+  "description": "*Arrange scrambled words into correct Gurmukhi sentences.*",
   "sections": [
     {
       "id": "section_as_animals",
