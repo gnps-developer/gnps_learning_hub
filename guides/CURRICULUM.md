@@ -4,7 +4,7 @@ This document is automatically generated from the app's lesson data.
 
 ### 📊 App Statistics
 - **Total Lessons**: 8
-- **Total Interactive Tasks**: 577
+- **Total Interactive Tasks**: 576
 - **Total Games**: 3
 
 ---
@@ -31,22 +31,21 @@ This document is automatically generated from the app's lesson data.
 - **Labial Sounds** (5 tasks)
 - **Semivowels** (5 tasks)
 
-### 3. Vowel Signs (Lagan Matra) (61 tasks)
+### 3. Vowel Signs (Lagan Matra) (60 tasks)
 *Learn Gurmukhi vowel signs (Lagan Matra) and modifiers with guided examples and practice.*
-- **Kanna (ਕੰਨਾ - ਾ)** (5 tasks)
-- **Sihari (ਸਿਹਾਰੀ - ਿ)** (5 tasks)
-- **Bihari (ਬਿਹਾਰੀ - ੀ)** (5 tasks)
-- **Aunkar (ਔਂਕੜ - ੁ)** (5 tasks)
-- **Dulainkar (ਦੁਲੈਂਕੜ - ੂ)** (5 tasks)
-- **Lavan (ਲਾਵਾਂ - ੇ)** (5 tasks)
-- **Dulavan (ਦੁਲਾਵਾਂ - ੈ)** (5 tasks)
-- **Hora (ਹੋੜਾ - ੋ)** (5 tasks)
-- **Kanaura (ਕਨੌੜਾ - ੌ)** (5 tasks)
-- **Nasal Signs (Tippi ੰ & Bindi ਂ)** (6 tasks)
-- **Adhak (ਅੱਧਕ - ੱ)** (5 tasks)
-- **Vowel Signs Review** (5 tasks)
+- **Kanna (ਕੰਨਾ)** (7 tasks)
+- **Sihari (ਸਿਹਾਰੀ)** (6 tasks)
+- **Bihari (ਬਿਹਾਰੀ)** (6 tasks)
+- **Aunkar (ਔਂਕੜ)** (6 tasks)
+- **Dulankar (ਦੁਲੈਂਕੜ)** (5 tasks)
+- **Lavan (ਲਾਵਾਂ)** (6 tasks)
+- **Dulaavan (ਦੁਲਾਵਾਂ)** (6 tasks)
+- **Hora (ਹੋੜਾ)** (6 tasks)
+- **Kanaura (ਕਨੌੜਾ)** (6 tasks)
+- **Nasal Signs & Adhak** (6 tasks)
 
 ### 4. Spelling (138 tasks)
+*Build target Punjabi words tile by tile.*
 - **Animals** (10 tasks)
 - **Everyday Objects** (10 tasks)
 - **Fruits** (10 tasks)
@@ -65,6 +64,7 @@ This document is automatically generated from the app's lesson data.
 - **Eating** (9 tasks)
 
 ### 5. Match the Picture (131 tasks)
+*Match Gurmukhi words with their correct visual emojis.*
 - **Animals** (10 tasks)
 - **Everyday Objects** (10 tasks)
 - **Fruits** (10 tasks)
@@ -82,6 +82,7 @@ This document is automatically generated from the app's lesson data.
 - **Eating** (9 tasks)
 
 ### 6. Match the Words (17 tasks)
+*Match Gurmukhi vocabulary with English definitions.*
 - **Months of the Year** (3 tasks)
 - **Colors** (2 tasks)
 - **Animals** (2 tasks)
@@ -92,6 +93,7 @@ This document is automatically generated from the app's lesson data.
 - **Common Objects** (2 tasks)
 
 ### 7. Fill in the Blanks (80 tasks)
+*Complete sentences by filling in missing vocabulary words.*
 - **Animals** (5 tasks)
 - **Everyday Objects** (5 tasks)
 - **Fruits** (5 tasks)
@@ -110,6 +112,7 @@ This document is automatically generated from the app's lesson data.
 - **Eating** (5 tasks)
 
 ### 8. Sentence Arrangement (80 tasks)
+*Arrange scrambled words into correct Gurmukhi sentences.*
 - **Animals** (5 tasks)
 - **Everyday Objects** (5 tasks)
 - **Fruits** (5 tasks)
@@ -136,4 +139,4 @@ This document is automatically generated from the app's lesson data.
 - **Punjabi Crossword**: crossword game unlocked after `lesson_arrange_sentence`.
 
 ---
-*Last Updated: 2026-12-11*
+*Last Updated: 2026-12-18*
